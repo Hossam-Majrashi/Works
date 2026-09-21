@@ -22,7 +22,7 @@ window.T = {
     "exp_title": "💼 Current Job",
     "exp1_title": "IT Support / Systems Assistant — IT Support & Systems Assistant",
     "exp1_co": "Almajarah Company",
-    "exp1_period": "February 2026 — August 2026",
+    "exp1_period": "February 2026 — 31 July 2026",
     "exp1_li1": "Designed and developed <b>CaseDesk</b>, a support ticket management system for branches and employees — Offline-First architecture with dual databases (local Hive + cloud via PHP REST APIs).",
     "exp1_li2": "Developed <b>IT Software Center</b> app to distribute approved software inside the company network with automatic update detection and a smart download manager.",
     "exp1_li3": "Built <b>RatilConvert</b>, which processed and cleaned <b>+715,463 customer records</b> from Retail Pro and exported them with 100% compatibility to Odoo ERP — cut manual migration time by 95%.",
@@ -119,7 +119,8 @@ window.T = {
     "tip2_desc": "Bash script that automates installing the latest stable Flutter SDK on Arch Linux: automatically fetches the newest release from the official source, configures environment variables across three shells (Bash, Zsh, and Fish), and sets the latest OpenJDK as default via <code>archlinux-java</code> in one step.",
     "tip_img_tag": "📸 Extension & Error Screenshot",
     "tip_vid_tag": "🎬 Demonstration Video",
-    "footer": "Designed & developed by <b>Hossam Hassan Majrashi</b> © 2026 — All projects available on GitHub"
+    "footer": "Designed & developed by <b>Hossam Hassan Majrashi</b> © 2026 — All projects available on GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "es": {
     "brand1": "Hossam",
@@ -144,7 +145,7 @@ window.T = {
     "exp_title": "💼 Trabajo Actual",
     "exp1_title": "Soporte Técnico / Asistente de Sistemas",
     "exp1_co": "Empresa Almajarah",
-    "exp1_period": "Febrero 2026 — Agosto 2026",
+    "exp1_period": "Febrero 2026 — 31 de julio de 2026",
     "exp1_li1": "Diseñé y desarrollé <b>CaseDesk</b>, un sistema de gestión de tickets de soporte para sucursales y empleados — arquitectura Offline-First con doble base de datos (Hive local + en la nube vía PHP REST APIs).",
     "exp1_li2": "Desarrollé la app <b>IT Software Center</b> para distribuir software aprobado dentro de la red de la empresa con detección automática de actualizaciones y un gestor de descargas inteligente.",
     "exp1_li3": "Construí <b>RatilConvert</b>, que procesó y limpió <b>+715.463 registros de clientes</b> de Retail Pro y los exportó con 100% de compatibilidad a Odoo ERP — redujo el tiempo de migración manual en un 95%.",
@@ -241,7 +242,8 @@ window.T = {
     "tip2_desc": "Script en Bash para automatizar la instalación de la versión estable más reciente de Flutter SDK en Arch Linux: descarga la versión oficial, configura variables de entorno para 3 shells (Bash, Zsh, Fish) y configura OpenJDK como predeterminado con <code>archlinux-java</code>.",
     "tip_img_tag": "📸 Captura de la extensión y error",
     "tip_vid_tag": "🎬 Video demostrativo",
-    "footer": "Diseñado y desarrollado por <b>Hossam Hassan Majrashi</b> © 2026 — Todos los proyectos disponibles en GitHub"
+    "footer": "Diseñado y desarrollado por <b>Hossam Hassan Majrashi</b> © 2026 — Todos los proyectos disponibles en GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "fr": {
     "brand1": "Hossam",
@@ -266,7 +268,7 @@ window.T = {
     "exp_title": "💼 Poste Actuel",
     "exp1_title": "Support IT / Assistant Systèmes",
     "exp1_co": "Société Almajarah",
-    "exp1_period": "Février 2026 — Août 2026",
+    "exp1_period": "Février 2026 — 31 juillet 2026",
     "exp1_li1": "Conception et développement de <b>CaseDesk</b>, un système de gestion de tickets de support pour les succursales et employés — architecture Offline-First avec double base de données (Hive local + cloud via API REST PHP).",
     "exp1_li2": "Développement de l'application <b>IT Software Center</b> pour distribuer les logiciels approuvés sur le réseau de l'entreprise avec détection automatique des mises à jour et gestionnaire de téléchargement intelligent.",
     "exp1_li3": "Création de <b>RatilConvert</b>, qui a traité et nettoyé <b>+715 463 enregistrements clients</b> de Retail Pro et les a exportés avec une compatibilité 100% vers Odoo ERP — réduction de 95% du temps de migration manuelle.",
@@ -363,7 +365,8 @@ window.T = {
     "tip2_desc": "Script Bash automatisant l'installation de la dernière version stable de Flutter SDK sur Arch Linux : récupération de la version officielle, configuration des variables d'environnement pour 3 shells (Bash, Zsh, Fish) et configuration d'OpenJDK par défaut via <code>archlinux-java</code>.",
     "tip_img_tag": "📸 Capture de l'extension et de l'erreur",
     "tip_vid_tag": "🎬 Vidéo de démonstration",
-    "footer": "Conçu et développé par <b>Hossam Hassan Majrashi</b> © 2026 — Tous les projets disponibles sur GitHub"
+    "footer": "Conçu et développé par <b>Hossam Hassan Majrashi</b> © 2026 — Tous les projets disponibles sur GitHub",
+    "exp1_period_hijri": "Cha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "it": {
     "brand1": "Hossam",
@@ -388,7 +391,7 @@ window.T = {
     "exp_title": "💼 Lavoro Attuale",
     "exp1_title": "Supporto IT / Assistente di Sistemi",
     "exp1_co": "Azienda Almajarah",
-    "exp1_period": "Febbraio 2026 — Agosto 2026",
+    "exp1_period": "Febbraio 2026 — 31 luglio 2026",
     "exp1_li1": "Progettato e sviluppato <b>CaseDesk</b>, un sistema di gestione ticket di supporto per filiali e dipendenti — architettura Offline-First con doppio database (Hive locale + cloud via API REST PHP).",
     "exp1_li2": "Sviluppato l'app <b>IT Software Center</b> per distribuire software approvato nella rete aziendale con rilevamento automatico degli aggiornamenti e un gestore di download intelligente.",
     "exp1_li3": "Creato <b>RatilConvert</b>, che ha elaborato e pulito <b>+715.463 record clienti</b> da Retail Pro esportandoli con compatibilità 100% verso Odoo ERP — riduzione del 95% del tempo di migrazione manuale.",
@@ -485,7 +488,8 @@ window.T = {
     "tip2_desc": "Script Bash per automatizzare l'installazione dell'ultima versione stabile di Flutter SDK su Arch Linux: scarica la versione ufficiale, imposta le variabili d'ambiente per 3 shell (Bash, Zsh, Fish) e imposta OpenJDK predefinito tramite <code>archlinux-java</code>.",
     "tip_img_tag": "📸 Screenshot estensione ed errore",
     "tip_vid_tag": "🎬 Video dimostrativo",
-    "footer": "Progettato e sviluppato da <b>Hossam Hassan Majrashi</b> © 2026 — Tutti i progetti disponibili su GitHub"
+    "footer": "Progettato e sviluppato da <b>Hossam Hassan Majrashi</b> © 2026 — Tutti i progetti disponibili su GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "tr": {
     "brand1": "Hossam",
@@ -510,7 +514,7 @@ window.T = {
     "exp_title": "💼 Mevcut İş",
     "exp1_title": "IT Destek / Sistem Asistanı",
     "exp1_co": "Almajarah Şirketi",
-    "exp1_period": "Şubat 2026 — Ağustos 2026",
+    "exp1_period": "Şubat 2026 — 31 Temmuz 2026",
     "exp1_li1": "Şubeler ve çalışanlar için destek talebi yönetim sistemi <b>CaseDesk</b>'i tasarladım ve geliştirdim — çift veritabanlı Offline-First mimari (yerel Hive + PHP REST API üzerinden bulut).",
     "exp1_li2": "Şirket ağında onaylı yazılımları dağıtmak için otomatik güncelleme algılama ve akıllı indirme yöneticisi içeren <b>IT Software Center</b> uygulamasını geliştirdim.",
     "exp1_li3": "Retail Pro'dan <b>+715.463 müşteri kaydını</b> işleyip temizleyen ve %100 uyumlulukla Odoo ERP'ye aktaran <b>RatilConvert</b> aracını geliştirdim — manuel geçiş süresini %95 azalttı.",
@@ -607,7 +611,8 @@ window.T = {
     "tip2_desc": "Arch Linux sistemlerinde en son kararlı Flutter SDK'nın kurulumunu otomatikleştiren Bash betiği: resmi kaynaktan son sürümü çeker, 3 kabuk (Bash, Zsh, Fish) için ortam değişkenlerini ayarlar ve <code>archlinux-java</code> ile varsayılan OpenJDK'yı kurar.",
     "tip_img_tag": "📸 Eklenti ve Hata Ekran Görüntüsü",
     "tip_vid_tag": "🎬 Tanıtım Videosu",
-    "footer": "<b>Hossam Hassan Majrashi</b> tarafından tasarlandı ve geliştirildi © 2026 — Tüm projeler GitHub'da mevcut"
+    "footer": "<b>Hossam Hassan Majrashi</b> tarafından tasarlandı ve geliştirildi © 2026 — Tüm projeler GitHub'da mevcut",
+    "exp1_period_hijri": "Şaban 1447 — 17 Safer 1448"
   },
   "id": {
     "brand1": "Hossam",
@@ -632,7 +637,7 @@ window.T = {
     "exp_title": "💼 Pekerjaan Saat Ini",
     "exp1_title": "Dukungan IT / Asisten Sistem",
     "exp1_co": "Perusahaan Almajarah",
-    "exp1_period": "Februari 2026 — Agustus 2026",
+    "exp1_period": "Februari 2026 — 31 Juli 2026",
     "exp1_li1": "Merancang dan mengembangkan <b>CaseDesk</b>, sistem manajemen tiket dukungan untuk cabang dan karyawan — arsitektur Offline-First dengan dua database (Hive lokal + cloud via PHP REST API).",
     "exp1_li2": "Mengembangkan aplikasi <b>IT Software Center</b> untuk mendistribusikan perangkat lunak resmi di jaringan perusahaan dengan deteksi pembaruan otomatis dan manajer unduhan pintar.",
     "exp1_li3": "Membangun <b>RatilConvert</b>, yang memproses dan membersihkan <b>+715.463 rekaman pelanggan</b> dari Retail Pro dan mengekspornya dengan kompatibilitas 100% ke Odoo ERP — mengurangi waktu migrasi manual hingga 95%.",
@@ -729,7 +734,8 @@ window.T = {
     "tip2_desc": "Skrip Bash untuk mengotomatiskan penginstalan Flutter SDK stabil terbaru di Arch Linux: mengunduh rilis resmi, mengonfigurasi variabel lingkungan untuk 3 shell (Bash, Zsh, Fish), dan menyetel OpenJDK default via <code>archlinux-java</code>.",
     "tip_img_tag": "📸 Tangkapan Layar Ekstensi & Galat",
     "tip_vid_tag": "🎬 Video Demonstrasi",
-    "footer": "Dirancang dan dikembangkan oleh <b>Hossam Hassan Majrashi</b> © 2026 — Semua proyek tersedia di GitHub"
+    "footer": "Dirancang dan dikembangkan oleh <b>Hossam Hassan Majrashi</b> © 2026 — Semua proyek tersedia di GitHub",
+    "exp1_period_hijri": "Sya'ban 1447 H — 17 Safar 1448 H"
   },
   "ur": {
     "brand1": "Hossam",
@@ -754,7 +760,7 @@ window.T = {
     "exp_title": "💼 موجودہ ملازمت",
     "exp1_title": "آئی ٹی سپورٹ / سسٹم اسسٹنٹ - آئی ٹی سپورٹ اور سسٹم اسسٹنٹ",
     "exp1_co": "المجرہ کمپنی",
-    "exp1_period": "فروری 2026 - اگست 2026",
+    "exp1_period": "فروری 2026 - 31 جولائی 2026",
     "exp1_li1": "ڈیزائن اور تیار کیا گیا <b>کیس ڈیسک</b>، شاخوں اور ملازمین کے لیے ایک سپورٹ ٹکٹ مینجمنٹ سسٹم — آف لائن فرسٹ فن تعمیر جس میں ڈوئل ڈیٹا بیس (لوکل Hive + کلاؤڈ بذریعہ PHP REST APIs)۔",
     "exp1_li2": "<b>IT سافٹ ویئر سنٹر</b> ایپ تیار کی گئی ہے تاکہ کمپنی کے نیٹ ورک کے اندر خودکار اپ ڈیٹ کا پتہ لگانے اور ایک سمارٹ ڈاؤن لوڈ مینیجر کے ساتھ منظور شدہ سافٹ ویئر تقسیم کیا جا سکے۔",
     "exp1_li3": "بنایا گیا <b>RatilConvert</b>، جس نے ریٹیل پرو سے <b>+715,463 کسٹمر ریکارڈز</b> کو پروسیس کیا اور صاف کیا اور انہیں Odoo ERP میں 100% مطابقت کے ساتھ ایکسپورٹ کیا — دستی منتقلی کے وقت میں 95 فیصد کمی کی۔",
@@ -851,7 +857,8 @@ window.T = {
     "tip2_desc": "Bash اسکرپٹ جو آرک لینکس پر تازہ ترین مستحکم فلٹر SDK کو انسٹال کرنے کو خودکار بناتا ہے: خود بخود آفیشل سورس سے تازہ ترین ریلیز لاتا ہے، تین شیلوں (Bash، Zsh، اور Fish) میں ماحولیاتی متغیرات کو ترتیب دیتا ہے، اور ایک قدم میں <code>archlinux-java</code> کے ذریعے تازہ ترین OpenJDK کو بطور ڈیفالٹ سیٹ کرتا ہے۔",
     "tip_img_tag": "📸 ایکسٹینشن اور ایرر اسکرین شاٹ",
     "tip_vid_tag": "🎬 مظاہرے کی ویڈیو",
-    "footer": "<b>حسام حسن مجراشی</b> کے ذریعہ ڈیزائن اور تیار کیا گیا © 2026 — تمام پروجیکٹس GitHub پر دستیاب ہیں"
+    "footer": "<b>حسام حسن مجراشی</b> کے ذریعہ ڈیزائن اور تیار کیا گیا © 2026 — تمام پروجیکٹس GitHub پر دستیاب ہیں",
+    "exp1_period_hijri": "شعبان 1447 ھ — 17 صفر 1448 ھ"
   },
   "bn": {
     "brand1": "Hossam",
@@ -876,7 +883,7 @@ window.T = {
     "exp_title": "💼 বর্তমান চাকরি",
     "exp1_title": "আইটি সাপোর্ট / সিস্টেম সহকারী — আইটি সমর্থন এবং সিস্টেম সহকারী",
     "exp1_co": "আলমাজারাহ কোম্পানি",
-    "exp1_period": "ফেব্রুয়ারি 2026 - আগস্ট 2026",
+    "exp1_period": "ফেব্রুয়ারি 2026 - 31 জুলাই 2026",
     "exp1_li1": "ডিজাইন এবং ডেভেলপ করা হয়েছে <b>কেসডেস্ক</b>, শাখা এবং কর্মচারীদের জন্য একটি সাপোর্ট টিকিট ম্যানেজমেন্ট সিস্টেম — দ্বৈত ডেটাবেস সহ অফলাইন-প্রথম আর্কিটেকচার (PHP REST API এর মাধ্যমে স্থানীয় হাইভ + ক্লাউড)।",
     "exp1_li2": "স্বয়ংক্রিয় আপডেট সনাক্তকরণ এবং একটি স্মার্ট ডাউনলোড ম্যানেজার সহ কোম্পানি নেটওয়ার্কের মধ্যে অনুমোদিত সফ্টওয়্যার বিতরণ করার জন্য <b>IT সফ্টওয়্যার সেন্টার</b> অ্যাপ তৈরি করা হয়েছে।",
     "exp1_li3": "বিল্ট <b>RatilConvert</b>, যা রিটেইল প্রো থেকে <b>+715,463 গ্রাহক রেকর্ড</b> প্রক্রিয়া এবং পরিষ্কার করে এবং Odoo ERP-তে 100% সামঞ্জস্য সহ রপ্তানি করে — ম্যানুয়াল মাইগ্রেশনের সময় 95% কমিয়ে দেয়।",
@@ -973,7 +980,8 @@ window.T = {
     "tip2_desc": "Bash স্ক্রিপ্ট যা আর্ক লিনাক্সে সর্বশেষ স্থিতিশীল ফ্লাটার SDK ইনস্টল করার স্বয়ংক্রিয়ভাবে কাজ করে: স্বয়ংক্রিয়ভাবে অফিসিয়াল সোর্স থেকে নতুন রিলিজ আনে, তিনটি শেল জুড়ে পরিবেশের ভেরিয়েবল কনফিগার করে (Bash, Zsh, এবং Fish), এবং একটি ধাপে <code>archlinux-java</code> এর মাধ্যমে সর্বশেষ OpenJDK কে ডিফল্ট হিসেবে সেট করে।",
     "tip_img_tag": "📸 এক্সটেনশন এবং ত্রুটি স্ক্রিনশট",
     "tip_vid_tag": "🎬 প্রদর্শনী ভিডিও",
-    "footer": "ডিজাইন ও ডেভেলপ করেছেন <b>হোসাম হাসান মাজরাশি</b> © 2026 — সমস্ত প্রকল্প GitHub-এ উপলব্ধ"
+    "footer": "ডিজাইন ও ডেভেলপ করেছেন <b>হোসাম হাসান মাজরাশি</b> © 2026 — সমস্ত প্রকল্প GitHub-এ উপলব্ধ",
+    "exp1_period_hijri": "শা'বান 1447 হিজরি — 17 সফর 1448 হিজরি"
   },
   "fa": {
     "brand1": "Hossam",
@@ -998,7 +1006,7 @@ window.T = {
     "exp_title": "💼 شغل فعلی",
     "exp1_title": "پشتیبانی IT / دستیار سیستم - پشتیبانی فناوری اطلاعات و دستیار سیستم",
     "exp1_co": "شرکت المجاره",
-    "exp1_period": "فوریه 2026 - آگوست 2026",
+    "exp1_period": "فوریه 2026 - 31 ژوئیه 2026",
     "exp1_li1": "طراحی و توسعه <b>CaseDesk</b>، یک سیستم مدیریت بلیط پشتیبانی برای شعب و کارمندان — معماری Offline-First با پایگاه داده دوگانه (Hive + cloud از طریق APIهای PHP REST).",
     "exp1_li2": "برنامه <b> مرکز نرم‌افزار فناوری اطلاعات</b> را برای توزیع نرم‌افزار تایید شده در داخل شبکه شرکت با شناسایی خودکار به‌روزرسانی و مدیریت دانلود هوشمند توسعه داده است.",
     "exp1_li3": "<b>RatilConvert</b> ساخته شد که <b>+715,463 سوابق مشتری</b> را از Retail Pro پردازش و پاک کرد و آنها را با سازگاری 100٪ به Odoo ERP صادر کرد - زمان انتقال دستی را تا 95٪ کاهش داد.",
@@ -1095,7 +1103,8 @@ window.T = {
     "tip2_desc": "اسکریپت Bash که نصب آخرین Flutter SDK پایدار را در آرچ لینوکس خودکار می کند: به طور خودکار جدیدترین نسخه را از منبع رسمی واکشی می کند، متغیرهای محیط را در سه پوسته (Bash، Zsh و Fish) پیکربندی می کند و آخرین OpenJDK را به عنوان پیش فرض از طریق <code>archlinux-java</code> در یک مرحله تنظیم می کند.",
     "tip_img_tag": "📸 اسکرین شات برنامه افزودنی و خطا",
     "tip_vid_tag": "🎬 فیلم تظاهرات",
-    "footer": "طراحی و توسعه توسط <b>حسام حسن مجراشی</b> © 2026 — همه پروژه ها در GitHub موجود است"
+    "footer": "طراحی و توسعه توسط <b>حسام حسن مجراشی</b> © 2026 — همه پروژه ها در GitHub موجود است",
+    "exp1_period_hijri": "شعبان 1447 ق — 17 صفر 1448 ق"
   },
   "ms": {
     "brand1": "Hossam",
@@ -1120,7 +1129,7 @@ window.T = {
     "exp_title": "💼 Kerja Semasa",
     "exp1_title": "Sokongan IT / Pembantu Sistem — Sokongan IT & Pembantu Sistem",
     "exp1_co": "Syarikat Almajarah",
-    "exp1_period": "Februari 2026 — Ogos 2026",
+    "exp1_period": "Februari 2026 — 31 Julai 2026",
     "exp1_li1": "Direka dan dibangunkan <b>CaseDesk</b>, sistem pengurusan tiket sokongan untuk cawangan dan pekerja — Seni bina Luar Talian Pertama dengan dwi pangkalan data (Hive + awan tempatan melalui PHP REST API).",
     "exp1_li2": "Membangunkan aplikasi <b>Pusat Perisian IT</b> untuk mengedarkan perisian yang diluluskan di dalam rangkaian syarikat dengan pengesanan kemas kini automatik dan pengurus muat turun pintar.",
     "exp1_li3": "<b>RatilConvert</b> yang dibina, yang memproses dan membersihkan <b>+715,463 rekod pelanggan</b> daripada Retail Pro dan mengeksportnya dengan keserasian 100% kepada Odoo ERP — mengurangkan masa pemindahan manual sebanyak 95%.",
@@ -1217,7 +1226,8 @@ window.T = {
     "tip2_desc": "Skrip Bash yang mengautomasikan pemasangan Flutter SDK terbaharu yang stabil pada Arch Linux: secara automatik mengambil keluaran terbaharu daripada sumber rasmi, mengkonfigurasikan pembolehubah persekitaran merentas tiga cengkerang (Bash, Zsh dan Fish) dan menetapkan OpenJDK terbaharu sebagai lalai melalui <code>archlinux-java</code> dalam satu langkah.",
     "tip_img_tag": "📸 Sambungan & Tangkapan Skrin Ralat",
     "tip_vid_tag": "🎬 Video Demonstrasi",
-    "footer": "Direka & dibangunkan oleh <b>Hossam Hassan Majrashi</b> © 2026 — Semua projek tersedia di GitHub"
+    "footer": "Direka & dibangunkan oleh <b>Hossam Hassan Majrashi</b> © 2026 — Semua projek tersedia di GitHub",
+    "exp1_period_hijri": "Syaaban 1447 H — 17 Safar 1448 H"
   },
   "ps": {
     "brand1": "Hossam",
@@ -1242,7 +1252,7 @@ window.T = {
     "exp_title": "💼 اوسنۍ دنده",
     "exp1_title": "د معلوماتي ټکنالوجۍ ملاتړ / سیسټم معاون - د معلوماتي ټکنالوجۍ ملاتړ او سیسټم معاون",
     "exp1_co": "المجاره شرکت",
-    "exp1_period": "فبروري 2026 – اګست 2026",
+    "exp1_period": "فبروري 2026 – 31 جولای 2026",
     "exp1_li1": "ډیزاین او جوړ شوی <b>کیس ډیسک</b>، د څانګو او کارمندانو لپاره د ملاتړ ټیکټ مدیریت سیسټم — د دوه ګوني ډیټابیسونو سره آف لائن - لومړی جوړښت (ځایی Hive + کلاوډ د PHP REST APIs له لارې).",
     "exp1_li2": "د شرکت په شبکه کې د اتوماتیک تازه کشف او سمارټ ډاونلوډ مدیر سره د تصویب شوي سافټویر توزیع کولو لپاره د <b>IT سافټویر مرکز</b> ایپ رامینځته شوی.",
     "exp1_li3": "جوړ شوی <b>RatilConvert</b>، کوم چې د پرچون پرو څخه <b>+715,463 پیرودونکي ریکارډونه پروسس او پاک کړي او د 100٪ مطابقت سره یې Odoo ERP ته صادر کړي - د لاسي مهاجرت وخت 95٪ کم کړي.",
@@ -1339,7 +1349,8 @@ window.T = {
     "tip2_desc": "د باش سکریپټ چې په آرچ لینکس کې د وروستي مستحکم فلټر SDK نصبولو اتومات کوي: په اتوماتيک ډول د رسمي سرچینې څخه تازه خپرونه راوړي، د چاپیریال تغیرات په دریو شیلونو (بش، Zsh، او فش) کې تنظیموي، او وروستی OpenJDK د ډیفالټ په توګه د <code>archlinux-java</code> له لارې په یو ګام کې تنظیموي.",
     "tip_img_tag": "📸 توسیع او د تېروتنې سکرین شاټ",
     "tip_vid_tag": "🎬 د مظاهرې ویډیو",
-    "footer": "ډیزاین او پراختیا د <b>حسام حسن مجراشي</b> لخوا © 2026 — ټولې پروژې په GitHub کې شتون لري"
+    "footer": "ډیزاین او پراختیا د <b>حسام حسن مجراشي</b> لخوا © 2026 — ټولې پروژې په GitHub کې شتون لري",
+    "exp1_period_hijri": "شعبان 1447 هـ — 17 صفر 1448 هـ"
   },
   "pa": {
     "brand1": "Hossam",
@@ -1364,7 +1375,7 @@ window.T = {
     "exp_title": "💼 ਮੌਜੂਦਾ ਨੌਕਰੀ",
     "exp1_title": "ਆਈਟੀ ਸਪੋਰਟ / ਸਿਸਟਮ ਅਸਿਸਟੈਂਟ — ਆਈਟੀ ਸਪੋਰਟ ਅਤੇ ਸਿਸਟਮ ਅਸਿਸਟੈਂਟ",
     "exp1_co": "ਅਲਮਾਜਾਰਾ ਕੰਪਨੀ",
-    "exp1_period": "ਫਰਵਰੀ 2026 - ਅਗਸਤ 2026",
+    "exp1_period": "ਫਰਵਰੀ 2026 - 31 ਜੁਲਾਈ 2026",
     "exp1_li1": "ਡਿਜ਼ਾਇਨ ਅਤੇ ਵਿਕਸਿਤ ਕੀਤਾ <b>ਕੇਸਡੇਸਕ</b>, ਸ਼ਾਖਾਵਾਂ ਅਤੇ ਕਰਮਚਾਰੀਆਂ ਲਈ ਇੱਕ ਸਮਰਥਨ ਟਿਕਟ ਪ੍ਰਬੰਧਨ ਸਿਸਟਮ — ਦੋਹਰੇ ਡੇਟਾਬੇਸ (PHP REST APIs ਦੁਆਰਾ ਸਥਾਨਕ Hive + ਕਲਾਉਡ) ਦੇ ਨਾਲ ਔਫਲਾਈਨ-ਪਹਿਲਾ ਆਰਕੀਟੈਕਚਰ।",
     "exp1_li2": "ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟ ਖੋਜ ਅਤੇ ਇੱਕ ਸਮਾਰਟ ਡਾਉਨਲੋਡ ਮੈਨੇਜਰ ਦੇ ਨਾਲ ਕੰਪਨੀ ਨੈੱਟਵਰਕ ਦੇ ਅੰਦਰ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸੌਫਟਵੇਅਰ ਨੂੰ ਵੰਡਣ ਲਈ <b>IT ਸਾਫਟਵੇਅਰ ਸੈਂਟਰ</b> ਐਪ ਵਿਕਸਿਤ ਕੀਤਾ ਗਿਆ ਹੈ।",
     "exp1_li3": "ਬਿਲਟ <b>RatilConvert</b>, ਜਿਸ ਨੇ ਰਿਟੇਲ ਪ੍ਰੋ ਤੋਂ <b>+715,463 ਗਾਹਕ ਰਿਕਾਰਡਾਂ</b> ਨੂੰ ਪ੍ਰੋਸੈਸ ਕੀਤਾ ਅਤੇ ਸਾਫ਼ ਕੀਤਾ ਅਤੇ ਉਹਨਾਂ ਨੂੰ Odoo ERP ਵਿੱਚ 100% ਅਨੁਕੂਲਤਾ ਨਾਲ ਨਿਰਯਾਤ ਕੀਤਾ — ਮੈਨੂਅਲ ਮਾਈਗ੍ਰੇਸ਼ਨ ਸਮੇਂ ਵਿੱਚ 95% ਦੀ ਕਟੌਤੀ ਕੀਤੀ।",
@@ -1461,7 +1472,8 @@ window.T = {
     "tip2_desc": "ਬਾਸ਼ ਸਕ੍ਰਿਪਟ ਜੋ ਆਰਕ ਲੀਨਕਸ 'ਤੇ ਨਵੀਨਤਮ ਸਥਿਰ ਫਲਟਰ SDK ਨੂੰ ਸਥਾਪਿਤ ਕਰਨ ਲਈ ਸਵੈਚਾਲਤ ਕਰਦੀ ਹੈ: ਆਟੋਮੈਟਿਕ ਹੀ ਅਧਿਕਾਰਤ ਸਰੋਤ ਤੋਂ ਨਵੀਨਤਮ ਰੀਲੀਜ਼ ਲਿਆਉਂਦੀ ਹੈ, ਤਿੰਨ ਸ਼ੈੱਲਾਂ (ਬਾਸ਼, Zsh, ਅਤੇ ਫਿਸ਼) ਵਿੱਚ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲਾਂ ਨੂੰ ਕੌਂਫਿਗਰ ਕਰਦੀ ਹੈ, ਅਤੇ ਇੱਕ ਕਦਮ ਵਿੱਚ <code>archlinux-java</code> ਦੁਆਰਾ ਨਵੀਨਤਮ OpenJDK ਨੂੰ ਡਿਫੌਲਟ ਵਜੋਂ ਸੈੱਟ ਕਰਦੀ ਹੈ।",
     "tip_img_tag": "📸 ਐਕਸਟੈਂਸ਼ਨ ਅਤੇ ਐਰਰ ਸਕ੍ਰੀਨਸ਼ੌਟ",
     "tip_vid_tag": "🎬 ਪ੍ਰਦਰਸ਼ਨ ਵੀਡੀਓ",
-    "footer": "<b>ਹੋਸਮ ਹਸਨ ਮਜਾਰਾਸ਼ੀ</b> ਦੁਆਰਾ ਡਿਜ਼ਾਈਨ ਅਤੇ ਵਿਕਸਤ ਕੀਤਾ ਗਿਆ ਹੈ © 2026 — ਸਾਰੇ ਪ੍ਰੋਜੈਕਟ GitHub 'ਤੇ ਉਪਲਬਧ ਹਨ"
+    "footer": "<b>ਹੋਸਮ ਹਸਨ ਮਜਾਰਾਸ਼ੀ</b> ਦੁਆਰਾ ਡਿਜ਼ਾਈਨ ਅਤੇ ਵਿਕਸਤ ਕੀਤਾ ਗਿਆ ਹੈ © 2026 — ਸਾਰੇ ਪ੍ਰੋਜੈਕਟ GitHub 'ਤੇ ਉਪਲਬਧ ਹਨ",
+    "exp1_period_hijri": "ਸ਼ਾਬਾਨ 1447 — 17 ਸਫ਼ਰ 1448"
   },
   "sd": {
     "brand1": "Hossam",
@@ -1486,7 +1498,7 @@ window.T = {
     "exp_title": "💼 موجوده نوڪري",
     "exp1_title": "آئي ٽي سپورٽ / سسٽم اسسٽنٽ - آئي ٽي سپورٽ ۽ سسٽم اسسٽنٽ",
     "exp1_co": "المجاره ڪمپني",
-    "exp1_period": "فيبروري 2026 - آگسٽ 2026",
+    "exp1_period": "فيبروري 2026 - 31 جولاءِ 2026",
     "exp1_li1": "ڊزائين ڪيل ۽ ترقي يافته <b>CaseDesk</b>، شاخن ۽ ملازمن لاءِ سپورٽ ٽڪيٽ مئنيجمينٽ سسٽم — آف لائن-فرسٽ آرڪيٽيڪچر دوئي ڊيٽابيس سان (مقامي Hive + ڪلائوڊ ذريعي PHP REST APIs).",
     "exp1_li2": "ترقي ڪئي <b>IT سافٽ ويئر سينٽر</b> ايپ ڪمپني جي نيٽ ورڪ اندر منظور ٿيل سافٽ ويئر ورهائڻ لاءِ خودڪار تازه ڪاري جي ڳولا ۽ هڪ سمارٽ ڊائون لوڊ مئنيجر سان.",
     "exp1_li3": "ٺهيل <b>RatilConvert</b>، جيڪو پروسيس ڪيو ۽ صاف ڪيو <b>+715,463 ڪسٽمر ريڪارڊز</b> ريٽيل پرو کان ۽ انهن کي 100٪ مطابقت سان Odoo ERP ڏانهن برآمد ڪيو - دستي لڏپلاڻ جو وقت 95٪ گهٽايو.",
@@ -1583,7 +1595,8 @@ window.T = {
     "tip2_desc": "Bash اسڪرپٽ جيڪو خودڪار ڪري ٿو تازه ترين مستحڪم فلٽر SDK کي آرڪ لينڪس تي نصب ڪرڻ: خودڪار طريقي سان سرڪاري ذريعن کان جديد ترين رليز حاصل ڪري ٿو، ٽن شيلن (بش، Zsh، ۽ مڇي) تي ماحول جي متغير کي ترتيب ڏئي ٿو، ۽ جديد OpenJDK کي ترتيب ڏئي ٿو ڊفالٽ طور <code>archlinux-java</code> ذريعي هڪ قدم ۾.",
     "tip_img_tag": "📸 توسيع ۽ غلطي اسڪرين شاٽ",
     "tip_vid_tag": "🎬 مظاهري وڊيو",
-    "footer": "ڊزائين ڪيل ۽ ترتيب ڏنل <b>حسام حسن مجراشي</b> © 2026 — سڀ پروجيڪٽ موجود آهن GitHub تي"
+    "footer": "ڊزائين ڪيل ۽ ترتيب ڏنل <b>حسام حسن مجراشي</b> © 2026 — سڀ پروجيڪٽ موجود آهن GitHub تي",
+    "exp1_period_hijri": "شعبان 1447 هـ — 17 صفر 1448 هـ"
   },
   "hi": {
     "brand1": "Hossam",
@@ -1608,7 +1621,7 @@ window.T = {
     "exp_title": "💼वर्तमान नौकरी",
     "exp1_title": "आईटी सपोर्ट / सिस्टम असिस्टेंट - आईटी सपोर्ट और सिस्टम असिस्टेंट",
     "exp1_co": "अलमजाराह कंपनी",
-    "exp1_period": "फरवरी 2026 - अगस्त 2026",
+    "exp1_period": "फरवरी 2026 - 31 जुलाई 2026",
     "exp1_li1": "डिज़ाइन और विकसित <b>केसडेस्क</b>, जो शाखाओं और कर्मचारियों के लिए एक समर्थन टिकट प्रबंधन प्रणाली है - दोहरे डेटाबेस के साथ ऑफ़लाइन-प्रथम आर्किटेक्चर (PHP REST API के माध्यम से स्थानीय हाइव + क्लाउड)।",
     "exp1_li2": "स्वचालित अपडेट डिटेक्शन और एक स्मार्ट डाउनलोड मैनेजर के साथ कंपनी नेटवर्क के अंदर स्वीकृत सॉफ़्टवेयर वितरित करने के लिए <b>आईटी सॉफ़्टवेयर सेंटर</b> ऐप विकसित किया गया।",
     "exp1_li3": "निर्मित <b>RatilConvert</b>, जिसने रिटेल प्रो से <b>+715,463 ग्राहक रिकॉर्ड</b> को संसाधित और साफ़ किया और उन्हें 100% अनुकूलता के साथ Odoo ERP में निर्यात किया - मैन्युअल माइग्रेशन समय में 95% की कटौती की।",
@@ -1705,7 +1718,8 @@ window.T = {
     "tip2_desc": "बैश स्क्रिप्ट जो आर्क लिनक्स पर नवीनतम स्थिर फ़्लटर एसडीके को स्थापित करने को स्वचालित करती है: स्वचालित रूप से आधिकारिक स्रोत से नवीनतम रिलीज़ प्राप्त करती है, तीन शेल (बैश, ज़ेडश और फिश) में पर्यावरण चर को कॉन्फ़िगर करती है, और एक चरण में <कोड>आर्चलिनक्स-जावा</कोड> के माध्यम से नवीनतम ओपनजेडीके को डिफ़ॉल्ट के रूप में सेट करती है।",
     "tip_img_tag": "📸 एक्सटेंशन और त्रुटि स्क्रीनशॉट",
     "tip_vid_tag": "🎬 प्रदर्शन वीडियो",
-    "footer": "<b>होसाम हसन मजराशी</b> द्वारा डिज़ाइन और विकसित © 2026 - सभी प्रोजेक्ट GitHub पर उपलब्ध हैं"
+    "footer": "<b>होसाम हसन मजराशी</b> द्वारा डिज़ाइन और विकसित © 2026 - सभी प्रोजेक्ट GitHub पर उपलब्ध हैं",
+    "exp1_period_hijri": "शाबान 1447 हिजरी — 17 सफ़र 1448 हिजरी"
   },
   "ml": {
     "brand1": "Hossam",
@@ -1730,7 +1744,7 @@ window.T = {
     "exp_title": "💼 നിലവിലെ ജോലി",
     "exp1_title": "ഐടി സപ്പോർട്ട് / സിസ്റ്റംസ് അസിസ്റ്റൻ്റ് — ഐടി സപ്പോർട്ട് & സിസ്റ്റംസ് അസിസ്റ്റൻ്റ്",
     "exp1_co": "അൽമജറ കമ്പനി",
-    "exp1_period": "ഫെബ്രുവരി 2026 - ഓഗസ്റ്റ് 2026",
+    "exp1_period": "ഫെബ്രുവരി 2026 - 31 ജൂലൈ 2026",
     "exp1_li1": "<b>CaseDesk</b>, ശാഖകൾക്കും ജീവനക്കാർക്കുമുള്ള പിന്തുണാ ടിക്കറ്റ് മാനേജ്‌മെൻ്റ് സിസ്റ്റം - ഡ്യുവൽ ഡാറ്റാബേസുകളുള്ള ഓഫ്‌ലൈൻ-ഫസ്റ്റ് ആർക്കിടെക്ചർ (ലോക്കൽ ഹൈവ് + PHP REST API-കൾ വഴിയുള്ള ക്ലൗഡ്) രൂപകൽപ്പന ചെയ്‌ത് വികസിപ്പിച്ചെടുത്തു.",
     "exp1_li2": "ഓട്ടോമാറ്റിക് അപ്‌ഡേറ്റ് കണ്ടെത്തലും സ്‌മാർട്ട് ഡൗൺലോഡ് മാനേജറും ഉപയോഗിച്ച് കമ്പനി നെറ്റ്‌വർക്കിനുള്ളിൽ അംഗീകൃത സോഫ്‌റ്റ്‌വെയർ വിതരണം ചെയ്യുന്നതിനായി <b>IT Software Center</b> ആപ്പ് വികസിപ്പിച്ചെടുത്തു.",
     "exp1_li3": "<b>RatilConvert</b> നിർമ്മിച്ചു, ഇത് റീട്ടെയിൽ പ്രോയിൽ നിന്ന് <b>+715,463 ഉപഭോക്തൃ റെക്കോർഡുകൾ</b> പ്രോസസ്സ് ചെയ്യുകയും വൃത്തിയാക്കുകയും Odoo ERP-യിലേക്ക് 100% അനുയോജ്യതയോടെ കയറ്റുമതി ചെയ്യുകയും ചെയ്തു - മാനുവൽ മൈഗ്രേഷൻ സമയം 95% വെട്ടിക്കുറച്ചു.",
@@ -1827,7 +1841,8 @@ window.T = {
     "tip2_desc": "Arch Linux-ൽ ഏറ്റവും പുതിയ സ്ഥിരതയുള്ള Flutter SDK ഇൻസ്റ്റാൾ ചെയ്യുന്നത് ഓട്ടോമേറ്റ് ചെയ്യുന്ന ബാഷ് സ്‌ക്രിപ്റ്റ്: ഔദ്യോഗിക ഉറവിടത്തിൽ നിന്നും ഏറ്റവും പുതിയ റിലീസ് സ്വയമേവ ലഭ്യമാക്കുന്നു, മൂന്ന് ഷെല്ലുകളിൽ (Bash, Zsh, Fish) എൻവയോൺമെൻ്റ് വേരിയബിളുകൾ കോൺഫിഗർ ചെയ്യുന്നു, കൂടാതെ <code>archlinux-java</code> വഴി ഏറ്റവും പുതിയ OpenJDK സ്ഥിരസ്ഥിതിയായി സജ്ജീകരിക്കുന്നു.",
     "tip_img_tag": "📸 വിപുലീകരണവും പിശക് സ്ക്രീൻഷോട്ടും",
     "tip_vid_tag": "🎬 പ്രകടന വീഡിയോ",
-    "footer": "<b>Hossam Hassan Majrashi</b> രൂപകൽപ്പന ചെയ്‌ത് വികസിപ്പിച്ചത് © 2026 — എല്ലാ പ്രോജക്റ്റുകളും GitHub-ൽ ലഭ്യമാണ്"
+    "footer": "<b>Hossam Hassan Majrashi</b> രൂപകൽപ്പന ചെയ്‌ത് വികസിപ്പിച്ചത് © 2026 — എല്ലാ പ്രോജക്റ്റുകളും GitHub-ൽ ലഭ്യമാണ്",
+    "exp1_period_hijri": "ശഅ്ബാൻ 1447 ഹിജ്റ — 17 സഫർ 1448 ഹിജ്റ"
   },
   "ta": {
     "brand1": "Hossam",
@@ -1852,7 +1867,7 @@ window.T = {
     "exp_title": "💼 தற்போதைய வேலை",
     "exp1_title": "ஐடி சப்போர்ட் / சிஸ்டம்ஸ் அசிஸ்டென்ட் — ஐடி சப்போர்ட் & சிஸ்டம்ஸ் அசிஸ்டென்ட்",
     "exp1_co": "அல்மஜாரா நிறுவனம்",
-    "exp1_period": "பிப்ரவரி 2026 - ஆகஸ்ட் 2026",
+    "exp1_period": "பிப்ரவரி 2026 - 31 ஜூலை 2026",
     "exp1_li1": "<b>CaseDesk</b>, கிளைகள் மற்றும் பணியாளர்களுக்கான ஆதரவு டிக்கெட் மேலாண்மை அமைப்பு - இரட்டை தரவுத்தளங்களுடன் (உள்ளூர் ஹைவ் + கிளவுட் வழியாக PHP REST APIகள்) ஆஃப்லைன்-முதல் கட்டமைப்பு.",
     "exp1_li2": "அங்கீகரிக்கப்பட்ட மென்பொருளை நிறுவன நெட்வொர்க்கிற்குள் தானாக புதுப்பித்தல் கண்டறிதல் மற்றும் ஸ்மார்ட் டவுன்லோட் மேனேஜர் மூலம் விநியோகிக்க <b>IT மென்பொருள் மையம்</b> பயன்பாட்டை உருவாக்கியது.",
     "exp1_li3": "<b>RatilConvert</b> கட்டப்பட்டது, இது <b>+715,463 வாடிக்கையாளர் பதிவுகளை</b> செயலாக்கி சுத்தம் செய்து ரீடெய்ல் ப்ரோவில் இருந்து 100% இணக்கத்தன்மையுடன் Odoo ERPக்கு ஏற்றுமதி செய்தது - கைமுறையாக இடம்பெயர்வு நேரத்தை 95% குறைத்தது.",
@@ -1949,7 +1964,8 @@ window.T = {
     "tip2_desc": "Arch Linux இல் சமீபத்திய நிலையான Flutter SDK ஐ நிறுவுவதை தானியங்குபடுத்தும் Bash ஸ்கிரிப்ட்: அதிகாரப்பூர்வ மூலத்திலிருந்து தானாகவே புதிய வெளியீட்டைப் பெறுகிறது, மூன்று ஷெல்களில் (Bash, Zsh மற்றும் Fish) சூழல் மாறிகளை உள்ளமைக்கிறது மற்றும் <code>archlinux-java</code> வழியாக சமீபத்திய OpenJDK ஐ இயல்புநிலையாக அமைக்கிறது.",
     "tip_img_tag": "📸 நீட்டிப்பு & பிழை ஸ்கிரீன்ஷாட்",
     "tip_vid_tag": "🎬 ஆர்ப்பாட்ட வீடியோ",
-    "footer": "<b>Hossam Hassan Majrashi</b> வடிவமைத்து உருவாக்கியது © 2026 — அனைத்து திட்டங்களும் GitHub இல் கிடைக்கும்"
+    "footer": "<b>Hossam Hassan Majrashi</b> வடிவமைத்து உருவாக்கியது © 2026 — அனைத்து திட்டங்களும் GitHub இல் கிடைக்கும்",
+    "exp1_period_hijri": "ஷாபான் 1447 ஹிஜ்ரி — 17 ஸஃபர் 1448 ஹிஜ்ரி"
   },
   "te": {
     "brand1": "Hossam",
@@ -1974,7 +1990,7 @@ window.T = {
     "exp_title": "💼 ప్రస్తుత ఉద్యోగం",
     "exp1_title": "IT సపోర్ట్ / సిస్టమ్స్ అసిస్టెంట్ — IT సపోర్ట్ & సిస్టమ్స్ అసిస్టెంట్",
     "exp1_co": "అల్మజరా కంపెనీ",
-    "exp1_period": "ఫిబ్రవరి 2026 — ఆగస్టు 2026",
+    "exp1_period": "ఫిబ్రవరి 2026 — 31 జూలై 2026",
     "exp1_li1": "<b>CaseDesk</b> రూపొందించబడింది మరియు అభివృద్ధి చేయబడింది, శాఖలు మరియు ఉద్యోగుల కోసం మద్దతు టిక్కెట్ నిర్వహణ వ్యవస్థ — డ్యూయల్ డేటాబేస్‌లతో ఆఫ్‌లైన్-ఫస్ట్ ఆర్కిటెక్చర్ (PHP REST APIల ద్వారా స్థానిక హైవ్ + క్లౌడ్).",
     "exp1_li2": "ఆటోమేటిక్ అప్‌డేట్ డిటెక్షన్ మరియు స్మార్ట్ డౌన్‌లోడ్ మేనేజర్‌తో కంపెనీ నెట్‌వర్క్‌లో ఆమోదించబడిన సాఫ్ట్‌వేర్‌ను పంపిణీ చేయడానికి <b>IT సాఫ్ట్‌వేర్ సెంటర్</b> యాప్‌ను అభివృద్ధి చేసింది.",
     "exp1_li3": "<b>RatilConvert</b> నిర్మించబడింది, ఇది రిటైల్ ప్రో నుండి <b>+715,463 కస్టమర్ రికార్డ్‌లను</b> ప్రాసెస్ చేసి క్లీన్ చేసి Odoo ERPకి 100% అనుకూలతతో ఎగుమతి చేసింది — మాన్యువల్ మైగ్రేషన్ సమయాన్ని 95% తగ్గించింది.",
@@ -2071,7 +2087,8 @@ window.T = {
     "tip2_desc": "ఆర్చ్ లైనక్స్‌లో తాజా స్థిరమైన ఫ్లట్టర్ SDKని ఇన్‌స్టాల్ చేయడాన్ని ఆటోమేట్ చేసే బాష్ స్క్రిప్ట్: అధికారిక మూలం నుండి స్వయంచాలకంగా సరికొత్త విడుదలను పొందుతుంది, మూడు షెల్‌లలో (Bash, Zsh మరియు Fish) ఎన్విరాన్‌మెంట్ వేరియబుల్‌లను కాన్ఫిగర్ చేస్తుంది మరియు <code>archlinux-java</code> ద్వారా తాజా OpenJDKని డిఫాల్ట్‌గా సెట్ చేస్తుంది.",
     "tip_img_tag": "📸 పొడిగింపు & ఎర్రర్ స్క్రీన్‌షాట్",
     "tip_vid_tag": "🎬 ప్రదర్శన వీడియో",
-    "footer": "<b>Hossam Hassan Majrashi</b> ద్వారా రూపొందించబడింది & అభివృద్ధి చేయబడింది © 2026 — అన్ని ప్రాజెక్ట్‌లు GitHubలో అందుబాటులో ఉన్నాయి"
+    "footer": "<b>Hossam Hassan Majrashi</b> ద్వారా రూపొందించబడింది & అభివృద్ధి చేయబడింది © 2026 — అన్ని ప్రాజెక్ట్‌లు GitHubలో అందుబాటులో ఉన్నాయి",
+    "exp1_period_hijri": "షాబాన్ 1447 హిజ్రీ — 17 సఫర్ 1448 హిజ్రీ"
   },
   "so": {
     "brand1": "Hossam",
@@ -2096,7 +2113,7 @@ window.T = {
     "exp_title": "💼 Shaqada Hadda",
     "exp1_title": "Taageerada IT / Kaaliyaha Nidaamyada - Taageerada IT & Kaaliyaha Nidaamyada",
     "exp1_co": "Shirkadda Almajarah",
-    "exp1_period": "Febraayo 2026 - Ogosto 2026",
+    "exp1_period": "Febraayo 2026 - 31 Luuliyo 2026",
     "exp1_li1": "Naqshadeeyey oo la horumariyey <b>CaseDesk</b>, nidaamka maaraynta tigidhada taageerada laamaha iyo shaqaalaha - Qaab-dhismeedka Offline-First oo leh xog-ururin (Hive + daruur maxalli ah oo loo sii marayo PHP REST APIs).",
     "exp1_li2": "Waxa la sameeyay <b>IT Software Center</b> abka si loogu qaybiyo software la ansixiyey gudaha shabakadda shirkadda oo leh ogaanshaha cusboonaysiinta tooska ah iyo maamulaha soo dejinta smart.",
     "exp1_li3": "La dhisay <b>RatilConvert</b>, kaas oo farsameeyay oo nadiifiyay <b>+715,463 diiwaanka macaamiisha</b> ee Tafaariiqda Pro oo u dhoofisay iyaga oo 100% waafaqsan Odoo ERP - gooyay wakhtiga socdaalka gacanta 95%.",
@@ -2193,7 +2210,8 @@ window.T = {
     "tip2_desc": "Qoraalka Bash oo otomaatig u ah rakibidda Flutter SDK-kii ugu dambeeyay ee Arch Linux: si toos ah u soo saarta sii deynta cusub ee isha rasmiga ah, waxay dejisaa doorsoomayaasha deegaanka ee saddexda qolof (Bash, Zsh, iyo Fish), oo dejinaya OpenJDK-gii ugu dambeeyay iyada oo loo sii marayo <code>archlinux-java </code>hal tallaabo.",
     "tip_img_tag": "📸 Kordhinta & Sawirka Cilad",
     "tip_vid_tag": "🎬 Mudaaharaad Muqaal",
-    "footer": "Naqshadeeyay oo uu horumariyay <b>Hossam Hassan Majrashi</b> © 2026 — Dhammaan mashaariicda laga heli karo GitHub"
+    "footer": "Naqshadeeyay oo uu horumariyay <b>Hossam Hassan Majrashi</b> © 2026 — Dhammaan mashaariicda laga heli karo GitHub",
+    "exp1_period_hijri": "Sha'baan 1447 H — 17 Safar 1448 H"
   },
   "ha": {
     "brand1": "Hossam",
@@ -2218,7 +2236,7 @@ window.T = {
     "exp_title": "💼 Aiki na yanzu",
     "exp1_title": "Tallafin IT / Mataimakin Tsarin - Tallafin IT & Mataimakin Tsarin",
     "exp1_co": "Kamfanin Almajarah",
-    "exp1_period": "Fabrairu 2026 - Agusta 2026",
+    "exp1_period": "Fabrairu 2026 - 31 Yuli 2026",
     "exp1_li1": "An ƙirƙira da haɓaka <b>CaseDesk</b>, tsarin kula da tikitin tallafi don rassa da ma'aikata - Tsarin gine-gine na kan layi-First tare da bayanan bayanai biyu (Hive + girgije ta gida ta PHP REST APIs).",
     "exp1_li2": "Ƙirƙirar <b>Cibiyar Software na IT</b> ƙa'idar don rarraba ingantaccen software a cikin hanyar sadarwar kamfani tare da gano sabuntawa ta atomatik da mai sarrafa zazzagewa mai wayo.",
     "exp1_li3": "An gina <b>RatilConvert</b>, wanda aka sarrafa da kuma tsaftace <b>+715,463 bayanan abokin ciniki</b> daga Retail Pro kuma ya fitar da su tare da dacewa 100% zuwa Odoo ERP - yanke lokacin ƙaura na hannu da kashi 95%.",
@@ -2315,7 +2333,8 @@ window.T = {
     "tip2_desc": "Rubutun Bash wanda ke sarrafa shigar da ingantaccen Flutter SDK akan Arch Linux: yana ɗaukar sabon sabon saki ta atomatik daga tushen hukuma, yana daidaita masu canjin yanayi a cikin harsashi uku (Bash, Zsh, da Kifi), kuma ya saita sabon OpenJDK azaman tsoho ta hanyar <code>archlinux-java</code>a mataki ɗaya.",
     "tip_img_tag": "📸 Extension & Kuskure Screenshot",
     "tip_vid_tag": "🎬 Bidiyon Muzaharar",
-    "footer": "<b>Hossam Hassan Majrashi</b> ne ya tsara & haɓakawa © 2026 — Duk ayyukan da ake samu akan GitHub"
+    "footer": "<b>Hossam Hassan Majrashi</b> ne ya tsara & haɓakawa © 2026 — Duk ayyukan da ake samu akan GitHub",
+    "exp1_period_hijri": "Sha'aban 1447 AH — 17 Safar 1448 AH"
   },
   "sw": {
     "brand1": "Hossam",
@@ -2340,7 +2359,7 @@ window.T = {
     "exp_title": "💼 Kazi ya Sasa",
     "exp1_title": "Msaada wa IT / Msaidizi wa Mifumo - Msaada wa IT & Msaidizi wa Mifumo",
     "exp1_co": "Kampuni ya Almajarah",
-    "exp1_period": "Februari 2026 - Agosti 2026",
+    "exp1_period": "Februari 2026 - 31 Julai 2026",
     "exp1_li1": "Iliyoundwa na kutengenezwa <b>CaseDesk</b>, mfumo wa usaidizi wa usimamizi wa tikiti kwa matawi na wafanyikazi - Usanifu wa Nje ya Mtandao wa Kwanza wenye hifadhidata mbili (Hive + wingu la ndani kupitia API za PHP REST).",
     "exp1_li2": "Imetengeneza programu ya <b>Kituo cha Programu cha IT</b> ili kusambaza programu iliyoidhinishwa ndani ya mtandao wa kampuni yenye utambuzi wa sasisho otomatiki na kidhibiti mahiri cha upakuaji.",
     "exp1_li3": "Iliyoundwa <b>RatilConvert</b>, ambayo ilichakata na kusafisha <b>+715,463 rekodi za wateja</b> kutoka kwa Retail Pro na kuzisafirisha zikiwa na uoanifu wa 100% kwa Odoo ERP — kupunguza muda wa kuhama mwenyewe kwa 95%.",
@@ -2437,7 +2456,8 @@ window.T = {
     "tip2_desc": "Hati ya Bash ambayo hujiendesha kiotomatiki kusakinisha Flutter SDK ya hivi punde zaidi kwenye Arch Linux: huleta kiotomatiki toleo jipya zaidi kutoka kwa chanzo rasmi, husanidi vibadilishio vya mazingira kwenye makombora matatu (Bash, Zsh, na Samaki), na huweka OpenJDK ya hivi punde kama chaguo-msingi kupitia <code>archlinux-java</code> katika hatua moja.",
     "tip_img_tag": "📸 Picha ya skrini ya Kiendelezi na Hitilafu",
     "tip_vid_tag": "🎬 Video ya Maonyesho",
-    "footer": "Imeundwa na kuendelezwa na <b>Hossam Hassan Majrashi</b> © 2026 — Miradi yote inapatikana kwenye GitHub"
+    "footer": "Imeundwa na kuendelezwa na <b>Hossam Hassan Majrashi</b> © 2026 — Miradi yote inapatikana kwenye GitHub",
+    "exp1_period_hijri": "Shaaban 1447 H — 17 Safar 1448 H"
   },
   "az": {
     "brand1": "Hossam",
@@ -2462,7 +2482,7 @@ window.T = {
     "exp_title": "💼 Hazırkı İş",
     "exp1_title": "IT Support / Systems Assistant — IT Support & Systems Assistant",
     "exp1_co": "Almajarah şirkəti",
-    "exp1_period": "Fevral 2026 - Avqust 2026",
+    "exp1_period": "Fevral 2026 - 31 İyul 2026",
     "exp1_li1": "Filiallar və işçilər üçün dəstək bilet idarəetmə sistemi olan <b>CaseDesk</b> dizayn və işlənib hazırlanmışdır — İkili verilənlər bazası ilə Offline-First arxitekturası (PHP REST API vasitəsilə yerli Hive + bulud).",
     "exp1_li2": "Avtomatik yeniləmə aşkarlanması və ağıllı endirmə meneceri ilə təsdiq edilmiş proqram təminatını şirkət şəbəkəsi daxilində yaymaq üçün <b>İT Proqram Təminat Mərkəzi</b> tətbiqi hazırlanıb.",
     "exp1_li3": "Retail Pro-dan <b>+715,463 müştəri qeydini</b> emal edən və təmizləyən və onları Odoo ERP-yə 100% uyğunluqla ixrac edən <b>RatilConvert</b> quruldu — əllə miqrasiya vaxtını 95% azaldıb.",
@@ -2559,7 +2579,8 @@ window.T = {
     "tip2_desc": "Arch Linux-da ən son stabil Flutter SDK-nın quraşdırılmasını avtomatlaşdıran Bash skripti: rəsmi mənbədən avtomatik olaraq ən yeni buraxılışı alır, üç qabıq (Bash, Zsh və Fish) üzrə mühit dəyişənlərini konfiqurasiya edir və bir addımda <code>archlinux-java</code> vasitəsilə ən son OpenJDK-nı defolt kimi təyin edir.",
     "tip_img_tag": "📸 Artırma və Xəta Ekran Şotunu",
     "tip_vid_tag": "🎬 Nümayiş Videosu",
-    "footer": "<b>Hossam Hassan Majrashi</b> tərəfindən hazırlanmış və hazırlanmışdır © 2026 — GitHub-da mövcud olan bütün layihələr"
+    "footer": "<b>Hossam Hassan Majrashi</b> tərəfindən hazırlanmış və hazırlanmışdır © 2026 — GitHub-da mövcud olan bütün layihələr",
+    "exp1_period_hijri": "Şəban 1447 — 17 Səfər 1448"
   },
   "uz": {
     "brand1": "Hossam",
@@ -2584,7 +2605,7 @@ window.T = {
     "exp_title": "💼 Hozirgi ish",
     "exp1_title": "AT qo'llab-quvvatlash / tizimlar yordamchisi - IT qo'llab-quvvatlash va tizimlar bo'yicha yordamchi",
     "exp1_co": "Almajarah kompaniyasi",
-    "exp1_period": "2026 yil fevral - 2026 yil avgust",
+    "exp1_period": "2026 yil fevral - 2026 yil 31 iyul",
     "exp1_li1": "Dizayn va ishlab chiqilgan <b>CaseDesk</b>, filiallar va xodimlar uchun chiptalarni boshqarish tizimini qo'llab-quvvatlash — Ikkilamchi ma'lumotlar bazasiga ega Offline-First arxitekturasi (PHP REST API orqali mahalliy Hive + bulut).",
     "exp1_li2": "Yangilanishlarni avtomatik aniqlash va aqlli yuklab olish menejeri bilan kompaniya tarmog'ida tasdiqlangan dasturiy ta'minotni tarqatish uchun <b>IT dasturiy ta'minot markazi</b> ilovasi ishlab chiqildi.",
     "exp1_li3": "Retail Pro-dan <b>+715 463 mijoz yozuvlarini</b> qayta ishlagan va tozalagan <b>RatilConvert</b> qurilgan va ularni Odoo ERP ga 100% moslik bilan eksport qilgan — qo‘lda ko‘chirish vaqtini 95% ga qisqartirgan.",
@@ -2681,7 +2702,8 @@ window.T = {
     "tip2_desc": "Arch Linux-da so'nggi barqaror Flutter SDK-ni o'rnatishni avtomatlashtiradigan Bash skripti: rasmiy manbadan avtomatik ravishda eng yangi versiyani oladi, uchta qobiq (Bash, Zsh va Fish) bo'ylab muhit o'zgaruvchilarini sozlaydi va bir qadamda <code>archlinux-java</code> orqali eng so'nggi OpenJDK-ni sukut bo'yicha o'rnatadi.",
     "tip_img_tag": "📸 Kengaytma va xato skrinshoti",
     "tip_vid_tag": "🎬 Ko'rgazmali video",
-    "footer": "<b>Hossam Hassan Majrashi</b> tomonidan ishlab chiqilgan va ishlab chiqilgan © 2026 — Barcha loyihalar GitHub’da mavjud"
+    "footer": "<b>Hossam Hassan Majrashi</b> tomonidan ishlab chiqilgan va ishlab chiqilgan © 2026 — Barcha loyihalar GitHub’da mavjud",
+    "exp1_period_hijri": "Sha'bon 1447 — 17 Safar 1448"
   },
   "kk": {
     "brand1": "Hossam",
@@ -2706,7 +2728,7 @@ window.T = {
     "exp_title": "💼 Қазіргі жұмыс",
     "exp1_title": "АТ қолдауы / Жүйе көмекшісі — АТ қолдауы және жүйелік көмекші",
     "exp1_co": "Almajarah компаниясы",
-    "exp1_period": "2026 жылдың ақпаны – 2026 жылдың тамызы",
+    "exp1_period": "2026 жылдың ақпаны – 2026 жылғы 31 шілде",
     "exp1_li1": "Жобаланған және әзірленген <b>CaseDesk</b>, филиалдар мен қызметкерлерге арналған қолдау билеттерін басқару жүйесі — қос дерекқоры бар Offline-First архитектурасы (PHP REST API арқылы жергілікті Hive + бұлт).",
     "exp1_li2": "Жаңартуларды автоматты түрде анықтау және смарт жүктеу менеджері бар компания желісінің ішінде бекітілген бағдарламалық құралды тарату үшін <b>IT бағдарламалық қамтамасыз ету орталығы</b> қолданбасы әзірленді.",
     "exp1_li3": "Құрылған <b>RatilConvert</b>, ол Retail Pro-дан <b>+715 463 тұтынушы жазбасын</b> өңдеп, тазалады және оларды Odoo ERP жүйесіне 100% үйлесімділікпен экспорттады — қолмен тасымалдау уақытын 95%-ға қысқартты.",
@@ -2803,7 +2825,8 @@ window.T = {
     "tip2_desc": "Arch Linux жүйесінде соңғы тұрақты Flutter SDK орнатуды автоматтандыратын Bash сценарийі: ресми көзден ең жаңа шығарылымды автоматты түрде алады, үш қабықша (Bash, Zsh және Fish) ортаның айнымалы мәндерін конфигурациялайды және бір қадамда <code>archlinux-java</code> арқылы ең соңғы OpenJDK әдепкі ретінде орнатады.",
     "tip_img_tag": "📸 Кеңейтім және қате скриншоты",
     "tip_vid_tag": "🎬 Демонстрациялық бейне",
-    "footer": "<b>Hossam Hassan Majrashi</b> әзірлеген және әзірлеген © 2026 — GitHub сайтында қол жетімді барлық жобалар"
+    "footer": "<b>Hossam Hassan Majrashi</b> әзірлеген және әзірлеген © 2026 — GitHub сайтында қол жетімді барлық жобалар",
+    "exp1_period_hijri": "Шағбан 1447 — 17 Сафар 1448"
   },
   "ky": {
     "brand1": "Hossam",
@@ -2828,7 +2851,7 @@ window.T = {
     "exp_title": "💼 Учурдагы жумуш",
     "exp1_title": "IT Колдоо / Системалык Жардамчы — IT Колдоо жана Система Жардамчысы",
     "exp1_co": "Almajarah компаниясы",
-    "exp1_period": "2026-жылдын февраль — август 2026",
+    "exp1_period": "2026-жылдын февраль — 31 июль 2026",
     "exp1_li1": "Дизайнланган жана иштелип чыккан <b>CaseDesk</b>, филиалдар жана кызматкерлер үчүн билеттерди башкаруу тутуму — кош маалымат базасы бар Offline-First архитектурасы (PHP REST API аркылуу жергиликтүү Hive + булут).",
     "exp1_li2": "Жаңыртууну автоматтык түрдө аныктоо жана акылдуу жүктөө менеджери менен компания тармагынын ичинде бекитилген программалык камсыздоону жайылтуу үчүн <b>IT программалык камсыздоо борбору</b> колдонмосу иштелип чыкты.",
     "exp1_li3": "Курулган <b>RatilConvert</b>, ал Retail Pro'дон <b>+715,463 кардар жазууларын</b> иштетип, тазалап, аларды Odoo ERPге 100% шайкештик менен экспорттогон — кол менен көчүрүү убактысын 95% кыскартты.",
@@ -2925,7 +2948,8 @@ window.T = {
     "tip2_desc": "Arch Linux'та эң акыркы туруктуу Flutter SDK орнотууну автоматташтырган Bash скрипти: расмий булактан эң жаңы релизди автоматтык түрдө алып келет, үч кабык (Bash, Zsh жана Fish) боюнча чөйрө өзгөрмөлөрүн конфигурациялайт жана эң акыркы OpenJDK бир кадамда <code>archlinux-java</code> аркылуу демейки катары орнотот.",
     "tip_img_tag": "📸 Кеңейтүү жана ката скриншоту",
     "tip_vid_tag": "🎬 Демонстрациялык видео",
-    "footer": "<b>Hossam Hassan Majrashi</b> тарабынан иштелип чыккан жана иштелип чыккан © 2026 — GitHub'да жеткиликтүү бардык долбоорлор"
+    "footer": "<b>Hossam Hassan Majrashi</b> тарабынан иштелип чыккан жана иштелип чыккан © 2026 — GitHub'да жеткиликтүү бардык долбоорлор",
+    "exp1_period_hijri": "Шаабан 1447 — 17 Сапар 1448"
   },
   "bs": {
     "brand1": "Hossam",
@@ -2950,7 +2974,7 @@ window.T = {
     "exp_title": "💼 Trenutni posao",
     "exp1_title": "IT podrška / pomoćnik za sisteme — pomoćnik za IT podršku i sisteme",
     "exp1_co": "Almajarah Company",
-    "exp1_period": "Februar 2026 — avgust 2026",
+    "exp1_period": "Februar 2026 — 31. juli 2026",
     "exp1_li1": "Dizajniran i razvijen <b>CaseDesk</b>, sistem upravljanja tiketima za podršku za filijale i zaposlene — Offline-First arhitektura sa dualnim bazama podataka (lokalni Hive + oblak preko PHP REST API-ja).",
     "exp1_li2": "Razvijena aplikacija <b>IT Software Center</b> za distribuciju odobrenog softvera unutar mreže kompanije sa automatskim otkrivanjem ažuriranja i pametnim menadžerom preuzimanja.",
     "exp1_li3": "Napravljen <b>RatilConvert</b>, koji je obradio i očistio <b>+715,463 podataka o kupcima</b> iz Retail Pro-a i izvezao ih sa 100% kompatibilnošću u Odoo ERP — smanjio vrijeme ručne migracije za 95%.",
@@ -3047,7 +3071,8 @@ window.T = {
     "tip2_desc": "Bash skripta koja automatizuje instalaciju najnovijeg stabilnog Flutter SDK-a na Arch Linux: automatski preuzima najnovije izdanje iz zvaničnog izvora, konfiguriše varijable okruženja u tri ljuske (Bash, Zsh i Fish) i postavlja najnoviji OpenJDK kao podrazumevani putem <code>archlinux-java</code> u jednom koraku.",
     "tip_img_tag": "📸 Ekstenzija i snimak ekrana greške",
     "tip_vid_tag": "🎬 Demonstracijski video",
-    "footer": "Dizajnirao i razvio <b>Hossam Hassan Majrashi</b> © 2026 — Svi projekti dostupni na GitHubu"
+    "footer": "Dizajnirao i razvio <b>Hossam Hassan Majrashi</b> © 2026 — Svi projekti dostupni na GitHubu",
+    "exp1_period_hijri": "Ša'ban 1447 h.g. — 17. safer 1448 h.g."
   },
   "ru": {
     "brand1": "Hossam",
@@ -3072,7 +3097,7 @@ window.T = {
     "exp_title": "💼 Текущая работа",
     "exp1_title": "Помощник по ИТ-поддержке/системам — Помощник по ИТ-поддержке и системам",
     "exp1_co": "Компания Альмаджара",
-    "exp1_period": "февраль 2026 г. — август 2026 г.",
+    "exp1_period": "февраль 2026 г. — 31 июля 2026 г.",
     "exp1_li1": "Спроектировал и разработал <b>CaseDesk</b>, систему управления обращениями в службу поддержки для филиалов и сотрудников — архитектура Offline-First с двумя базами данных (локальный Hive + облако через PHP REST API).",
     "exp1_li2": "Разработано приложение <b>IT Software Center</b> для распространения одобренного программного обеспечения внутри сети компании с автоматическим обнаружением обновлений и интеллектуальным менеджером загрузок.",
     "exp1_li3": "Создан <b>RatilConvert</b>, который обработал и очистил <b>+715 463 записи о клиентах</b> из Retail Pro и экспортировал их со 100 % совместимостью в Odoo ERP. Это позволило сократить время ручной миграции на 95 %.",
@@ -3169,7 +3194,8 @@ window.T = {
     "tip2_desc": "Скрипт Bash, который автоматизирует установку последней стабильной версии Flutter SDK в Arch Linux: автоматически извлекает новейшую версию из официального источника, настраивает переменные среды в трех оболочках (Bash, Zsh и Fish) и устанавливает последнюю версию OpenJDK по умолчанию с помощью <code>archlinux-java</code> за один шаг.",
     "tip_img_tag": "📸 Скриншот расширения и ошибки",
     "tip_vid_tag": "🎬 Демонстрационное видео",
-    "footer": "Дизайн и разработка: <b>Хосам Хасан Маджраши</b> © 2026 — Все проекты доступны на GitHub."
+    "footer": "Дизайн и разработка: <b>Хосам Хасан Маджраши</b> © 2026 — Все проекты доступны на GitHub.",
+    "exp1_period_hijri": "Шаабан 1447 г.х. — 17 Сафар 1448 г.х."
   },
   "de": {
     "brand1": "Hossam",
@@ -3194,7 +3220,7 @@ window.T = {
     "exp_title": "💼 Aktueller Job",
     "exp1_title": "IT-Support-/Systemassistent – ​​IT-Support- und Systemassistent",
     "exp1_co": "Almajarah Company",
-    "exp1_period": "Februar 2026 – August 2026",
+    "exp1_period": "Februar 2026 – 31. Juli 2026",
     "exp1_li1": "Entworfen und entwickelt <b>CaseDesk</b>, ein Support-Ticket-Managementsystem für Filialen und Mitarbeiter – Offline-First-Architektur mit dualen Datenbanken (lokales Hive + Cloud über PHP-REST-APIs).",
     "exp1_li2": "Entwicklung der <b>IT Software Center</b>-App zur Verteilung genehmigter Software innerhalb des Unternehmensnetzwerks mit automatischer Update-Erkennung und einem intelligenten Download-Manager.",
     "exp1_li3": "Entwickelte <b>RatilConvert</b>, das <b>+715.463 Kundendatensätze</b> aus Retail Pro verarbeitete, bereinigte und sie mit 100 % Kompatibilität zu Odoo ERP exportierte – wodurch die manuelle Migrationszeit um 95 % verkürzt wurde.",
@@ -3291,7 +3317,8 @@ window.T = {
     "tip2_desc": "Bash-Skript, das die Installation des neuesten stabilen Flutter SDK unter Arch Linux automatisiert: ruft automatisch die neueste Version von der offiziellen Quelle ab, konfiguriert Umgebungsvariablen über drei Shells (Bash, Zsh und Fish) und legt das neueste OpenJDK als Standard über <code>archlinux-java</code> in einem Schritt fest.",
     "tip_img_tag": "📸 Erweiterungs- und Fehler-Screenshot",
     "tip_vid_tag": "🎬 Demonstrationsvideo",
-    "footer": "Entworfen und entwickelt von <b>Hossam Hassan Majrashi</b> © 2026 – Alle Projekte auf GitHub verfügbar"
+    "footer": "Entworfen und entwickelt von <b>Hossam Hassan Majrashi</b> © 2026 – Alle Projekte auf GitHub verfügbar",
+    "exp1_period_hijri": "Schaban 1447 n.H. — 17. Safar 1448 n.H."
   },
   "pt": {
     "brand1": "Hossam",
@@ -3316,7 +3343,7 @@ window.T = {
     "exp_title": "💼 Emprego atual",
     "exp1_title": "Suporte de TI / Assistente de Sistemas - Suporte de TI e Assistente de Sistemas",
     "exp1_co": "Empresa Almajarah",
-    "exp1_period": "Fevereiro de 2026 - agosto de 2026",
+    "exp1_period": "Fevereiro de 2026 - 31 de julho de 2026",
     "exp1_li1": "Projetei e desenvolvi o <b>CaseDesk</b>, um sistema de gerenciamento de tickets de suporte para filiais e funcionários — arquitetura Offline-First com bancos de dados duplos (Hive local + nuvem via PHP REST APIs).",
     "exp1_li2": "Desenvolvi o aplicativo <b>IT Software Center</b> para distribuição de software aprovado dentro da rede da empresa com detecção automática de atualizações e um gerenciador de download inteligente.",
     "exp1_li3": "Criei o <b>RatilConvert</b>, que processou e limpou <b>+715.463 registros de clientes</b> do Retail Pro e os exportou com 100% de compatibilidade para o Odoo ERP — reduziu o tempo de migração manual em 95%.",
@@ -3413,7 +3440,8 @@ window.T = {
     "tip2_desc": "Script Bash que automatiza a instalação do Flutter SDK estável mais recente no Arch Linux: busca automaticamente a versão mais recente da fonte oficial, configura variáveis ​​de ambiente em três shells (Bash, Zsh e Fish) e define o OpenJDK mais recente como padrão via <code>archlinux-java</code> em uma única etapa.",
     "tip_img_tag": "📸 Captura de tela de extensão e erro",
     "tip_vid_tag": "🎬 Vídeo de demonstração",
-    "footer": "Projetado e desenvolvido por <b>Hossam Hassan Majrashi</b> © 2026 — Todos os projetos disponíveis no GitHub"
+    "footer": "Projetado e desenvolvido por <b>Hossam Hassan Majrashi</b> © 2026 — Todos os projetos disponíveis no GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "zh": {
     "brand1": "Hossam",
@@ -3438,7 +3466,7 @@ window.T = {
     "exp_title": "💼 目前的工作",
     "exp1_title": "IT 支持/系统助理 — IT 支持和系统助理",
     "exp1_co": "阿尔马贾拉公司",
-    "exp1_period": "2026 年 2 月 — 2026 年 8 月",
+    "exp1_period": "2026 年 2 月 — 2026 年 7 月 31 日",
     "exp1_li1": "设计和开发了 <b>CaseDesk</b>，这是一个面向分支机构和员工的支持票证管理系统 - 具有双数据库的离线优先架构（本地 Hive + 通过 PHP REST API 的云）。",
     "exp1_li2": "开发了 <b>IT 软件中心</b> 应用程序，用于在公司网络内分发经过批准的软件，并具有自动更新检测和智能下载管理器。",
     "exp1_li3": "构建了 <b>RatilConvert</b>，它可以处理和清理 Retail Pro 中的 <b>+715,463 条客户记录</b>，并将其以 100% 兼容性导出到 Odoo ERP - 将手动迁移时间缩短 95%。",
@@ -3535,7 +3563,8 @@ window.T = {
     "tip2_desc": "Bash 脚本可在 Arch Linux 上自动安装最新稳定的 Flutter SDK：自动从官方来源获取最新版本，跨三个 shell（Bash、Zsh 和 Fish）配置环境变量，并通过 <code>archlinux-java</code> 一步将最新的 OpenJDK 设置为默认值。",
     "tip_img_tag": "📸 扩展和错误截图",
     "tip_vid_tag": "🎬 演示视频",
-    "footer": "由 <b>Hossam Hassan Majrashi</b> 设计和开发 © 2026 — 所有项目均可在 GitHub 上获取"
+    "footer": "由 <b>Hossam Hassan Majrashi</b> 设计和开发 © 2026 — 所有项目均可在 GitHub 上获取",
+    "exp1_period_hijri": "伊斯兰历 1447 年舍尔邦月 — 1448 年色法尔月 17 日"
   },
   "zh-TW": {
     "brand1": "Hossam",
@@ -3682,7 +3711,7 @@ window.T = {
     "exp_title": "💼現在の仕事",
     "exp1_title": "IT サポート / システム アシスタント — IT サポートおよびシステム アシスタント",
     "exp1_co": "アルマジャラ・カンパニー",
-    "exp1_period": "2026年2月 — 2026年8月",
+    "exp1_period": "2026年2月 — 2026年7月31日",
     "exp1_li1": "支店および従業員向けのサポート チケット管理システムである <b>CaseDesk</b> を設計および開発しました。デュアル データベース (ローカル Hive + PHP REST API を介したクラウド) を備えたオフライン ファースト アーキテクチャです。",
     "exp1_li2": "自動更新検出とスマート ダウンロード マネージャーを備えた承認済みソフトウェアを社内ネットワーク内に配布する<b>IT ソフトウェア センター</b> アプリを開発しました。",
     "exp1_li3": "Retail Pro からの <b>+715,463 件の顧客レコード</b> を処理およびクリーンアップし、100% の互換性を持って Odoo ERP にエクスポートする <b>RutilConvert</b> を構築しました。手動による移行時間を 95% 削減しました。",
@@ -3779,7 +3808,8 @@ window.T = {
     "tip2_desc": "Arch Linux への最新の安定した Flutter SDK のインストールを自動化する Bash スクリプト: 公式ソースから最新リリースを自動的に取得し、3 つのシェル (Bash、Zsh、Fish) にわたって環境変数を構成し、<code>archlinux-java</code> 経由で最新の OpenJDK を 1 ステップでデフォルトとして設定します。",
     "tip_img_tag": "📸 拡張機能とエラーのスクリーンショット",
     "tip_vid_tag": "🎬 デモビデオ",
-    "footer": "<b>ホッサム・ハッサン・マジュラシ</b>によって設計および開発されました © 2026 — すべてのプロジェクトは GitHub で利用可能です"
+    "footer": "<b>ホッサム・ハッサン・マジュラシ</b>によって設計および開発されました © 2026 — すべてのプロジェクトは GitHub で利用可能です",
+    "exp1_period_hijri": "ヒジュラ暦1447年シャアバーン — 1448年サファル17日"
   },
   "ko": {
     "brand1": "Hossam",
@@ -3804,7 +3834,7 @@ window.T = {
     "exp_title": "💼 현재 직업",
     "exp1_title": "IT 지원/시스템 어시스턴트 - IT 지원 및 시스템 어시스턴트",
     "exp1_co": "알마자라 컴퍼니",
-    "exp1_period": "2026년 2월 — 2026년 8월",
+    "exp1_period": "2026년 2월 — 2026년 7월 31일",
     "exp1_li1": "지점 및 직원을 위한 지원 티켓 관리 시스템인 <b>CaseDesk</b>를 설계 및 개발했습니다. 이중 데이터베이스(PHP REST API를 통한 로컬 Hive + 클라우드)를 갖춘 오프라인 우선 아키텍처입니다.",
     "exp1_li2": "자동 업데이트 감지 및 스마트 다운로드 관리자를 통해 회사 네트워크 내부에 승인된 소프트웨어를 배포하기 위한 <b>IT 소프트웨어 센터</b> 앱을 개발했습니다.",
     "exp1_li3": "Retail Pro에서 <b>715,463개 이상의 고객 기록</b>을 처리 및 정리하고 이를 Odoo ERP와 100% 호환하여 내보내는 <b>RatilConvert</b>를 구축하여 수동 마이그레이션 시간을 95% 단축했습니다.",
@@ -3901,7 +3931,8 @@ window.T = {
     "tip2_desc": "Arch Linux에 안정적인 최신 Flutter SDK 설치를 자동화하는 Bash 스크립트: 공식 소스에서 자동으로 최신 릴리스를 가져오고, 세 가지 셸(Bash, Zsh 및 Fish)에 걸쳐 환경 변수를 구성하고, <code>archlinux-java</code>를 통해 한 단계로 최신 OpenJDK를 기본값으로 설정합니다.",
     "tip_img_tag": "📸 확장 프로그램 및 오류 스크린샷",
     "tip_vid_tag": "🎬 시연 영상",
-    "footer": "<b>Hossam Hassan Majrashi</b>가 디자인하고 개발함 © 2026 — GitHub에서 모든 프로젝트 이용 가능"
+    "footer": "<b>Hossam Hassan Majrashi</b>가 디자인하고 개발함 © 2026 — GitHub에서 모든 프로젝트 이용 가능",
+    "exp1_period_hijri": "이슬람력 1447년 샤으반 — 1448년 사파르 17일"
   },
   "ku": {
     "brand1": "Hossam",
@@ -3926,7 +3957,7 @@ window.T = {
     "exp_title": "💼 Karê Niha",
     "exp1_title": "Piştgiriya IT / Alîkarê Pergalê - Piştgiriya IT & Alîkarê Pergalê",
     "exp1_co": "Şirketa Almajarah",
-    "exp1_period": "Sibat 2026 - Tebax 2026",
+    "exp1_period": "Sibat 2026 - 31 Tîrmeh 2026",
     "exp1_li1": "Sêwirandin û pêşve xistin <b>CaseDesk</b>, pergalek rêveberiya bilêtê ya piştgiriyê ji bo şax û karmendan - Mîmariya Offline-Yekemîn bi databasên dualî (Hive herêmî + ewr bi navgîniya API-yên PHP REST).",
     "exp1_li2": "Serlêdana <b>Navenda Nermalava IT</b> ya pêşkeftî ji bo belavkirina nermalava pejirandî di hundurê tora pargîdaniyê de bi vedîtina nûvekirina otomatîkî û rêveberek dakêşanê ya jîr.",
     "exp1_li3": "<b>RatilConvert</b> çêkir, ku <b>+715,463 tomarên xerîdar</b> ji Retail Pro hilanî û paqij kir û bi 100% lihevhatina Odoo ERP re hinarde kir - dema koça bi destan ji sedî 95 kêm kir.",
@@ -4023,7 +4054,8 @@ window.T = {
     "tip2_desc": "Skrîpta Bash ya ku sazkirina Flutter SDK-ya herî dawî ya stabîl li ser Arch Linux otomatîk dike: bixweber serbestberdana herî nû ji çavkaniya fermî digire, guhêrbarên hawîrdorê li sê pelan (Bash, Zsh, û Fish) mîheng dike, û OpenJDK-a herî dawî bi navgîniya <code>archlinux-java</code> di yek gavê de wekî xwerû destnîşan dike.",
     "tip_img_tag": "📸 Dîmena Berfireh & Çewtî",
     "tip_vid_tag": "🎬 Vîdyoya Xwepêşandanê",
-    "footer": "Ji hêla <b>Hossam Hassan Majrashi ve hatî sêwirandin û pêşve xistin</b> © 2026 — Hemî projeyên li ser GitHub hene"
+    "footer": "Ji hêla <b>Hossam Hassan Majrashi ve hatî sêwirandin û pêşve xistin</b> © 2026 — Hemî projeyên li ser GitHub hene",
+    "exp1_period_hijri": "Şeban 1447 K — 17 Sefer 1448 K"
   },
   "gu": {
     "brand1": "Hossam",
@@ -4048,7 +4080,7 @@ window.T = {
     "exp_title": "💼 વર્તમાન નોકરી",
     "exp1_title": "આઈટી સપોર્ટ / સિસ્ટમ્સ આસિસ્ટન્ટ - આઈટી સપોર્ટ અને સિસ્ટમ્સ આસિસ્ટન્ટ",
     "exp1_co": "અલમાજરહ કંપની",
-    "exp1_period": "ફેબ્રુઆરી 2026 - ઓગસ્ટ 2026",
+    "exp1_period": "ફેબ્રુઆરી 2026 - 31 જુલાઈ 2026",
     "exp1_li1": "ડિઝાઇન અને વિકસિત <b>કેસડેસ્ક</b>, શાખાઓ અને કર્મચારીઓ માટે સપોર્ટ ટિકિટ મેનેજમેન્ટ સિસ્ટમ — ડ્યુઅલ ડેટાબેઝ સાથે ઑફલાઇન-પ્રથમ આર્કિટેક્ચર (PHP REST API દ્વારા સ્થાનિક Hive + ક્લાઉડ).",
     "exp1_li2": "ઓટોમેટિક અપડેટ ડિટેક્શન અને સ્માર્ટ ડાઉનલોડ મેનેજર સાથે કંપની નેટવર્કની અંદર માન્ય સોફ્ટવેરનું વિતરણ કરવા માટે <b>IT સોફ્ટવેર સેન્ટર</b> એપ્લિકેશન વિકસાવી છે.",
     "exp1_li3": "બિલ્ટ <b>RatilConvert</b>, જેણે રિટેલ પ્રોમાંથી <b>+715,463 ગ્રાહક રેકોર્ડ્સ</b> પર પ્રક્રિયા કરી અને સાફ કરી અને તેમને Odoo ERP પર 100% સુસંગતતા સાથે નિકાસ કર્યા — મેન્યુઅલ સ્થળાંતરનો સમય 95% ઘટાડ્યો.",
@@ -4145,7 +4177,8 @@ window.T = {
     "tip2_desc": "Bash સ્ક્રિપ્ટ કે જે આર્ક Linux પર નવીનતમ સ્થિર ફ્લટર SDK ઇન્સ્ટોલ કરવાનું સ્વચાલિત કરે છે: આપમેળે સત્તાવાર સ્ત્રોતમાંથી નવીનતમ પ્રકાશન મેળવે છે, ત્રણ શેલ્સ (બાશ, Zsh અને માછલી) પર પર્યાવરણ ચલોને ગોઠવે છે, અને એક પગલામાં <code>archlinux-java</code> દ્વારા નવીનતમ OpenJDK ને ડિફોલ્ટ તરીકે સેટ કરે છે.",
     "tip_img_tag": "📸 એક્સ્ટેંશન અને એરર સ્ક્રીનશોટ",
     "tip_vid_tag": "🎬 પ્રદર્શન વિડિઓ",
-    "footer": "<b>હોસમ હસન મજરાશી</b> દ્વારા ડિઝાઇન અને વિકસિત © 2026 — GitHub પર ઉપલબ્ધ તમામ પ્રોજેક્ટ્સ"
+    "footer": "<b>હોસમ હસન મજરાશી</b> દ્વારા ડિઝાઇન અને વિકસિત © 2026 — GitHub પર ઉપલબ્ધ તમામ પ્રોજેક્ટ્સ",
+    "exp1_period_hijri": "શાબાન 1447 — 17 સફર 1448"
   },
   "mr": {
     "brand1": "Hossam",
@@ -4170,7 +4203,7 @@ window.T = {
     "exp_title": "💼 सध्याची नोकरी",
     "exp1_title": "आयटी सपोर्ट / सिस्टम असिस्टंट — आयटी सपोर्ट आणि सिस्टम असिस्टंट",
     "exp1_co": "अल्माजराह कंपनी",
-    "exp1_period": "फेब्रुवारी 2026 - ऑगस्ट 2026",
+    "exp1_period": "फेब्रुवारी 2026 - 31 जुलै 2026",
     "exp1_li1": "डिझाईन आणि विकसित <b>केसडेस्क</b>, शाखा आणि कर्मचाऱ्यांसाठी एक समर्थन तिकीट व्यवस्थापन प्रणाली — ड्युअल डेटाबेससह ऑफलाइन-फर्स्ट आर्किटेक्चर (PHP REST API द्वारे स्थानिक Hive + क्लाउड).",
     "exp1_li2": "ऑटोमॅटिक अपडेट डिटेक्शन आणि स्मार्ट डाउनलोड मॅनेजरसह कंपनी नेटवर्कमध्ये मंजूर सॉफ्टवेअर वितरित करण्यासाठी <b>IT सॉफ्टवेअर सेंटर</b> ॲप विकसित केले.",
     "exp1_li3": "बिल्ट <b>RatilConvert</b>, ज्याने रिटेल प्रो कडून <b>+715,463 ग्राहक रेकॉर्ड</b> प्रक्रिया आणि साफ केले आणि त्यांना Odoo ERP वर 100% सुसंगततेसह निर्यात केले — मॅन्युअल स्थलांतर वेळ 95% कमी करा.",
@@ -4267,7 +4300,8 @@ window.T = {
     "tip2_desc": "Bash स्क्रिप्ट जी Arch Linux वर नवीनतम स्थिर Flutter SDK स्थापित करणे स्वयंचलित करते: अधिकृत स्त्रोताकडून स्वयंचलितपणे नवीनतम प्रकाशन प्राप्त करते, तीन शेल (बॅश, Zsh आणि फिश) मध्ये पर्यावरण व्हेरिएबल्स कॉन्फिगर करते आणि एका चरणात <code>archlinux-java</code> द्वारे नवीनतम OpenJDK डीफॉल्ट म्हणून सेट करते.",
     "tip_img_tag": "📸 विस्तार आणि त्रुटी स्क्रीनशॉट",
     "tip_vid_tag": "🎬 प्रात्यक्षिक व्हिडिओ",
-    "footer": "<b>होसम हसन मजराशी</b> द्वारे डिझाइन आणि विकसित केले आहे © 2026 — सर्व प्रकल्प GitHub वर उपलब्ध आहेत"
+    "footer": "<b>होसम हसन मजराशी</b> द्वारे डिझाइन आणि विकसित केले आहे © 2026 — सर्व प्रकल्प GitHub वर उपलब्ध आहेत",
+    "exp1_period_hijri": "शाबान 1447 — 17 सफर 1448"
   },
   "nl": {
     "brand1": "Hossam",
@@ -4292,7 +4326,7 @@ window.T = {
     "exp_title": "💼Huidige baan",
     "exp1_title": "IT-ondersteuning / systeemassistent - IT-ondersteuning en systeemassistent",
     "exp1_co": "Almajarah-bedrijf",
-    "exp1_period": "Februari 2026 — augustus 2026",
+    "exp1_period": "Februari 2026 — 31 juli 2026",
     "exp1_li1": "Ontworpen en ontwikkeld <b>CaseDesk</b>, een supportticketbeheersysteem voor vestigingen en medewerkers - Offline-First architectuur met dubbele databases (lokale Hive + cloud via PHP REST API's).",
     "exp1_li2": "Ontwikkelde <b>IT Software Center</b> app om goedgekeurde software binnen het bedrijfsnetwerk te distribueren met automatische updatedetectie en een slimme downloadmanager.",
     "exp1_li3": "<b>RatilConvert</b> gebouwd, dat <b>+715.463 klantrecords</b> uit Retail Pro verwerkte en opschoonde en deze met 100% compatibiliteit naar Odoo ERP exporteerde - verkortte de handmatige migratietijd met 95%.",
@@ -4389,7 +4423,8 @@ window.T = {
     "tip2_desc": "Bash-script dat de installatie van de nieuwste stabiele Flutter SDK op Arch Linux automatiseert: haalt automatisch de nieuwste release op van de officiële bron, configureert omgevingsvariabelen over drie shells (Bash, Zsh en Fish) en stelt de nieuwste OpenJDK als standaard in via <code>archlinux-java</code> in één stap.",
     "tip_img_tag": "📸 Schermafbeelding van extensie en fout",
     "tip_vid_tag": "🎬Demonstratievideo",
-    "footer": "Ontworpen en ontwikkeld door <b>Hossam Hassan Majrashi</b> © 2026 — Alle projecten beschikbaar op GitHub"
+    "footer": "Ontworpen en ontwikkeld door <b>Hossam Hassan Majrashi</b> © 2026 — Alle projecten beschikbaar op GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "pl": {
     "brand1": "Hossam",
@@ -4414,7 +4449,7 @@ window.T = {
     "exp_title": "💼 Obecna praca",
     "exp1_title": "Wsparcie IT / Asystent systemów — Asystent wsparcia IT i systemów",
     "exp1_co": "Firma Almajarah",
-    "exp1_period": "luty 2026 – sierpień 2026",
+    "exp1_period": "luty 2026 – 31 lipca 2026",
     "exp1_li1": "Zaprojektowano i opracowano <b>CaseDesk</b>, system zarządzania zgłoszeniami wsparcia dla oddziałów i pracowników — architektura Offline-First z podwójnymi bazami danych (lokalny Hive + chmura poprzez API REST PHP).",
     "exp1_li2": "Opracowano aplikację <b>IT Software Center</b> do dystrybucji zatwierdzonego oprogramowania w sieci firmowej z automatycznym wykrywaniem aktualizacji i inteligentnym menedżerem pobierania.",
     "exp1_li3": "Zbudowano <b>RatilConvert</b>, który przetworzył i wyczyścił <b>+715 463 rekordów klientów</b> z Retail Pro i wyeksportował je ze 100% kompatybilnością do Odoo ERP — skrócił czas ręcznej migracji o 95%.",
@@ -4511,7 +4546,8 @@ window.T = {
     "tip2_desc": "Skrypt Bash, który automatyzuje instalację najnowszego stabilnego zestawu SDK Flutter na Arch Linux: automatycznie pobiera najnowszą wersję z oficjalnego źródła, konfiguruje zmienne środowiskowe w trzech powłokach (Bash, Zsh i Fish) i ustawia najnowszy OpenJDK jako domyślny poprzez <code>archlinux-java</code> w jednym kroku.",
     "tip_img_tag": "📸 Zrzut ekranu rozszerzenia i błędu",
     "tip_vid_tag": "🎬 Film demonstracyjny",
-    "footer": "Zaprojektowane i opracowane przez <b>Hossama Hassana Majrashiego</b> © 2026 — Wszystkie projekty dostępne na GitHub"
+    "footer": "Zaprojektowane i opracowane przez <b>Hossama Hassana Majrashiego</b> © 2026 — Wszystkie projekty dostępne na GitHub",
+    "exp1_period_hijri": "Szaban 1447 AH — 17 Safar 1448 AH"
   },
   "ro": {
     "brand1": "Hossam",
@@ -4536,7 +4572,7 @@ window.T = {
     "exp_title": "💼 Loc de muncă actual",
     "exp1_title": "Suport IT / Asistent de sisteme — Suport IT și Asistent de sisteme",
     "exp1_co": "Compania Almajarah",
-    "exp1_period": "februarie 2026 — august 2026",
+    "exp1_period": "februarie 2026 — 31 iulie 2026",
     "exp1_li1": "Proiectat și dezvoltat <b>CaseDesk</b>, un sistem de gestionare a biletelor de asistență pentru sucursale și angajați — Arhitectură Offline-First cu baze de date duale (Hive local + cloud prin API-urile PHP REST).",
     "exp1_li2": "A dezvoltat aplicația <b>IT Software Center</b> pentru a distribui software-ul aprobat în rețeaua companiei cu detectarea automată a actualizărilor și un manager inteligent de descărcare.",
     "exp1_li3": "Am creat <b>RatilConvert</b>, care a procesat și curățat <b>+715.463 de înregistrări ale clienților</b> de la Retail Pro și le-a exportat cu compatibilitate de 100% cu Odoo ERP - reducând timpul de migrare manuală cu 95%.",
@@ -4633,7 +4669,8 @@ window.T = {
     "tip2_desc": "Script Bash care automatizează instalarea celui mai recent SDK Flutter stabil pe Arch Linux: preia automat cea mai nouă versiune de la sursa oficială, configurează variabilele de mediu în trei shell-uri (Bash, Zsh și Fish) și setează cel mai recent OpenJDK ca implicit prin <code>archlinux-java</code> într-un singur pas.",
     "tip_img_tag": "📸 Captură de ecran cu extensie și eroare",
     "tip_vid_tag": "🎬 Video demonstrativ",
-    "footer": "Proiectat și dezvoltat de <b>Hossam Hassan Majrashi</b> © 2026 — Toate proiectele disponibile pe GitHub"
+    "footer": "Proiectat și dezvoltat de <b>Hossam Hassan Majrashi</b> © 2026 — Toate proiectele disponibile pe GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "el": {
     "brand1": "Hossam",
@@ -4658,7 +4695,7 @@ window.T = {
     "exp_title": "💼 Τρέχουσα εργασία",
     "exp1_title": "Υποστήριξη IT / Systems Assistant — Υποστήριξη IT & Systems Assistant",
     "exp1_co": "Εταιρεία Almajarah",
-    "exp1_period": "Φεβρουάριος 2026 - Αύγουστος 2026",
+    "exp1_period": "Φεβρουάριος 2026 - 31 Ιουλίου 2026",
     "exp1_li1": "Σχεδιάστηκε και ανέπτυξε το <b>CaseDesk</b>, ένα σύστημα διαχείρισης εισιτηρίων υποστήριξης για υποκαταστήματα και υπαλλήλους — Αρχιτεκτονική Offline-First με διπλές βάσεις δεδομένων (τοπικό Hive + cloud μέσω PHP REST API).",
     "exp1_li2": "Αναπτύχθηκε η εφαρμογή <b>IT Software Center</b> για τη διανομή εγκεκριμένου λογισμικού εντός του εταιρικού δικτύου με αυτόματη ανίχνευση ενημερώσεων και έξυπνο διαχειριστή λήψεων.",
     "exp1_li3": "Κατασκευάστηκε το <b>RatilConvert</b>, το οποίο επεξεργάστηκε και καθάρισε <b>+715.463 εγγραφές πελατών</b> από το Retail Pro και τα εξήγαγε με 100% συμβατότητα στο Odoo ERP — μείωσε τον χρόνο μη αυτόματης μετεγκατάστασης κατά 95%.",
@@ -4755,7 +4792,8 @@ window.T = {
     "tip2_desc": "Σενάριο Bash που αυτοματοποιεί την εγκατάσταση του πιο πρόσφατου σταθερού Flutter SDK στο Arch Linux: ανακτά αυτόματα την πιο πρόσφατη έκδοση από την επίσημη πηγή, ρυθμίζει τις μεταβλητές περιβάλλοντος σε τρία κελύφη (Bash, Zsh και Fish) και ορίζει το πιο πρόσφατο OpenJDK ως προεπιλογή μέσω <code>archlinux-java</code> σε ένα βήμα.",
     "tip_img_tag": "📸 Στιγμιότυπο οθόνης επέκτασης και σφάλματος",
     "tip_vid_tag": "🎬 Βίντεο επίδειξης",
-    "footer": "Σχεδιάστηκε και αναπτύχθηκε από τον <b>Hossam Hassan Majrashi</b> © 2026 — Όλα τα έργα διαθέσιμα στο GitHub"
+    "footer": "Σχεδιάστηκε και αναπτύχθηκε από τον <b>Hossam Hassan Majrashi</b> © 2026 — Όλα τα έργα διαθέσιμα στο GitHub",
+    "exp1_period_hijri": "Σααμπάν 1447 Ε.Ε. — 17 Σαφάρ 1448 Ε.Ε."
   },
   "am": {
     "brand1": "Hossam",
@@ -4780,7 +4818,7 @@ window.T = {
     "exp_title": "💼 የአሁን ስራ",
     "exp1_title": "የአይቲ ድጋፍ / የስርዓት ረዳት - የአይቲ ድጋፍ እና የስርዓት ረዳት",
     "exp1_co": "አልማጃራህ ኩባንያ",
-    "exp1_period": "ፌብሩዋሪ 2026 - ኦገስት 2026",
+    "exp1_period": "ፌብሩዋሪ 2026 - 31 ጁላይ 2026",
     "exp1_li1": "የተነደፈ እና የዳበረ <b>ኬዝ ዴስክ</b>፣ ለቅርንጫፎች እና ሰራተኞች የድጋፍ ትኬት አስተዳደር ስርዓት — ከመስመር ውጭ - የመጀመሪያ አርክቴክቸር ባለሁለት ዳታቤዝ (አካባቢያዊ ቀፎ + ደመና በ PHP REST APIs)።",
     "exp1_li2": "በኩባንያው አውታረመረብ ውስጥ የጸደቁ ሶፍትዌሮችን በራስ-ሰር የማዘመን ማወቂያ እና በስማርት አውርድ አስተዳዳሪ ለማሰራጨት <b>የአይቲ ሶፍትዌር ማዕከል</b> መተግበሪያ ሰራ።",
     "exp1_li3": "አብሮ የተሰራ <b>RatilConvert</b>፣<b>+715,463 የደንበኛ መዝገቦችን</b>ን ከችርቻሮ ፕሮቶኮል አጽድቶ በ100% ተኳሃኝነት ለኦዱ ኢአርፒ ወደ ውጭ የላካቸው - በእጅ የሚሰደዱበት ጊዜ በ95% ቀንሷል።",
@@ -4877,7 +4915,8 @@ window.T = {
     "tip2_desc": "የቅርብ ጊዜውን የተረጋጋ ፍሉተር ኤስዲኬን በአርክ ሊኑክስ ላይ በራስ ሰር የሚጭን ባሽ ስክሪፕት፡ አዲሱን የተለቀቀውን በራስ ሰር ከኦፊሴላዊው ምንጭ ያመጣል፣ የአካባቢ ተለዋዋጮችን በሶስት ዛጎሎች (Bash፣ Zsh እና Fish) ያዋቅራል፣ እና የቅርብ ጊዜውን የOpenJDK በነባሪ በ<code>archlinux-java</code> በአንድ እርምጃ ያዘጋጃል።",
     "tip_img_tag": "📸 ቅጥያ እና ስህተት ቅጽበታዊ ገጽ እይታ",
     "tip_vid_tag": "🎬 ማሳያ ቪዲዮ",
-    "footer": "የተነደፈ እና የተገነባ በ<b>ሆሳም ሀሰን ማጃራሺ</b> © 2026 — ሁሉም ፕሮጀክቶች በ GitHub ላይ ይገኛሉ"
+    "footer": "የተነደፈ እና የተገነባ በ<b>ሆሳም ሀሰን ማጃራሺ</b> © 2026 — ሁሉም ፕሮጀክቶች በ GitHub ላይ ይገኛሉ",
+    "exp1_period_hijri": "ሻዕባን 1447 ሂ. — 17 ሰፈር 1448 ሂ."
   },
   "ne": {
     "brand1": "Hossam",
@@ -4902,7 +4941,7 @@ window.T = {
     "exp_title": "💼 हालको जागिर",
     "exp1_title": "आईटी समर्थन / प्रणाली सहायक - आईटी समर्थन र प्रणाली सहायक",
     "exp1_co": "अल्माजरह कम्पनी",
-    "exp1_period": "फेब्रुअरी 2026 - अगस्त 2026",
+    "exp1_period": "फेब्रुअरी 2026 - 31 जुलाई 2026",
     "exp1_li1": "डिजाइन र विकास गरिएको <b>केसडेस्क</b>, शाखा र कर्मचारीहरूका लागि समर्थन टिकट व्यवस्थापन प्रणाली — डुअल डाटाबेसहरू (PHP REST API मार्फत स्थानीय Hive + क्लाउड) भएको अफलाइन-पहिलो वास्तुकला।",
     "exp1_li2": "स्वचालित अपडेट पत्ता लगाउने र स्मार्ट डाउनलोड प्रबन्धकको साथ कम्पनी नेटवर्क भित्र स्वीकृत सफ्टवेयर वितरण गर्न <b>IT सफ्टवेयर केन्द्र</b> एप विकसित गरियो।",
     "exp1_li3": "निर्मित <b>RatilConvert</b>, जसले Retail Pro बाट <b>+715,463 ग्राहक रेकर्डहरू</b> लाई प्रशोधन र सफा गर्यो र तिनीहरूलाई Odoo ERP मा 100% अनुकूलताका साथ निर्यात गर्‍यो — म्यानुअल माइग्रेसन समय 95% घटाउनुहोस्।",
@@ -4999,7 +5038,8 @@ window.T = {
     "tip2_desc": "बास स्क्रिप्ट जसले आर्क लिनक्समा नवीनतम स्थिर फ्लुटर SDK स्थापना गर्न स्वचालित गर्छ: आधिकारिक स्रोतबाट स्वचालित रूपमा नयाँ रिलीज ल्याउँछ, तीनवटा शेलहरू (ब्याश, Zsh, र माछा) मा वातावरण चर कन्फिगर गर्दछ, र एक चरणमा <code>archlinux-java</code> मार्फत पछिल्लो OpenJDK लाई पूर्वनिर्धारित रूपमा सेट गर्दछ।",
     "tip_img_tag": "📸 विस्तार र त्रुटि स्क्रिनसट",
     "tip_vid_tag": "🎬 प्रदर्शन भिडियो",
-    "footer": "<b>Hossam Hassan Majrashi</b> द्वारा डिजाइन र विकास © 2026 — GitHub मा उपलब्ध सबै परियोजनाहरू"
+    "footer": "<b>Hossam Hassan Majrashi</b> द्वारा डिजाइन र विकास © 2026 — GitHub मा उपलब्ध सबै परियोजनाहरू",
+    "exp1_period_hijri": "शाबान 1447 हिजरी — 17 सफ़र 1448 हिजरी"
   },
   "yo": {
     "brand1": "Hossam",
@@ -5024,7 +5064,7 @@ window.T = {
     "exp_title": "💼 Iṣẹ lọwọlọwọ",
     "exp1_title": "Atilẹyin IT / Iranlọwọ Awọn ọna ṣiṣe - Atilẹyin IT & Iranlọwọ Awọn ọna ṣiṣe",
     "exp1_co": "Ile-iṣẹ Almajarah",
-    "exp1_period": "Kínní 2026 - Oṣu Kẹjọ ọdun 2026",
+    "exp1_period": "Kínní 2026 - Oṣu Keje 31, 2026",
     "exp1_li1": "Ti ṣe apẹrẹ ati idagbasoke <b>CaseDesk</b>, eto iṣakoso tikẹti atilẹyin fun awọn ẹka ati awọn oṣiṣẹ – Aisinipo-First faaji pẹlu awọn apoti isura infomesonu meji (awọ Hive + agbegbe nipasẹ PHP REST APIs).",
     "exp1_li2": "Ti ṣe agbekalẹ <b>Ile-iṣẹ sọfitiwia IT</b> app lati pin kaakiri sọfitiwia ti a fọwọsi inu nẹtiwọọki ile-iṣẹ pẹlu iṣawari imudojuiwọn adaṣe ati oluṣakoso igbasilẹ ọlọgbọn kan.",
     "exp1_li3": "Ti a ṣe <b>RatilConvert</b>, eyiti o ṣe ilana ati ti mọtoto <b>+ 715,463 awọn igbasilẹ alabara</b> lati Retail Pro ati gbejade wọn pẹlu ibaramu 100% si Odoo ERP - ge akoko ijira afọwọṣe nipasẹ 95%.",
@@ -5121,7 +5161,8 @@ window.T = {
     "tip2_desc": "Iwe afọwọkọ Bash ti o ṣe adaṣe fifi sori ẹrọ iduroṣinṣin Flutter SDK tuntun lori Arch Linux: mu idasilẹ tuntun laifọwọyi lati orisun osise, tunto awọn oniyipada ayika kọja awọn ikarahun mẹta (Bash, Zsh, ati Fish), ati ṣeto OpenJDK tuntun bi aiyipada nipasẹ <koodu>archlinux-java </code> ni igbesẹ kan.",
     "tip_img_tag": "📸 Ifaagun & Aṣiṣe Sikirinifoto",
     "tip_vid_tag": "🎬 Fidio Afihan",
-    "footer": "Ti ṣe apẹrẹ ati idagbasoke nipasẹ <b>Hossam Hassan Majrashi</b> © 2026 — Gbogbo awọn iṣẹ akanṣe ti o wa lori GitHub"
+    "footer": "Ti ṣe apẹrẹ ati idagbasoke nipasẹ <b>Hossam Hassan Majrashi</b> © 2026 — Gbogbo awọn iṣẹ akanṣe ti o wa lori GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "fil": {
     "brand1": "Hossam",
@@ -5146,7 +5187,7 @@ window.T = {
     "exp_title": "💼 Kasalukuyang Trabaho",
     "exp1_title": "IT Support / Systems Assistant — IT Support at Systems Assistant",
     "exp1_co": "Almajarah Company",
-    "exp1_period": "Pebrero 2026 — Agosto 2026",
+    "exp1_period": "Pebrero 2026 — Hulyo 31, 2026",
     "exp1_li1": "Dinisenyo at binuo ang <b>CaseDesk</b>, isang support ticket management system para sa mga sangay at empleyado — Offline-First architecture na may dalawahang database (lokal na Hive + cloud sa pamamagitan ng PHP REST API).",
     "exp1_li2": "Binuo ang <b>IT Software Center</b> na app upang ipamahagi ang naaprubahang software sa loob ng network ng kumpanya na may awtomatikong pag-detect ng update at isang matalinong download manager.",
     "exp1_li3": "Binuo ang <b>RatilConvert</b>, na nagproseso at naglinis ng <b>+715,463 na mga rekord ng customer</b> mula sa Retail Pro at nag-export ng mga ito nang may 100% compatibility sa Odoo ERP — pinutol ang manu-manong oras ng paglipat ng 95%.",
@@ -5243,7 +5284,8 @@ window.T = {
     "tip2_desc": "Bash script na nag-o-automate sa pag-install ng pinakabagong stable Flutter SDK sa Arch Linux: awtomatikong kinukuha ang pinakabagong release mula sa opisyal na pinagmulan, kino-configure ang mga variable ng kapaligiran sa tatlong shell (Bash, Zsh, at Fish), at itinatakda ang pinakabagong OpenJDK bilang default sa pamamagitan ng <code>archlinux-java</code> sa isang hakbang.",
     "tip_img_tag": "📸 Screenshot ng Extension at Error",
     "tip_vid_tag": "🎬 Demonstration Video",
-    "footer": "Dinisenyo at binuo ni <b>Hossam Hassan Majrashi</b> © 2026 — Lahat ng proyekto ay available sa GitHub"
+    "footer": "Dinisenyo at binuo ni <b>Hossam Hassan Majrashi</b> © 2026 — Lahat ng proyekto ay available sa GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "my": {
     "brand1": "Hossam",
@@ -5268,7 +5310,7 @@ window.T = {
     "exp_title": "💼 လက်ရှိအလုပ်",
     "exp1_title": "အိုင်တီပံ့ပိုးမှု / စနစ်များလက်ထောက် — IT ပံ့ပိုးကူညီမှုနှင့် စနစ်များလက်ထောက်",
     "exp1_co": "Almajarah ကုမ္ပဏီ",
-    "exp1_period": "ဖေဖော်ဝါရီ 2026 မှ 2026 ခုနှစ် သြဂုတ်လ",
+    "exp1_period": "ဖေဖော်ဝါရီ 2026 မှ 2026 ခုနှစ် ဇူလိုင် 31 ရက်",
     "exp1_li1": "အကိုင်းအခက်များနှင့် ဝန်ထမ်းများအတွက် ပံ့ပိုးမှုပေးသည့် လက်မှတ်စီမံခန့်ခွဲမှုစနစ်ဖြစ်သော <b>CaseDesk</b> ကို ဒီဇိုင်းထုတ်ပြီး ဒေတာဘေ့စ်နှစ်ခုပါရှိသော အော့ဖ်လိုင်း-ပထမဗိသုကာ ( PHP REST APIs မှတစ်ဆင့် ဒေသတွင်း Hive + cloud)။",
     "exp1_li2": "အလိုအလျောက်အပ်ဒိတ်သိရှိနိုင်မှုနှင့် စမတ်ဒေါင်းလုဒ်မန်နေဂျာတို့နှင့်အတူ ကုမ္ပဏီကွန်ရက်အတွင်း အတည်ပြုထားသောဆော့ဖ်ဝဲကို ဖြန့်ဝေရန် <b>IT Software Center</b> အက်ပ်ကို တီထွင်ခဲ့သည်။",
     "exp1_li3": "Retail Pro မှ <b>+715,463 ဖောက်သည်မှတ်တမ်းများ</b> ကို စီမံပြီး ရှင်းထုတ်ပြီး Odoo ERP သို့ 100% လိုက်ဖက်ညီမှုဖြင့် ၎င်းတို့ကို တင်ပို့ရောင်းချသည့် <b>RatilConvert</b> ကို တည်ဆောက်ထားသည် — ကိုယ်တိုင် ပြောင်းရွှေ့ချိန်ကို 95% ဖြတ်ပါ။",
@@ -5365,7 +5407,8 @@ window.T = {
     "tip2_desc": "Arch Linux တွင် နောက်ဆုံးပေါ်တည်ငြိမ်သော Flutter SDK ကို အလိုအလျောက်ထည့်သွင်းပေးသည့် Bash script သည် တရားဝင်အရင်းအမြစ်မှ နောက်ဆုံးထွက်ရှိမှုကို အလိုအလျောက်ရယူကာ အခွံသုံးခု (Bash၊ Zsh၊ နှင့် Fish) တို့တွင် ပတ်ဝန်းကျင်ပြောင်းလဲမှုများကို စီစဉ်သတ်မှတ်ပေးပြီး နောက်ဆုံး OpenJDK ကို ပုံသေအဖြစ် <code>archlinux-java</code> မှတစ်ဆင့် အဆင့်တစ်ဆင့်တွင် သတ်မှတ်ပေးပါသည်။",
     "tip_img_tag": "📸 Extension & Error Screenshot",
     "tip_vid_tag": "🎬 သရုပ်ပြ ဗီဒီယို",
-    "footer": "<b>Hossam Hassan Majrashi</b> မှ ဒီဇိုင်းထုတ်ပြီး တီထွင်ထုတ်လုပ်ခဲ့သည် © 2026 — GitHub တွင် ရရှိနိုင်သော ပရောဂျက်အားလုံး"
+    "footer": "<b>Hossam Hassan Majrashi</b> မှ ဒီဇိုင်းထုတ်ပြီး တီထွင်ထုတ်လုပ်ခဲ့သည် © 2026 — GitHub တွင် ရရှိနိုင်သော ပရောဂျက်အားလုံး",
+    "exp1_period_hijri": "ရှာဗန် 1447 — 17 ဆာဖာ 1448"
   },
   "vi": {
     "brand1": "Hossam",
@@ -5390,7 +5433,7 @@ window.T = {
     "exp_title": "💼 Công việc hiện tại",
     "exp1_title": "Hỗ trợ CNTT / Trợ lý hệ thống - Hỗ trợ CNTT & Trợ lý hệ thống",
     "exp1_co": "Công ty Almajarah",
-    "exp1_period": "Tháng 2 năm 2026 — Tháng 8 năm 2026",
+    "exp1_period": "Tháng 2 năm 2026 — 31 Tháng 7 năm 2026",
     "exp1_li1": "Được thiết kế và phát triển <b>CaseDesk</b>, một hệ thống quản lý phiếu hỗ trợ dành cho các chi nhánh và nhân viên — Kiến trúc ngoại tuyến đầu tiên với cơ sở dữ liệu kép (Hive + đám mây cục bộ thông qua API PHP REST).",
     "exp1_li2": "Đã phát triển ứng dụng <b>Trung tâm phần mềm CNTT</b> để phân phối phần mềm đã được phê duyệt trong mạng công ty với tính năng phát hiện cập nhật tự động và trình quản lý tải xuống thông minh.",
     "exp1_li3": "Đã xây dựng <b>RatilConvert</b>, xử lý và làm sạch <b>+715.463 hồ sơ khách hàng</b> từ Retail Pro và xuất chúng với khả năng tương thích 100% với Odoo ERP — giảm 95% thời gian di chuyển thủ công.",
@@ -5487,7 +5530,8 @@ window.T = {
     "tip2_desc": "Tập lệnh Bash tự động cài đặt Flutter SDK ổn định mới nhất trên Arch Linux: tự động tìm nạp bản phát hành mới nhất từ ​​nguồn chính thức, định cấu hình các biến môi trường trên ba shell (Bash, Zsh và Fish) và đặt OpenJDK mới nhất làm mặc định thông qua <code>archlinux-java</code> trong một bước.",
     "tip_img_tag": "📸 Ảnh chụp màn hình tiện ích và lỗi",
     "tip_vid_tag": "🎬 Video minh họa",
-    "footer": "Được thiết kế và phát triển bởi <b>Hossam Hassan Majrashi</b> © 2026 — Tất cả dự án đều có trên GitHub"
+    "footer": "Được thiết kế và phát triển bởi <b>Hossam Hassan Majrashi</b> © 2026 — Tất cả dự án đều có trên GitHub",
+    "exp1_period_hijri": "Sha'ban 1447 AH — 17 Safar 1448 AH"
   },
   "th": {
     "brand1": "Hossam",
@@ -5512,7 +5556,7 @@ window.T = {
     "exp_title": "💼 งานปัจจุบัน",
     "exp1_title": "ฝ่ายสนับสนุนด้านไอที / ผู้ช่วยระบบ — ฝ่ายสนับสนุนด้านไอทีและผู้ช่วยระบบ",
     "exp1_co": "บริษัทอัลมาจาระห์",
-    "exp1_period": "กุมภาพันธ์ 2026 — สิงหาคม 2026",
+    "exp1_period": "กุมภาพันธ์ 2026 — 31 กรกฎาคม 2026",
     "exp1_li1": "ออกแบบและพัฒนา <b>CaseDesk</b> ซึ่งเป็นระบบจัดการตั๋วสำหรับสาขาและพนักงาน — สถาปัตยกรรมแบบออฟไลน์มาก่อนพร้อมฐานข้อมูลคู่ (Hive ภายใน + ระบบคลาวด์ผ่าน PHP REST API)",
     "exp1_li2": "พัฒนาแอป <b>IT Software Center</b> เพื่อเผยแพร่ซอฟต์แวร์ที่ได้รับอนุมัติภายในเครือข่ายบริษัทพร้อมการตรวจจับการอัปเดตอัตโนมัติและตัวจัดการการดาวน์โหลดอัจฉริยะ",
     "exp1_li3": "สร้าง <b>RatilConvert</b> ซึ่งประมวลผลและล้างบันทึกลูกค้า <b>+715,463</b> จาก Retail Pro และส่งออกด้วยความเข้ากันได้ 100% ไปยัง Odoo ERP — ลดเวลาการโยกย้ายด้วยตนเองลง 95%",
@@ -5609,7 +5653,8 @@ window.T = {
     "tip2_desc": "สคริปต์ทุบตีที่ทำการติดตั้ง Flutter SDK ที่เสถียรล่าสุดบน Arch Linux โดยอัตโนมัติ: ดึงข้อมูลรุ่นล่าสุดจากแหล่งที่มาอย่างเป็นทางการโดยอัตโนมัติ กำหนดค่าตัวแปรสภาพแวดล้อมในสามเชลล์ (Bash, Zsh และ Fish) และตั้งค่า OpenJDK ล่าสุดเป็นค่าเริ่มต้นผ่าน <code>archlinux-java</code> ในขั้นตอนเดียว",
     "tip_img_tag": "📸 ภาพหน้าจอส่วนขยายและข้อผิดพลาด",
     "tip_vid_tag": "📷 วีดีโอสาธิต",
-    "footer": "ออกแบบและพัฒนาโดย <b>Hossam Hassan Majrashi</b> © 2026 — โครงการทั้งหมดพร้อมใช้งานบน GitHub"
+    "footer": "ออกแบบและพัฒนาโดย <b>Hossam Hassan Majrashi</b> © 2026 — โครงการทั้งหมดพร้อมใช้งานบน GitHub",
+    "exp1_period_hijri": "ชะอ์บาน 1447 ฮ.ศ. — 17 เศาะฟัร 1448 ฮ.ศ."
   },
   "uk": {
     "brand1": "Hossam",
@@ -5634,7 +5679,7 @@ window.T = {
     "exp_title": "💼 Поточна робота",
     "exp1_title": "IT Support / Systems Assistant — Асистент з IT-підтримки та систем",
     "exp1_co": "Компанія Almajarah",
-    "exp1_period": "Лютий 2026 — серпень 2026",
+    "exp1_period": "Лютий 2026 — 31 липня 2026",
     "exp1_li1": "Розроблено та розроблено <b>CaseDesk</b>, систему керування запитами підтримки для філій і співробітників — архітектура Offline-First із подвійними базами даних (локальний Hive + хмара через PHP REST API).",
     "exp1_li2": "Розроблено додаток <b>IT Software Center</b> для розповсюдження схваленого програмного забезпечення в мережі компанії з автоматичним виявленням оновлень і розумним менеджером завантажень.",
     "exp1_li3": "Вбудований <b>RatilConvert</b>, який обробив і очистив <b>+715 463 клієнтських записів</b> із Retail Pro та експортував їх із 100% сумісністю до Odoo ERP — скоротив час ручної міграції на 95%.",
@@ -5731,7 +5776,8 @@ window.T = {
     "tip2_desc": "Сценарій Bash, який автоматизує встановлення останньої стабільної версії Flutter SDK на Arch Linux: автоматично отримує найновішу версію з офіційного джерела, налаштовує змінні середовища в трьох оболонках (Bash, Zsh і Fish) і встановлює найновішу версію OpenJDK за замовчуванням через <code>archlinux-java</code> за один крок.",
     "tip_img_tag": "📸 Знімок екрана розширення та помилки",
     "tip_vid_tag": "🎬 Демонстраційне відео",
-    "footer": "Дизайн і розробка: <b>Хоссам Хассан Маджраші</b> © 2026 — Усі проекти доступні на GitHub"
+    "footer": "Дизайн і розробка: <b>Хоссам Хассан Маджраші</b> © 2026 — Усі проекти доступні на GitHub",
+    "exp1_period_hijri": "Шабан 1447 г.х. — 17 Сафар 1448 г.х."
   },
   "ar": {
     "brand1": "حسام",
@@ -5757,7 +5803,7 @@ window.T = {
     "exp_title": "💼 العمل الحالي",
     "exp1_title": "دعم فني / مساعد أنظمة — IT Support &amp; Systems Assistant",
     "exp1_co": "شركة ركن المجرة التجارية | Almajarah",
-    "exp1_period": "فبراير 2026 — أغسطس 2026",
+    "exp1_period": "فبراير 2026 — 31 يوليو 2026",
     "exp1_intro": "خلال فترة عملي في الشركة، طوّرت أنظمة برمجية كاملة تُستخدم يومياً من الفروع والموظفين: نظام إدارة بلاغات دعم فني، منصة توزيع برامج داخلية، وأداة معالجة وترحيل بيانات ضخمة — إلى جانب تصميم وتوثيق البنية التحتية للشبكة ومتابعة مهام الصيانة والعتاد.",
     "exp1_li1": "تصميم وتطوير نظام <b>CaseDesk</b> لإدارة ومتابعة بلاغات الدعم الفني للفروع والموظفين — بمعمارية Offline-First وقاعدتي بيانات (Hive محلياً + سحابياً عبر PHP REST APIs).",
     "exp1_li2": "تطوير تطبيق <b>IT Software Center</b> لتوزيع البرامج المعتمدة داخل شبكة الشركة مع نظام كشف تحديثات تلقائي ومدير تحميل ذكي.",
@@ -5851,6 +5897,7 @@ window.T = {
     "contact_email": "البريد الإلكتروني",
     "contact_phone": "رقم التواصل",
     "contact_cv": "تحميل السيرة الذاتية",
-    "footer": "صُمم وطُوّر بواسطة <b>حسام حسن مجرشي</b> © 2026 — جميع المشاريع متاحة على GitHub"
+    "footer": "صُمم وطُوّر بواسطة <b>حسام حسن مجرشي</b> © 2026 — جميع المشاريع متاحة على GitHub",
+    "exp1_period_hijri": "شعبان 1447 هـ — 17 صفر 1448 هـ"
   }
 };
