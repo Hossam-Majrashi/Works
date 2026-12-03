@@ -1,0 +1,1576 @@
+{
+  "id": "03-dhcp",
+  "number": 3,
+  "title": "توزيع العناوين تلقائيًا",
+  "en": "Automatic addressing",
+  "description": "مكتب صغير يحتاج توزيع العناوين دون إدخالها يدويًا على كل جهاز.",
+  "skills": [
+    "DHCP",
+    "Gateway",
+    "Leases"
+  ],
+  "delta": "أضيف راوترًا وخدمة DHCP وأقارن الإعداد اليدوي بالتلقائي.",
+  "count": 5,
+  "chrCount": 2,
+  "devices": [
+    {
+      "name": "HQ-R1",
+      "kind": "router",
+      "file": "configs/HQ-R1.rsc"
+    },
+    {
+      "name": "HQ-SW1",
+      "kind": "switch",
+      "file": "configs/HQ-SW1.rsc"
+    },
+    {
+      "name": "HQ-ADMIN-1",
+      "kind": "pc",
+      "file": "configs/HQ-ADMIN-1.vpc"
+    },
+    {
+      "name": "HQ-ADMIN-2",
+      "kind": "pc",
+      "file": "configs/HQ-ADMIN-2.vpc"
+    },
+    {
+      "name": "HQ-ADMIN-3",
+      "kind": "pc",
+      "file": "configs/HQ-ADMIN-3.vpc"
+    }
+  ],
+  "configs": [
+    {
+      "name": "HQ-ADMIN-1",
+      "commands": "set pcname HQ-ADMIN-1\nip dhcp\nsave\n"
+    },
+    {
+      "name": "HQ-ADMIN-2",
+      "commands": "set pcname HQ-ADMIN-2\nip dhcp\nsave\n"
+    },
+    {
+      "name": "HQ-ADMIN-3",
+      "commands": "set pcname HQ-ADMIN-3\nip dhcp\nsave\n"
+    },
+    {
+      "name": "HQ-SW1",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=HQ-SW1\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/interface bridge add name=br-lan protocol-mode=rstp\n/interface bridge port add bridge=br-lan interface=ether1\n/interface bridge port add bridge=br-lan interface=ether2\n/interface bridge port add bridge=br-lan interface=ether3\n/interface bridge port add bridge=br-lan interface=ether4\n/ip address add address=10.1.10.10/24 interface=br-lan\n/ip route add dst-address=0.0.0.0/0 gateway=10.1.10.1\n/interface bridge port print without-paging\n/interface bridge vlan print without-paging\n/ip address print without-paging\n"
+    },
+    {
+      "name": "HQ-R1",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=HQ-R1\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/interface list add name=LAN\n/interface list add name=WAN\n/interface list add name=SITE\n/interface list member add list=LAN interface=ether1\n/ip address add address=10.1.10.1/24 interface=ether1\n/ip pool add name=pool10 ranges=10.1.10.100-10.1.10.199\n/ip dhcp-server add name=dhcp10 interface=ether1 address-pool=pool10 lease-time=8h disabled=no\n/ip dhcp-server network add address=10.1.10.0/24 gateway=10.1.10.1 dns-server=10.1.10.1\n/ip dns set allow-remote-requests=yes\n# DNS lab record only; no public resolver or live internet dependency.\n/ip dns static add name=training.example.test address=203.0.113.10\n/ip address print without-paging\n/ip route print without-paging\n/ip dhcp-server lease print without-paging\n/ip firewall filter print stats without-paging\n"
+    }
+  ],
+  "tests": [
+    {
+      "task": "افحص الروابط الموصولة والأسماء وفق المخطط.",
+      "command": "show ip / show arp (VPCS); /interface print (RouterOS)",
+      "expected": "كل جهاز له رابط فعلي؛ لا عناوين مكررة."
+    },
+    {
+      "task": "بعد تطبيق إعدادات الراوتر أعد طلب DHCP على كل VPCS.",
+      "command": "ip dhcp\nshow ip",
+      "expected": "عنوان .100–.199 وشبكة وقناع وبوابة صحيحة؛ الحفظ بعد النجاح بـ save."
+    },
+    {
+      "task": "اختبر الاتصال بين جهازين في VLAN واحدة (إن وجدا).",
+      "command": "show ip\nping <OTHER_PC_LEASE_ADDRESS>",
+      "expected": "نجاح؛ استخدم العنوان الفعلي من DHCP وليس عنوانًا مفترضًا."
+    }
+  ],
+  "addresses": [
+    {
+      "device": "HQ-ADMIN-1",
+      "interface": "eth0",
+      "network": "10.1.10.0/24",
+      "address": "DHCP (.100–.199)",
+      "vlan": 10
+    },
+    {
+      "device": "HQ-ADMIN-2",
+      "interface": "eth0",
+      "network": "10.1.10.0/24",
+      "address": "DHCP (.100–.199)",
+      "vlan": 10
+    },
+    {
+      "device": "HQ-ADMIN-3",
+      "interface": "eth0",
+      "network": "10.1.10.0/24",
+      "address": "DHCP (.100–.199)",
+      "vlan": 10
+    },
+    {
+      "device": "HQ-SW1",
+      "interface": "br-lan",
+      "network": "10.1.10.0/24",
+      "address": "10.1.10.10/24",
+      "vlan": 10
+    },
+    {
+      "device": "HQ-R1",
+      "interface": "ether1",
+      "network": "10.1.10.0/24",
+      "address": "10.1.10.1/24",
+      "vlan": 10
+    }
+  ],
+  "wiring": [
+    "HQ-R1:ether1 ↔ HQ-SW1:ether1",
+    "HQ-SW1:ether2 ↔ HQ-ADMIN-1:eth0",
+    "HQ-SW1:ether3 ↔ HQ-ADMIN-2:eth0",
+    "HQ-SW1:ether4 ↔ HQ-ADMIN-3:eth0"
+  ],
+  "status": "basic-runtime-checks-passed",
+  "verification": {
+    "passed": true,
+    "scope": "basic-functional-checks-only",
+    "method": "Automated checks on locally running CHR and VPCS in GNS3; not a claim of manual completion by the portfolio owner.",
+    "environment": {
+      "gns3": "2.2.61",
+      "routeros": "7.20.4",
+      "routerosLicense": "CHR Free (1 Mbps upload per interface)",
+      "network": "isolated simulated network, no live internet"
+    },
+    "checks": [
+      {
+        "task": "HQ-ADMIN-1 → HQ-ADMIN-2",
+        "expected": true,
+        "observed": true,
+        "passed": true
+      }
+    ],
+    "limitations": [
+      "Not a full acceptance test or security audit.",
+      "No performance, Wi-Fi radio, hardware switching or production service validation.",
+      "Backup restore, off-device recovery and Netwatch alert delivery have not been acceptance-tested.",
+      "No WAN packet-capture analysis has been published.",
+      "The ZIP is a clean-source topology, not the configured working disks."
+    ],
+    "sourceSha256": "1ea3395056b808ddc2c5fd0c248f7dd78ee75ff04450e4d2164738ef401e8249"
+  },
+  "sourceSha256": "1ea3395056b808ddc2c5fd0c248f7dd78ee75ff04450e4d2164738ef401e8249",
+  "assetPath": "assets/network-03-dhcp",
+  "commandGuides": [
+    {
+      "name": "HQ-R1",
+      "target": "HQ-R1",
+      "kind": "router",
+      "prompt": "[admin@HQ-R1] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=HQ-R1",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Interface Lists — مجموعات الواجهات",
+          "description": "تجميع الواجهات لتطبيق قواعد LAN وWAN وSITE بوضوح.",
+          "commands": [
+            {
+              "command": "/interface list add name=LAN",
+              "explanation": "إنشاء مجموعة واجهات باسم واضح قبل إسناد منافذها واستخدامها في السياسات."
+            },
+            {
+              "command": "/interface list add name=WAN",
+              "explanation": "إنشاء مجموعة واجهات باسم واضح قبل إسناد منافذها واستخدامها في السياسات."
+            },
+            {
+              "command": "/interface list add name=SITE",
+              "explanation": "إنشاء مجموعة واجهات باسم واضح قبل إسناد منافذها واستخدامها في السياسات."
+            },
+            {
+              "command": "/interface list member add list=LAN interface=ether1",
+              "explanation": "إلحاق الواجهة بمجموعة LAN أو WAN أو SITE التي تستخدمها قواعد الجدار الناري."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address add address=10.1.10.1/24 interface=ether1",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            }
+          ]
+        },
+        {
+          "title": "DHCP — توزيع العناوين",
+          "description": "تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.",
+          "commands": [
+            {
+              "command": "/ip pool add name=pool10 ranges=10.1.10.100-10.1.10.199",
+              "explanation": "إنشاء مجال العناوين الذي يوزعه DHCP، منفصلًا عن العناوين الثابتة للبوابة والسويتشات."
+            },
+            {
+              "command": "/ip dhcp-server add name=dhcp10 interface=ether1 address-pool=pool10 lease-time=8h disabled=no",
+              "explanation": "تشغيل DHCP على واجهة القسم وربطه بمجال العناوين ومدة التأجير."
+            },
+            {
+              "command": "/ip dhcp-server network add address=10.1.10.0/24 gateway=10.1.10.1 dns-server=10.1.10.1",
+              "explanation": "إرسال القناع والبوابة وDNS لعملاء هذا المجال عبر DHCP."
+            }
+          ]
+        },
+        {
+          "title": "DNS — الأسماء",
+          "description": "إعداد سجل الاختبار الداخلي؛ لا يعني وجود إنترنت حقيقي.",
+          "commands": [
+            {
+              "command": "/ip dns set allow-remote-requests=yes",
+              "explanation": "السماح بطلبات DNS على الراوتر؛ في مراحل الحماية تقيد قواعد input من يستطيع الوصول إليه."
+            },
+            {
+              "command": "/ip dns static add name=training.example.test address=203.0.113.10",
+              "explanation": "إضافة اسم الاختبار الداخلي وعنوانه الثابت؛ لا يعتمد على DNS عام."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address print without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        },
+        {
+          "title": "Routing — التوجيه",
+          "description": "ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.",
+          "commands": [
+            {
+              "command": "/ip route print without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        },
+        {
+          "title": "DHCP — توزيع العناوين",
+          "description": "تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.",
+          "commands": [
+            {
+              "command": "/ip dhcp-server lease print without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        },
+        {
+          "title": "Firewall & Access — الجدار الناري والصلاحيات",
+          "description": "ترتيب قواعد السماح والمنع مهم. بعض اختبارات Ping يجب أن تفشل لإثبات العزل.",
+          "commands": [
+            {
+              "command": "/ip firewall filter print stats without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HQ-SW1",
+      "target": "HQ-SW1",
+      "kind": "switch",
+      "prompt": "[admin@HQ-SW1] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=HQ-SW1",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Switch, Bridge & Ports — السويتش والمنافذ",
+          "description": "ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.",
+          "commands": [
+            {
+              "command": "/interface bridge add name=br-lan protocol-mode=rstp",
+              "explanation": "إنشاء Bridge للسويتش البرمجي؛ RSTP يحمي من حلقات الطبقة الثانية ضمن إمكانات المختبر."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lan interface=ether1",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lan interface=ether2",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lan interface=ether3",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lan interface=ether4",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address add address=10.1.10.10/24 interface=br-lan",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            }
+          ]
+        },
+        {
+          "title": "Routing — التوجيه",
+          "description": "ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.",
+          "commands": [
+            {
+              "command": "/ip route add dst-address=0.0.0.0/0 gateway=10.1.10.1",
+              "explanation": "إضافة مسار الوجهة عبر البوابة أو النفق المحدد؛ وجود مسار العودة شرط لنجاح الاتصال."
+            }
+          ]
+        },
+        {
+          "title": "Switch, Bridge & Ports — السويتش والمنافذ",
+          "description": "ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.",
+          "commands": [
+            {
+              "command": "/interface bridge port print without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            },
+            {
+              "command": "/interface bridge vlan print without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address print without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HQ-ADMIN-1",
+      "target": "HQ-ADMIN-1",
+      "kind": "pc",
+      "prompt": "HQ-ADMIN-1>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname HQ-ADMIN-1",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HQ-ADMIN-2",
+      "target": "HQ-ADMIN-2",
+      "kind": "pc",
+      "prompt": "HQ-ADMIN-2>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname HQ-ADMIN-2",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HQ-ADMIN-3",
+      "target": "HQ-ADMIN-3",
+      "kind": "pc",
+      "prompt": "HQ-ADMIN-3>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname HQ-ADMIN-3",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "commandReference": [
+    {
+      "title": "Basic & Show Commands — الأساسيات والفحص",
+      "description": "أوامر قراءة لا تغيّر إعدادات المختبر.",
+      "commands": [
+        {
+          "command": "/system identity print",
+          "explanation": "عرض اسم الجهاز والتأكد أنك في الجهاز المطلوب."
+        },
+        {
+          "command": "/system resource print",
+          "explanation": "عرض إصدار RouterOS والذاكرة والمعالج."
+        },
+        {
+          "command": "/interface print without-paging",
+          "explanation": "عرض الواجهات وحالة التشغيل دون توقف الصفحات."
+        }
+      ]
+    },
+    {
+      "title": "Clock & Time — الساعة والمنطقة الزمنية",
+      "description": "الساعة لا تثبت تاريخ إنجاز المشروع؛ لا نضع تاريخًا مصطنعًا.",
+      "commands": [
+        {
+          "command": "/system clock print",
+          "explanation": "عرض الوقت والمنطقة الزمنية الحالية."
+        },
+        {
+          "command": "/system clock set time-zone-name=Asia/Riyadh",
+          "explanation": "مثال اختياري لتغيير المنطقة الزمنية إلى الرياض، وليس ضبط التاريخ نفسه."
+        }
+      ]
+    },
+    {
+      "title": "Save, Export & Reboot — الحفظ والتصدير وإعادة التشغيل",
+      "description": "مرجع اختياري؛ أوامر التصدير والنسخ قد تُنشئ ملفات، وإعادة التشغيل تسبب انقطاعًا.",
+      "commands": [
+        {
+          "command": "/export",
+          "explanation": "عرض تصدير نصي للإعدادات؛ احفظه محليًا ولا تنشر الأسرار."
+        },
+        {
+          "command": "/export file=network-config",
+          "explanation": "إنشاء network-config.rsc داخل الجهاز. انسخه خارج الجهاز؛ الأسرار لا تُصدّر افتراضيًا."
+        },
+        {
+          "command": "/system reboot",
+          "explanation": "أمر اختياري يطلب تأكيد إعادة التشغيل؛ لا يُنفّذ ضمن إعدادات المشروع."
+        }
+      ]
+    }
+  ],
+  "commandNotes": [
+    "هذا دليل قراءة وشرح، وليس سكربتًا للصق. انسخ إعدادات الجهاز من ملفه .rsc أو .vpc فقط.",
+    "في RouterOS تكون المطالبة مثل [admin@HQ-SW1] >. لا توجد أوضاع enable أو configure terminal؛ المسارات الكاملة تبدأ بـ /.",
+    "F1 للمساعدة وTab للإكمال. أسطر الأمثلة العامة مرجع اختياري، وليست إعدادات إضافية واجبة للمشروع.",
+    "RouterOS يحفظ تغييرات الإعدادات تلقائيًا. /export تصدير نصي وليس بديلًا عن حفظ مجلد GNS3 والأقراص.",
+    "إعادة التشغيل تقطع الاتصال. لا تنفذها أثناء التطبيق أو قبل حفظ نسخة عمل خارج الجهاز.",
+    "اختر كلمة مرور محلية قوية. تصنيفات Type 7 وType 5 ليست إعدادات RouterOS؛ لا نستخدم كلمات المرور القصيرة الواردة في المثال.",
+    "على سويتش Bridge توضع إدارة IP على الـ Bridge أو واجهة VLAN المناسبة، لا على منفذ عضو في الـ Bridge. المنفذ الموجّه في RouterOS يمكن أن يحمل IP.",
+    "الرموز YOUR_* و<...> قيم تستبدلها بنفسك، وليست أوامر صالحة للتطبيق كما هي."
+  ],
+  "documents": {
+    "implementation": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "03 — توزيع العناوين تلقائيًا / Automatic addressing"
+      },
+      {
+        "kind": "p",
+        "text": "مختبر تدريبي بمستوى حديث تخرج، يحاكي احتياج شركة صغيرة. ليس عقد تنفيذ لشركة حقيقية ولا شهادة خبرة. لا توجد تواريخ أو نتائج نجاح مفترضة."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الهدف والإضافة"
+      },
+      {
+        "kind": "p",
+        "text": "مكتب صغير يحتاج توزيع العناوين دون إدخالها يدويًا على كل جهاز."
+      },
+      {
+        "kind": "p",
+        "text": "أضيف راوترًا وخدمة DHCP وأقارن الإعداد اليدوي بالتلقائي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "المتطلبات"
+      },
+      {
+        "kind": "item",
+        "text": "GNS3 GUI + Server 2.2.61 أو متوافق مع صيغة 9؛ QEMU x86_64 وVPCS وuBridge."
+      },
+      {
+        "kind": "item",
+        "text": "MikroTik CHR RouterOS 7.20.4، صورة واحدة مشتركة، RAM 256 MB لكل جهاز CHR."
+      },
+      {
+        "kind": "item",
+        "text": "شغّل `python3 prepare-image.py` لتنزيل الصورة من MikroTik إلى مجلد الصور المحلي. راجع الترخيص بنفسك؛ لا نوزع صورة RouterOS ضمن الحزمة."
+      },
+      {
+        "kind": "item",
+        "text": "الرخصة المجانية لـ CHR محدودة إلى 1 Mbps للرفع لكل واجهة؛ مناسبة لاختبار الوظائف لا لقياس أداء شركة. راجع https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+      },
+      {
+        "kind": "item",
+        "text": "الأجهزة: 5؛ منها 2 CHR. ذاكرة CHR الإجمالية 512 MB، إضافة إلى GNS3 والنظام."
+      },
+      {
+        "kind": "item",
+        "text": "المختبر معزول بالكامل: لا Cloud ولا NAT node يصل بجهازك أو بشبكة شركة. لا أجهزة من Cisco."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الفتح والتطبيق لأول مرة"
+      },
+      {
+        "kind": "p",
+        "text": "1. استخرج ZIP كاملًا في مجلد قابل للكتابة، ثم جهّز صورة CHR والأدوات. 2. افتح `03-dhcp.gns3` من File → Open في GNS3. إذا طلب QEMU path اختر الملف التنفيذي المحلي. لا يبدأ التشغيل تلقائيًا. 3. ابدأ أجهزة CHR أولًا. أول دخول من Console: المستخدم admin وكلمة المرور فارغة على الصورة النظيفة؛ ارفض عرض الترخيص التجريبي واضبط كلمة مرور محلية قوية عند طلبها. لا تصل المختبر بشبكة حقيقية أثناء التهيئة. 4. في Console لكل CHR عرّف `:global LabPassword \"كلمة مرور محلية تختارها من 16 حرفًا أو أكثر\"` ثم الصق محتوى ملف الجهاز من configs. لا تُنشر كلمة مرورك. الملفات مرة واحدة فقط على CHR نظيف؛ إعادة لصقها تنشئ عناصر مكررة. 5. ابدأ VPCS ثم طبق ملفه `.vpc` أو نفّذ `ip dhcp` بعد جاهزية الراوتر؛ قد يفشل DHCP الآلي إذا بدأ قبل إعداد الراوتر. استخدم `save` بعد نجاحه. 6. نفّذ اختبارات القبول أدناه وسجل النتيجة الفعلية. 7. احتفظ بمجلد المشروع كاملًا بعد العمل: ملفات project-files تحتوي الأقراص التفاضلية وإعدادات RouterOS الفعلية. حفظ ملف .gns3 وحده لا يحفظ القرص. نسخة ZIP المرفقة هي مصدر مختبر نظيف وليست لقطة لجهاز سبق ضبطه."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الأوامر والحماية"
+      },
+      {
+        "kind": "item",
+        "text": "CHR يعمل كسويتش برمجي في ملفات SW وكراوتر في R1 وLAB-ISP. هذا تدريب على RouterOS وليس قياس أداء سويتش عتادي."
+      },
+      {
+        "kind": "item",
+        "text": "خدمات الإدارة الشبكية معطلة؛ التهيئة عبر Serial Console داخل GNS3. شبكة الإدارة تختبر العزل والوصول باستخدام ICMP فقط، وليست SSH server."
+      },
+      {
+        "kind": "item",
+        "text": "في المراحل 1–4 لا توجد سياسة منع نهائية بين الأقسام. بدءًا من 5 يوجد default deny للتوجيه وللوصول إلى أجهزة الشبكة؛ حزم DHCP وDNS والاستجابات مسموحة وفق القواعد."
+      },
+      {
+        "kind": "item",
+        "text": "الضيوف: منفذ Ethernet في VLAN، لا محاكاة راديوية أو Access Point أو شبكة Wi-Fi فعلية."
+      },
+      {
+        "kind": "item",
+        "text": "لا خوادم أعمال أو ERP أو مبيعات مُدّعاة: الأجهزة الطرفية VPCS لاختبار IPv4 فقط، لا نظام تشغيل مستخدم كامل."
+      },
+      {
+        "kind": "item",
+        "text": "رخصة المختبر المجانية لا تثبت أداء إنتاجيًا، وWireGuard لا يغني عن مراجعة أمنية قبل أي استخدام فعلي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الروابط"
+      },
+      {
+        "kind": "code",
+        "text": "HQ-R1:ether1 ↔ HQ-SW1:ether1\nHQ-SW1:ether2 ↔ HQ-ADMIN-1:eth0\nHQ-SW1:ether3 ↔ HQ-ADMIN-2:eth0\nHQ-SW1:ether4 ↔ HQ-ADMIN-3:eth0"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "خطة العناوين"
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "الجهاز",
+          "الواجهة",
+          "العنوان",
+          "VLAN"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-1",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-2",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-3",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-SW1",
+          "br-lan",
+          "10.1.10.10/24",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-R1",
+          "ether1",
+          "10.1.10.1/24",
+          "10"
+        ]
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "اختبارات القبول — المتوقع وليس نتائج مُسجلة"
+      },
+      {
+        "kind": "p",
+        "text": "1. افحص الروابط الموصولة والأسماء وفق المخطط."
+      },
+      {
+        "kind": "code",
+        "text": "show ip / show arp (VPCS); /interface print (RouterOS)"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: كل جهاز له رابط فعلي؛ لا عناوين مكررة."
+      },
+      {
+        "kind": "p",
+        "text": "2. بعد تطبيق إعدادات الراوتر أعد طلب DHCP على كل VPCS."
+      },
+      {
+        "kind": "code",
+        "text": "ip dhcp\nshow ip"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: عنوان .100–.199 وشبكة وقناع وبوابة صحيحة؛ الحفظ بعد النجاح بـ save."
+      },
+      {
+        "kind": "p",
+        "text": "3. اختبر الاتصال بين جهازين في VLAN واحدة (إن وجدا)."
+      },
+      {
+        "kind": "code",
+        "text": "show ip\nping <OTHER_PC_LEASE_ADDRESS>"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: نجاح؛ استخدم العنوان الفعلي من DHCP وليس عنوانًا مفترضًا."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "أدلة التعلم التي تضيفها بعد التطبيق"
+      },
+      {
+        "kind": "item",
+        "text": "لقطة حقيقية من GNS3، وshow ip وping/traceroute قبل إصلاح عطل وبعده."
+      },
+      {
+        "kind": "item",
+        "text": "جدول: الاختبار / المتوقع / الفعلي / تاريخ التطبيق / ملاحظة."
+      },
+      {
+        "kind": "item",
+        "text": "لا تغيّر الحالة إلى «مُختبر» إلا بعد إتمام اختبارات هذا المشروع. لقطة GNS3 ليست وحدها إثبات تشغيل."
+      },
+      {
+        "kind": "item",
+        "text": "في مشروع 10: انسخ `/export file=network-config` خارج CHR بمساعدة المجلدات/وسيلة نقل محلية آمنة. لا تُفعّل خدمة إدارة عامة لمجرد التحميل. يمكن حفظ `/export` النصي من Console بدل نقل ملف. التصدير لا يتضمن أسرار VPN افتراضيًا؛ أنشئ مفاتيح جديدة عند الاسترجاع وأعد ربط الأقران. لا تضع backup أو كلمات مرور في الموقع العام."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "سجل التحقق الأساسي الفعلي"
+      },
+      {
+        "kind": "p",
+        "text": "نجح 1 اختبارات أساسية آلية على GNS3 2.2.61 وCHR 7.20.4. التفاصيل في `verification.json` داخل هذه الحزمة. هذا السجل ليس ادعاء تنفيذ يدوي من صاحب المعرض، ولا يحدد زمن اكتساب المهارة. لا يساوي اختبار قبول شاملًا أو تدقيقًا أمنيًا؛ لم تثبت استعادة النسخ الاحتياطي أو تحليل حزم WAN أو اعتماد الأداء أو Wi-Fi أو عتاد فعلي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "دليل الأوامر المشروح"
+      },
+      {
+        "kind": "p",
+        "text": "افتح [commands-guide.txt](commands-guide.txt) لقراءة الأوامر بعناوين مثل Security وSwitch/Bridge وVLAN وDHCP وRouting، مع وظيفة كل أمر ومطالبة الجهاز الأصلية. الدليل للقراءة، لا للصق: ملفات `configs/*.rsc` و`configs/*.vpc` و`commands.txt` تبقى إعدادات نظيفة بلا مطالبة الطرفية. أمثلة Clock وExport وReboot في المرجع اختيارية وليست إضافة واجبة لإعدادات المختبر."
+      }
+    ],
+    "sources": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "03 — توزيع العناوين تلقائيًا / Automatic addressing"
+      },
+      {
+        "kind": "p",
+        "text": "مختبر تدريبي بمستوى حديث تخرج، يحاكي احتياج شركة صغيرة. ليس عقد تنفيذ لشركة حقيقية ولا شهادة خبرة. لا توجد تواريخ أو نتائج نجاح مفترضة."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الهدف والإضافة"
+      },
+      {
+        "kind": "p",
+        "text": "مكتب صغير يحتاج توزيع العناوين دون إدخالها يدويًا على كل جهاز."
+      },
+      {
+        "kind": "p",
+        "text": "أضيف راوترًا وخدمة DHCP وأقارن الإعداد اليدوي بالتلقائي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "المتطلبات"
+      },
+      {
+        "kind": "item",
+        "text": "GNS3 GUI + Server 2.2.61 أو متوافق مع صيغة 9؛ QEMU x86_64 وVPCS وuBridge."
+      },
+      {
+        "kind": "item",
+        "text": "MikroTik CHR RouterOS 7.20.4، صورة واحدة مشتركة، RAM 256 MB لكل جهاز CHR."
+      },
+      {
+        "kind": "item",
+        "text": "شغّل `python3 prepare-image.py` لتنزيل الصورة من MikroTik إلى مجلد الصور المحلي. راجع الترخيص بنفسك؛ لا نوزع صورة RouterOS ضمن الحزمة."
+      },
+      {
+        "kind": "item",
+        "text": "الرخصة المجانية لـ CHR محدودة إلى 1 Mbps للرفع لكل واجهة؛ مناسبة لاختبار الوظائف لا لقياس أداء شركة. راجع https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+      },
+      {
+        "kind": "item",
+        "text": "الأجهزة: 5؛ منها 2 CHR. ذاكرة CHR الإجمالية 512 MB، إضافة إلى GNS3 والنظام."
+      },
+      {
+        "kind": "item",
+        "text": "المختبر معزول بالكامل: لا Cloud ولا NAT node يصل بجهازك أو بشبكة شركة. لا أجهزة من Cisco."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الفتح والتطبيق لأول مرة"
+      },
+      {
+        "kind": "p",
+        "text": "1. استخرج ZIP كاملًا في مجلد قابل للكتابة، ثم جهّز صورة CHR والأدوات. 2. افتح `03-dhcp.gns3` من File → Open في GNS3. إذا طلب QEMU path اختر الملف التنفيذي المحلي. لا يبدأ التشغيل تلقائيًا. 3. ابدأ أجهزة CHR أولًا. أول دخول من Console: المستخدم admin وكلمة المرور فارغة على الصورة النظيفة؛ ارفض عرض الترخيص التجريبي واضبط كلمة مرور محلية قوية عند طلبها. لا تصل المختبر بشبكة حقيقية أثناء التهيئة. 4. في Console لكل CHR عرّف `:global LabPassword \"كلمة مرور محلية تختارها من 16 حرفًا أو أكثر\"` ثم الصق محتوى ملف الجهاز من configs. لا تُنشر كلمة مرورك. الملفات مرة واحدة فقط على CHR نظيف؛ إعادة لصقها تنشئ عناصر مكررة. 5. ابدأ VPCS ثم طبق ملفه `.vpc` أو نفّذ `ip dhcp` بعد جاهزية الراوتر؛ قد يفشل DHCP الآلي إذا بدأ قبل إعداد الراوتر. استخدم `save` بعد نجاحه. 6. نفّذ اختبارات القبول أدناه وسجل النتيجة الفعلية. 7. احتفظ بمجلد المشروع كاملًا بعد العمل: ملفات project-files تحتوي الأقراص التفاضلية وإعدادات RouterOS الفعلية. حفظ ملف .gns3 وحده لا يحفظ القرص. نسخة ZIP المرفقة هي مصدر مختبر نظيف وليست لقطة لجهاز سبق ضبطه."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الأوامر والحماية"
+      },
+      {
+        "kind": "item",
+        "text": "CHR يعمل كسويتش برمجي في ملفات SW وكراوتر في R1 وLAB-ISP. هذا تدريب على RouterOS وليس قياس أداء سويتش عتادي."
+      },
+      {
+        "kind": "item",
+        "text": "خدمات الإدارة الشبكية معطلة؛ التهيئة عبر Serial Console داخل GNS3. شبكة الإدارة تختبر العزل والوصول باستخدام ICMP فقط، وليست SSH server."
+      },
+      {
+        "kind": "item",
+        "text": "في المراحل 1–4 لا توجد سياسة منع نهائية بين الأقسام. بدءًا من 5 يوجد default deny للتوجيه وللوصول إلى أجهزة الشبكة؛ حزم DHCP وDNS والاستجابات مسموحة وفق القواعد."
+      },
+      {
+        "kind": "item",
+        "text": "الضيوف: منفذ Ethernet في VLAN، لا محاكاة راديوية أو Access Point أو شبكة Wi-Fi فعلية."
+      },
+      {
+        "kind": "item",
+        "text": "لا خوادم أعمال أو ERP أو مبيعات مُدّعاة: الأجهزة الطرفية VPCS لاختبار IPv4 فقط، لا نظام تشغيل مستخدم كامل."
+      },
+      {
+        "kind": "item",
+        "text": "رخصة المختبر المجانية لا تثبت أداء إنتاجيًا، وWireGuard لا يغني عن مراجعة أمنية قبل أي استخدام فعلي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الروابط"
+      },
+      {
+        "kind": "code",
+        "text": "HQ-R1:ether1 ↔ HQ-SW1:ether1\nHQ-SW1:ether2 ↔ HQ-ADMIN-1:eth0\nHQ-SW1:ether3 ↔ HQ-ADMIN-2:eth0\nHQ-SW1:ether4 ↔ HQ-ADMIN-3:eth0"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "خطة العناوين"
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "الجهاز",
+          "الواجهة",
+          "العنوان",
+          "VLAN"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-1",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-2",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-3",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-SW1",
+          "br-lan",
+          "10.1.10.10/24",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-R1",
+          "ether1",
+          "10.1.10.1/24",
+          "10"
+        ]
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "اختبارات القبول — المتوقع وليس نتائج مُسجلة"
+      },
+      {
+        "kind": "p",
+        "text": "1. افحص الروابط الموصولة والأسماء وفق المخطط."
+      },
+      {
+        "kind": "code",
+        "text": "show ip / show arp (VPCS); /interface print (RouterOS)"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: كل جهاز له رابط فعلي؛ لا عناوين مكررة."
+      },
+      {
+        "kind": "p",
+        "text": "2. بعد تطبيق إعدادات الراوتر أعد طلب DHCP على كل VPCS."
+      },
+      {
+        "kind": "code",
+        "text": "ip dhcp\nshow ip"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: عنوان .100–.199 وشبكة وقناع وبوابة صحيحة؛ الحفظ بعد النجاح بـ save."
+      },
+      {
+        "kind": "p",
+        "text": "3. اختبر الاتصال بين جهازين في VLAN واحدة (إن وجدا)."
+      },
+      {
+        "kind": "code",
+        "text": "show ip\nping <OTHER_PC_LEASE_ADDRESS>"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: نجاح؛ استخدم العنوان الفعلي من DHCP وليس عنوانًا مفترضًا."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "أدلة التعلم التي تضيفها بعد التطبيق"
+      },
+      {
+        "kind": "item",
+        "text": "لقطة حقيقية من GNS3، وshow ip وping/traceroute قبل إصلاح عطل وبعده."
+      },
+      {
+        "kind": "item",
+        "text": "جدول: الاختبار / المتوقع / الفعلي / تاريخ التطبيق / ملاحظة."
+      },
+      {
+        "kind": "item",
+        "text": "لا تغيّر الحالة إلى «مُختبر» إلا بعد إتمام اختبارات هذا المشروع. لقطة GNS3 ليست وحدها إثبات تشغيل."
+      },
+      {
+        "kind": "item",
+        "text": "في مشروع 10: انسخ `/export file=network-config` خارج CHR بمساعدة المجلدات/وسيلة نقل محلية آمنة. لا تُفعّل خدمة إدارة عامة لمجرد التحميل. يمكن حفظ `/export` النصي من Console بدل نقل ملف. التصدير لا يتضمن أسرار VPN افتراضيًا؛ أنشئ مفاتيح جديدة عند الاسترجاع وأعد ربط الأقران. لا تضع backup أو كلمات مرور في الموقع العام."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "سجل التحقق الأساسي الفعلي"
+      },
+      {
+        "kind": "p",
+        "text": "نجح 1 اختبارات أساسية آلية على GNS3 2.2.61 وCHR 7.20.4. التفاصيل في `verification.json` داخل هذه الحزمة. هذا السجل ليس ادعاء تنفيذ يدوي من صاحب المعرض، ولا يحدد زمن اكتساب المهارة. لا يساوي اختبار قبول شاملًا أو تدقيقًا أمنيًا؛ لم تثبت استعادة النسخ الاحتياطي أو تحليل حزم WAN أو اعتماد الأداء أو Wi-Fi أو عتاد فعلي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "دليل الأوامر المشروح"
+      },
+      {
+        "kind": "p",
+        "text": "افتح [commands-guide.txt](commands-guide.txt) لقراءة الأوامر بعناوين مثل Security وSwitch/Bridge وVLAN وDHCP وRouting، مع وظيفة كل أمر ومطالبة الجهاز الأصلية. الدليل للقراءة، لا للصق: ملفات `configs/*.rsc` و`configs/*.vpc` و`commands.txt` تبقى إعدادات نظيفة بلا مطالبة الطرفية. أمثلة Clock وExport وReboot في المرجع اختيارية وليست إضافة واجبة لإعدادات المختبر."
+      }
+    ],
+    "operations": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "03 — توزيع العناوين تلقائيًا / Automatic addressing"
+      },
+      {
+        "kind": "p",
+        "text": "مختبر تدريبي بمستوى حديث تخرج، يحاكي احتياج شركة صغيرة. ليس عقد تنفيذ لشركة حقيقية ولا شهادة خبرة. لا توجد تواريخ أو نتائج نجاح مفترضة."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الهدف والإضافة"
+      },
+      {
+        "kind": "p",
+        "text": "مكتب صغير يحتاج توزيع العناوين دون إدخالها يدويًا على كل جهاز."
+      },
+      {
+        "kind": "p",
+        "text": "أضيف راوترًا وخدمة DHCP وأقارن الإعداد اليدوي بالتلقائي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "المتطلبات"
+      },
+      {
+        "kind": "item",
+        "text": "GNS3 GUI + Server 2.2.61 أو متوافق مع صيغة 9؛ QEMU x86_64 وVPCS وuBridge."
+      },
+      {
+        "kind": "item",
+        "text": "MikroTik CHR RouterOS 7.20.4، صورة واحدة مشتركة، RAM 256 MB لكل جهاز CHR."
+      },
+      {
+        "kind": "item",
+        "text": "شغّل `python3 prepare-image.py` لتنزيل الصورة من MikroTik إلى مجلد الصور المحلي. راجع الترخيص بنفسك؛ لا نوزع صورة RouterOS ضمن الحزمة."
+      },
+      {
+        "kind": "item",
+        "text": "الرخصة المجانية لـ CHR محدودة إلى 1 Mbps للرفع لكل واجهة؛ مناسبة لاختبار الوظائف لا لقياس أداء شركة. راجع https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+      },
+      {
+        "kind": "item",
+        "text": "الأجهزة: 5؛ منها 2 CHR. ذاكرة CHR الإجمالية 512 MB، إضافة إلى GNS3 والنظام."
+      },
+      {
+        "kind": "item",
+        "text": "المختبر معزول بالكامل: لا Cloud ولا NAT node يصل بجهازك أو بشبكة شركة. لا أجهزة من Cisco."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الفتح والتطبيق لأول مرة"
+      },
+      {
+        "kind": "p",
+        "text": "1. استخرج ZIP كاملًا في مجلد قابل للكتابة، ثم جهّز صورة CHR والأدوات. 2. افتح `03-dhcp.gns3` من File → Open في GNS3. إذا طلب QEMU path اختر الملف التنفيذي المحلي. لا يبدأ التشغيل تلقائيًا. 3. ابدأ أجهزة CHR أولًا. أول دخول من Console: المستخدم admin وكلمة المرور فارغة على الصورة النظيفة؛ ارفض عرض الترخيص التجريبي واضبط كلمة مرور محلية قوية عند طلبها. لا تصل المختبر بشبكة حقيقية أثناء التهيئة. 4. في Console لكل CHR عرّف `:global LabPassword \"كلمة مرور محلية تختارها من 16 حرفًا أو أكثر\"` ثم الصق محتوى ملف الجهاز من configs. لا تُنشر كلمة مرورك. الملفات مرة واحدة فقط على CHR نظيف؛ إعادة لصقها تنشئ عناصر مكررة. 5. ابدأ VPCS ثم طبق ملفه `.vpc` أو نفّذ `ip dhcp` بعد جاهزية الراوتر؛ قد يفشل DHCP الآلي إذا بدأ قبل إعداد الراوتر. استخدم `save` بعد نجاحه. 6. نفّذ اختبارات القبول أدناه وسجل النتيجة الفعلية. 7. احتفظ بمجلد المشروع كاملًا بعد العمل: ملفات project-files تحتوي الأقراص التفاضلية وإعدادات RouterOS الفعلية. حفظ ملف .gns3 وحده لا يحفظ القرص. نسخة ZIP المرفقة هي مصدر مختبر نظيف وليست لقطة لجهاز سبق ضبطه."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الأوامر والحماية"
+      },
+      {
+        "kind": "item",
+        "text": "CHR يعمل كسويتش برمجي في ملفات SW وكراوتر في R1 وLAB-ISP. هذا تدريب على RouterOS وليس قياس أداء سويتش عتادي."
+      },
+      {
+        "kind": "item",
+        "text": "خدمات الإدارة الشبكية معطلة؛ التهيئة عبر Serial Console داخل GNS3. شبكة الإدارة تختبر العزل والوصول باستخدام ICMP فقط، وليست SSH server."
+      },
+      {
+        "kind": "item",
+        "text": "في المراحل 1–4 لا توجد سياسة منع نهائية بين الأقسام. بدءًا من 5 يوجد default deny للتوجيه وللوصول إلى أجهزة الشبكة؛ حزم DHCP وDNS والاستجابات مسموحة وفق القواعد."
+      },
+      {
+        "kind": "item",
+        "text": "الضيوف: منفذ Ethernet في VLAN، لا محاكاة راديوية أو Access Point أو شبكة Wi-Fi فعلية."
+      },
+      {
+        "kind": "item",
+        "text": "لا خوادم أعمال أو ERP أو مبيعات مُدّعاة: الأجهزة الطرفية VPCS لاختبار IPv4 فقط، لا نظام تشغيل مستخدم كامل."
+      },
+      {
+        "kind": "item",
+        "text": "رخصة المختبر المجانية لا تثبت أداء إنتاجيًا، وWireGuard لا يغني عن مراجعة أمنية قبل أي استخدام فعلي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الروابط"
+      },
+      {
+        "kind": "code",
+        "text": "HQ-R1:ether1 ↔ HQ-SW1:ether1\nHQ-SW1:ether2 ↔ HQ-ADMIN-1:eth0\nHQ-SW1:ether3 ↔ HQ-ADMIN-2:eth0\nHQ-SW1:ether4 ↔ HQ-ADMIN-3:eth0"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "خطة العناوين"
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "الجهاز",
+          "الواجهة",
+          "العنوان",
+          "VLAN"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-1",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-2",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-3",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-SW1",
+          "br-lan",
+          "10.1.10.10/24",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-R1",
+          "ether1",
+          "10.1.10.1/24",
+          "10"
+        ]
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "اختبارات القبول — المتوقع وليس نتائج مُسجلة"
+      },
+      {
+        "kind": "p",
+        "text": "1. افحص الروابط الموصولة والأسماء وفق المخطط."
+      },
+      {
+        "kind": "code",
+        "text": "show ip / show arp (VPCS); /interface print (RouterOS)"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: كل جهاز له رابط فعلي؛ لا عناوين مكررة."
+      },
+      {
+        "kind": "p",
+        "text": "2. بعد تطبيق إعدادات الراوتر أعد طلب DHCP على كل VPCS."
+      },
+      {
+        "kind": "code",
+        "text": "ip dhcp\nshow ip"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: عنوان .100–.199 وشبكة وقناع وبوابة صحيحة؛ الحفظ بعد النجاح بـ save."
+      },
+      {
+        "kind": "p",
+        "text": "3. اختبر الاتصال بين جهازين في VLAN واحدة (إن وجدا)."
+      },
+      {
+        "kind": "code",
+        "text": "show ip\nping <OTHER_PC_LEASE_ADDRESS>"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: نجاح؛ استخدم العنوان الفعلي من DHCP وليس عنوانًا مفترضًا."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "أدلة التعلم التي تضيفها بعد التطبيق"
+      },
+      {
+        "kind": "item",
+        "text": "لقطة حقيقية من GNS3، وshow ip وping/traceroute قبل إصلاح عطل وبعده."
+      },
+      {
+        "kind": "item",
+        "text": "جدول: الاختبار / المتوقع / الفعلي / تاريخ التطبيق / ملاحظة."
+      },
+      {
+        "kind": "item",
+        "text": "لا تغيّر الحالة إلى «مُختبر» إلا بعد إتمام اختبارات هذا المشروع. لقطة GNS3 ليست وحدها إثبات تشغيل."
+      },
+      {
+        "kind": "item",
+        "text": "في مشروع 10: انسخ `/export file=network-config` خارج CHR بمساعدة المجلدات/وسيلة نقل محلية آمنة. لا تُفعّل خدمة إدارة عامة لمجرد التحميل. يمكن حفظ `/export` النصي من Console بدل نقل ملف. التصدير لا يتضمن أسرار VPN افتراضيًا؛ أنشئ مفاتيح جديدة عند الاسترجاع وأعد ربط الأقران. لا تضع backup أو كلمات مرور في الموقع العام."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "سجل التحقق الأساسي الفعلي"
+      },
+      {
+        "kind": "p",
+        "text": "نجح 1 اختبارات أساسية آلية على GNS3 2.2.61 وCHR 7.20.4. التفاصيل في `verification.json` داخل هذه الحزمة. هذا السجل ليس ادعاء تنفيذ يدوي من صاحب المعرض، ولا يحدد زمن اكتساب المهارة. لا يساوي اختبار قبول شاملًا أو تدقيقًا أمنيًا؛ لم تثبت استعادة النسخ الاحتياطي أو تحليل حزم WAN أو اعتماد الأداء أو Wi-Fi أو عتاد فعلي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "دليل الأوامر المشروح"
+      },
+      {
+        "kind": "p",
+        "text": "افتح [commands-guide.txt](commands-guide.txt) لقراءة الأوامر بعناوين مثل Security وSwitch/Bridge وVLAN وDHCP وRouting، مع وظيفة كل أمر ومطالبة الجهاز الأصلية. الدليل للقراءة، لا للصق: ملفات `configs/*.rsc` و`configs/*.vpc` و`commands.txt` تبقى إعدادات نظيفة بلا مطالبة الطرفية. أمثلة Clock وExport وReboot في المرجع اختيارية وليست إضافة واجبة لإعدادات المختبر."
+      }
+    ],
+    "packet": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "03 — توزيع العناوين تلقائيًا / Automatic addressing"
+      },
+      {
+        "kind": "p",
+        "text": "مختبر تدريبي بمستوى حديث تخرج، يحاكي احتياج شركة صغيرة. ليس عقد تنفيذ لشركة حقيقية ولا شهادة خبرة. لا توجد تواريخ أو نتائج نجاح مفترضة."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الهدف والإضافة"
+      },
+      {
+        "kind": "p",
+        "text": "مكتب صغير يحتاج توزيع العناوين دون إدخالها يدويًا على كل جهاز."
+      },
+      {
+        "kind": "p",
+        "text": "أضيف راوترًا وخدمة DHCP وأقارن الإعداد اليدوي بالتلقائي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "المتطلبات"
+      },
+      {
+        "kind": "item",
+        "text": "GNS3 GUI + Server 2.2.61 أو متوافق مع صيغة 9؛ QEMU x86_64 وVPCS وuBridge."
+      },
+      {
+        "kind": "item",
+        "text": "MikroTik CHR RouterOS 7.20.4، صورة واحدة مشتركة، RAM 256 MB لكل جهاز CHR."
+      },
+      {
+        "kind": "item",
+        "text": "شغّل `python3 prepare-image.py` لتنزيل الصورة من MikroTik إلى مجلد الصور المحلي. راجع الترخيص بنفسك؛ لا نوزع صورة RouterOS ضمن الحزمة."
+      },
+      {
+        "kind": "item",
+        "text": "الرخصة المجانية لـ CHR محدودة إلى 1 Mbps للرفع لكل واجهة؛ مناسبة لاختبار الوظائف لا لقياس أداء شركة. راجع https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+      },
+      {
+        "kind": "item",
+        "text": "الأجهزة: 5؛ منها 2 CHR. ذاكرة CHR الإجمالية 512 MB، إضافة إلى GNS3 والنظام."
+      },
+      {
+        "kind": "item",
+        "text": "المختبر معزول بالكامل: لا Cloud ولا NAT node يصل بجهازك أو بشبكة شركة. لا أجهزة من Cisco."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الفتح والتطبيق لأول مرة"
+      },
+      {
+        "kind": "p",
+        "text": "1. استخرج ZIP كاملًا في مجلد قابل للكتابة، ثم جهّز صورة CHR والأدوات. 2. افتح `03-dhcp.gns3` من File → Open في GNS3. إذا طلب QEMU path اختر الملف التنفيذي المحلي. لا يبدأ التشغيل تلقائيًا. 3. ابدأ أجهزة CHR أولًا. أول دخول من Console: المستخدم admin وكلمة المرور فارغة على الصورة النظيفة؛ ارفض عرض الترخيص التجريبي واضبط كلمة مرور محلية قوية عند طلبها. لا تصل المختبر بشبكة حقيقية أثناء التهيئة. 4. في Console لكل CHR عرّف `:global LabPassword \"كلمة مرور محلية تختارها من 16 حرفًا أو أكثر\"` ثم الصق محتوى ملف الجهاز من configs. لا تُنشر كلمة مرورك. الملفات مرة واحدة فقط على CHR نظيف؛ إعادة لصقها تنشئ عناصر مكررة. 5. ابدأ VPCS ثم طبق ملفه `.vpc` أو نفّذ `ip dhcp` بعد جاهزية الراوتر؛ قد يفشل DHCP الآلي إذا بدأ قبل إعداد الراوتر. استخدم `save` بعد نجاحه. 6. نفّذ اختبارات القبول أدناه وسجل النتيجة الفعلية. 7. احتفظ بمجلد المشروع كاملًا بعد العمل: ملفات project-files تحتوي الأقراص التفاضلية وإعدادات RouterOS الفعلية. حفظ ملف .gns3 وحده لا يحفظ القرص. نسخة ZIP المرفقة هي مصدر مختبر نظيف وليست لقطة لجهاز سبق ضبطه."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الأوامر والحماية"
+      },
+      {
+        "kind": "item",
+        "text": "CHR يعمل كسويتش برمجي في ملفات SW وكراوتر في R1 وLAB-ISP. هذا تدريب على RouterOS وليس قياس أداء سويتش عتادي."
+      },
+      {
+        "kind": "item",
+        "text": "خدمات الإدارة الشبكية معطلة؛ التهيئة عبر Serial Console داخل GNS3. شبكة الإدارة تختبر العزل والوصول باستخدام ICMP فقط، وليست SSH server."
+      },
+      {
+        "kind": "item",
+        "text": "في المراحل 1–4 لا توجد سياسة منع نهائية بين الأقسام. بدءًا من 5 يوجد default deny للتوجيه وللوصول إلى أجهزة الشبكة؛ حزم DHCP وDNS والاستجابات مسموحة وفق القواعد."
+      },
+      {
+        "kind": "item",
+        "text": "الضيوف: منفذ Ethernet في VLAN، لا محاكاة راديوية أو Access Point أو شبكة Wi-Fi فعلية."
+      },
+      {
+        "kind": "item",
+        "text": "لا خوادم أعمال أو ERP أو مبيعات مُدّعاة: الأجهزة الطرفية VPCS لاختبار IPv4 فقط، لا نظام تشغيل مستخدم كامل."
+      },
+      {
+        "kind": "item",
+        "text": "رخصة المختبر المجانية لا تثبت أداء إنتاجيًا، وWireGuard لا يغني عن مراجعة أمنية قبل أي استخدام فعلي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الروابط"
+      },
+      {
+        "kind": "code",
+        "text": "HQ-R1:ether1 ↔ HQ-SW1:ether1\nHQ-SW1:ether2 ↔ HQ-ADMIN-1:eth0\nHQ-SW1:ether3 ↔ HQ-ADMIN-2:eth0\nHQ-SW1:ether4 ↔ HQ-ADMIN-3:eth0"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "خطة العناوين"
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "الجهاز",
+          "الواجهة",
+          "العنوان",
+          "VLAN"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-1",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-2",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-ADMIN-3",
+          "eth0",
+          "DHCP (.100–.199)",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-SW1",
+          "br-lan",
+          "10.1.10.10/24",
+          "10"
+        ]
+      },
+      {
+        "kind": "row",
+        "cells": [
+          "HQ-R1",
+          "ether1",
+          "10.1.10.1/24",
+          "10"
+        ]
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "اختبارات القبول — المتوقع وليس نتائج مُسجلة"
+      },
+      {
+        "kind": "p",
+        "text": "1. افحص الروابط الموصولة والأسماء وفق المخطط."
+      },
+      {
+        "kind": "code",
+        "text": "show ip / show arp (VPCS); /interface print (RouterOS)"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: كل جهاز له رابط فعلي؛ لا عناوين مكررة."
+      },
+      {
+        "kind": "p",
+        "text": "2. بعد تطبيق إعدادات الراوتر أعد طلب DHCP على كل VPCS."
+      },
+      {
+        "kind": "code",
+        "text": "ip dhcp\nshow ip"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: عنوان .100–.199 وشبكة وقناع وبوابة صحيحة؛ الحفظ بعد النجاح بـ save."
+      },
+      {
+        "kind": "p",
+        "text": "3. اختبر الاتصال بين جهازين في VLAN واحدة (إن وجدا)."
+      },
+      {
+        "kind": "code",
+        "text": "show ip\nping <OTHER_PC_LEASE_ADDRESS>"
+      },
+      {
+        "kind": "p",
+        "text": "المتوقع: نجاح؛ استخدم العنوان الفعلي من DHCP وليس عنوانًا مفترضًا."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "أدلة التعلم التي تضيفها بعد التطبيق"
+      },
+      {
+        "kind": "item",
+        "text": "لقطة حقيقية من GNS3، وshow ip وping/traceroute قبل إصلاح عطل وبعده."
+      },
+      {
+        "kind": "item",
+        "text": "جدول: الاختبار / المتوقع / الفعلي / تاريخ التطبيق / ملاحظة."
+      },
+      {
+        "kind": "item",
+        "text": "لا تغيّر الحالة إلى «مُختبر» إلا بعد إتمام اختبارات هذا المشروع. لقطة GNS3 ليست وحدها إثبات تشغيل."
+      },
+      {
+        "kind": "item",
+        "text": "في مشروع 10: انسخ `/export file=network-config` خارج CHR بمساعدة المجلدات/وسيلة نقل محلية آمنة. لا تُفعّل خدمة إدارة عامة لمجرد التحميل. يمكن حفظ `/export` النصي من Console بدل نقل ملف. التصدير لا يتضمن أسرار VPN افتراضيًا؛ أنشئ مفاتيح جديدة عند الاسترجاع وأعد ربط الأقران. لا تضع backup أو كلمات مرور في الموقع العام."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "سجل التحقق الأساسي الفعلي"
+      },
+      {
+        "kind": "p",
+        "text": "نجح 1 اختبارات أساسية آلية على GNS3 2.2.61 وCHR 7.20.4. التفاصيل في `verification.json` داخل هذه الحزمة. هذا السجل ليس ادعاء تنفيذ يدوي من صاحب المعرض، ولا يحدد زمن اكتساب المهارة. لا يساوي اختبار قبول شاملًا أو تدقيقًا أمنيًا؛ لم تثبت استعادة النسخ الاحتياطي أو تحليل حزم WAN أو اعتماد الأداء أو Wi-Fi أو عتاد فعلي."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "دليل الأوامر المشروح"
+      },
+      {
+        "kind": "p",
+        "text": "افتح [commands-guide.txt](commands-guide.txt) لقراءة الأوامر بعناوين مثل Security وSwitch/Bridge وVLAN وDHCP وRouting، مع وظيفة كل أمر ومطالبة الجهاز الأصلية. الدليل للقراءة، لا للصق: ملفات `configs/*.rsc` و`configs/*.vpc` و`commands.txt` تبقى إعدادات نظيفة بلا مطالبة الطرفية. أمثلة Clock وExport وReboot في المرجع اختيارية وليست إضافة واجبة لإعدادات المختبر."
+      }
+    ]
+  }
+}

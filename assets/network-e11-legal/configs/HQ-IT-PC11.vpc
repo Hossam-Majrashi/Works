@@ -1,0 +1,3 @@
+set pcname HQ-IT-PC11
+ip dhcp
+save

@@ -1,0 +1,3 @@
+set pcname HQ-ADMIN-1
+ip dhcp
+save

@@ -1,0 +1,3 @@
+set pcname HQ-FACILITIES-PC03
+ip dhcp
+save

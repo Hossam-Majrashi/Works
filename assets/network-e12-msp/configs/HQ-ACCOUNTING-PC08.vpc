@@ -1,0 +1,3 @@
+set pcname HQ-ACCOUNTING-PC08
+ip dhcp
+save

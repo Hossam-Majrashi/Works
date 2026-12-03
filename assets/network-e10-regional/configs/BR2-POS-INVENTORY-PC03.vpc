@@ -1,0 +1,3 @@
+set pcname BR2-POS-INVENTORY-PC03
+ip dhcp
+save

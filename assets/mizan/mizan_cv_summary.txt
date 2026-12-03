@@ -1,0 +1,104 @@
+================================================================================
+                           مشروع ميزان (Mizan)
+     ملف مخصص للسيرة الذاتية (CV)، الموقع الشخصي، ومعرض الأعمال (Portfolio)
+================================================================================
+
+[ روابط المشروع / Project Links ]
+- معرض أعمال المطور (Portfolio): https://hossam-majrashi.github.io/Works/
+- مستودع الكود (GitHub Repo): https://github.com/Hossam-Majrashi/mizan
+- إصدارات وحزم التثبيت (Releases): https://github.com/Hossam-Majrashi/mizan/releases
+- المطور: حسام حسن مجرشي (Hossam Majrashi)
+- الترخيص: مفتوح المصدر (MIT License)
+
+================================================================================
+الجزء الأول: النسخة العربية (Arabic Version)
+================================================================================
+
+1. بطاقة المشروع السريعة (One-Liner / Portfolio Card):
+------------------------------------------------------
+تطبيق هندسي مفتوح المصدر ومتعدد المنصات لمقارنة جودة الفيديو بكسل ببكسل رياضياً، وكشف الدقة الوهمية والرفع المصطنع (Upscaling Detection) بخصوصية تامة 100% دون اتصال بالإنترنت.
+
+---
+
+2. نبذة تعريفية للموقع الشخصي (Portfolio About / Modal Description):
+--------------------------------------------------------------------
+"ميزان" (Mizan) هو أداة متقدمة لمعالجة وتحليل إشارات الفيديو الرقمية، صُممت لحل مشكلة الدقة الخادعة في ملفات الفيديو عبر مقارنة دقيقة إطاراً بإطار وبكسل ببكسل. يعتمد التطبيق على خوارزميات رياضية بحتة لفحص الإطارات الحقيقية بعد فك الترميز (Decoded Pixels) بدلاً من الاعتماد على امتداد الملف أو بيانات الميتا السطحية، مما يمكنه من كشف الفيديوهات التي تدعي أنها 1080p أو 4K بينما هي في الحقيقة رفع مصطنع (Upscaling) من دقة أقل، مع المحافظة على خصوصية المستخدم بنسبة 100% عبر معالجة محلية كاملة دون أي اتصال بالإنترنت أو خوادم سحابية.
+
+---
+
+3. نقاط السيرة الذاتية (Resume / CV Bullet Points):
+---------------------------------------------------
+- طوّرت وهندست تطبيق "ميزان" متعدد المنصات (Desktop, Mobile, Web) باستخدام Flutter & Dart، مع واجهات مستخدم مخصصة ومستقلة تماماً لكل بيئة تشغيل (Responsive Platform-Specific UI/UX).
+- ابتكرت ونفذت محركاً رياضياً متقدماً لكشف الدقة الوهمية والرفع المصطنع (Upscaling Detector) بالاعتماد على تحليل تدرجات التردد العالي (High-Frequency Gradient Density Analysis).
+- برمجت خوارزميات متخصصة لمعالجة الصور الرقمية (Image Processing) شملت مصفوفة Laplacian 3x3 لقياس حدة الحواف، ومعايير Wang-Bovik لاكتشاف تشوهات الضغط (Blocking & Compression Artifacts)، ومقاييس التطابق البصري SSIM و PSNR.
+- بنيت خوارزمية دقيقة لتدقيق الإطارات (Frame Audit Engine) تميز بين معدل الإطارات المصرح به والإطارات الفريدة فعلياً، وتكشف الإطارات المكررة المصطنعة (Fake 60 FPS) ومشاكل معدل الإطارات المتغير (VFR).
+- حققت أداءً فائق السلاسة (60+ FPS) عبر عزل كافة العمليات الحسابية الثقيلة ومعالجة الإشارات في خيوط خلفية مستقلة (Dart Background Isolates).
+- صممت بنية تحتية برمجية صارمة تراعي الخصوصية المطلقة (Zero-Knowledge Architecture): بدون أذونات إنترنت، وبدون جمع بيانات أو تتبع، ومعالجة محلية بنسبة 100%.
+- أسست خط إنتاج ونشر مؤتمت بالكامل (CI/CD Pipeline) عبر GitHub Actions يقوم ببناء وتوقيع واختبار 48 حزمة تثبيت مستقلة تغطي كافة أنظمة التشغيل (Linux, Windows, macOS, Android, iOS, Web) بمختلف معماريات المعالجات (x86_64, ARM64, ARMv7).
+
+---
+
+4. التقنيات والمهارات المستخدمة (Tech Stack & Skills):
+------------------------------------------------------
+- اللغات والمنصات: Flutter, Dart 3.3+, HTML5 Canvas.
+- معالجة الوسائط والفيديو: FFmpeg / FFprobe Native Pipes, Pure Dart Media Containers & Headers Parser.
+- خوارزميات معالجة الإشارات والصور: 3x3 Laplacian Variance, Wang-Bovik Artifact Detection, High-Frequency Noise Estimation, SSIM, PSNR.
+- معمارية النظم والأداء: Background Isolates (Multithreading/Concurrency), Clean Architecture, SharedPreferences.
+- هندسة البرمجيات وضمان الجودة: Unit & Widget Testing, Custom Lint & Rule Verification Gates, Automated Shell Scripts.
+- DevOps والنشر: GitHub Actions CI/CD, Multi-Platform Packaging (Flatpak, AppImage, DEB, RPM, MSI, DMG, APK, AAB).
+
+
+================================================================================
+الجزء الثاني: النسخة الإنجليزية (English Version)
+================================================================================
+
+1. Project Tagline / One-Liner:
+-------------------------------
+An open-source, cross-platform video engineering tool that compares video quality pixel-by-pixel with mathematical precision to detect upscaled pseudo-resolutions and frame duplication—100% offline and private.
+
+---
+
+2. Portfolio Overview / Project Narrative:
+------------------------------------------
+Mizan is an advanced digital video signal and quality assessment tool engineered to resolve video authenticity ambiguities. Unlike standard media players or converters that rely on superficial container metadata, Mizan decodes raw frames and conducts pixel-level mathematical evaluations. It accurately identifies pseudo-resolutions (e.g., videos labeled as 1080p/4K that are merely upscaled from lower resolutions) using high-frequency edge gradient density analysis. Built with Flutter and Dart, it operates entirely client-side without cloud processing, preserving complete user privacy and security.
+
+---
+
+3. CV / Resume Impact Bullet Points:
+-------------------------------------
+- Architected and delivered "Mizan," a cross-platform multimedia inspection desktop, mobile, and web application using Flutter and Dart, featuring dedicated, platform-tailored UI/UX layouts.
+- Engineered an Upscaling & Pseudo-Resolution Detection Engine using high-frequency gradient spectrum analysis to detect interpolated lower-resolution content claiming native 1080p or 4K.
+- Implemented robust pixel-level image processing algorithms in pure Dart, including modified 3x3 Laplacian variance for sharpness, Wang-Bovik DCT boundary metrics for compression blockiness, and windowed SSIM / PSNR visual fidelity scores.
+- Developed a frame audit engine to distinguish declared FPS from truly unique frames, identifying artificial frame duplication (e.g., 60 FPS files repeating 30 FPS content) and variable frame rate (VFR) inconsistencies.
+- Optimized app performance and UI responsiveness to maintain a locked 60+ FPS by delegating heavy signal processing and matrix calculations to multi-threaded Dart Background Isolates.
+- Enforced a strictly offline, zero-knowledge security model with zero internet permissions, zero telemetry, and 100% localized on-device processing.
+- Automated a production CI/CD matrix via GitHub Actions, compiling, validating, and publishing 48 cross-platform binaries across Linux, Windows, macOS, Android, iOS, and Web.
+
+---
+
+4. Core Competencies & Technologies:
+------------------------------------
+- Frameworks & Languages: Flutter, Dart (Multi-threading / Background Isolates), HTML5 Canvas.
+- Media Processing: FFmpeg / FFprobe CLI integration, Pure Dart deterministic container parsing fallback.
+- Computer Vision & Signal Analysis: 3x3 Laplacian Kernel, Wang-Bovik Block Artifact Metric, SSIM, PSNR, Noise Estimation.
+- Architecture: Clean Architecture, Decoupled Platform Layer, Theme & Localization Engine (English/Arabic RTL).
+- Testing & CI/CD: Automated Rule Verification Gates, Flutter Test Suite, GitHub Actions Cross-Compilation Matrix (AppImage, Flatpak, DEB, RPM, MSI, DMG, APK, AAB).
+
+
+================================================================================
+الجزء الثالث: دراسة حالة وأبرز التحديات الهندسية (Case Study / Deep Dive)
+================================================================================
+
+* التحدي الأول: كشف الرفع المصطنع (Upscaling Detection)
+  - المشكلة: قيام العديد من المنصات أو المستخدمين برفع فيديو 720p وتصديره كـ 1080p أو 4K دون إضافة أي تفاصيل بصرية حقيقية، مع خداع مشغلات الميديا عبر بيانات الميتا.
+  - الحل الهندسي: فحص طيف الترددات العالية عبر مصفوفات التفاضل (Laplacian High-Frequency Density)؛ حيث تفتقر الفيديوهات المرفوعة مصطنعاً إلى الترددات الحادة الدقيقة مقارنة بالفيديوهات الأصلية، مما يسمح بحساب "الدقة الفعلية الحقيقية" (Effective Resolution).
+
+* التحدي الثاني: استخراج ومعالجة ملايين البكسلات دون تجميد الواجهة (Performance & Concurrency)
+  - المشكلة: إجراء العمليات الحسابية على مصفوفات الألوان والبكسلات لعدة إطارات متزامنة يستهلك موارد معالجة مكثفة تؤدي لتعليق واجهة المستخدم.
+  - الحل الهندسي: بناء خط معالجة غير متزامن بالكامل يعتمد على Dart Background Isolates لنقل حسابات SSIM/PSNR ومصفوفات الحواف بعيداً عن خيط الواجهة الرئيسي (UI Thread)، مع إدارة فعالة للذاكرة وحذف الإطارات المؤقتة فور الانتهاء.
+
+* التحدي الثالث: التوافق الشامل والخصوصية التامة (Multi-Platform & 100% Offline)
+  - المشكلة: دعم أنظمة تشغيل متعددة (سطح المكتب، الهواتف، والويب) دون الاعتماد على خادم سحابي لتحليل الفيديوهات.
+  - الحل الهندسي: توفير محرك فك ترميز مزدوج (FFmpeg عند توفره، مع محرك Pure-Dart احتياطي لقراءة الترويسات)، وبناء واجهات مخصصة لكل منصة تحترم إرشادات التصميم الخاصة بها (Desktop, Mobile, Web)، وتجريد التطبيق من أي صلاحيات اتصال بالشبكة لضمان الخصوصية بنسبة 100%.
+
+================================================================================

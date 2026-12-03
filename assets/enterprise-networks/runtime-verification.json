@@ -1,0 +1,1419 @@
+{
+  "e01-office": {
+    "sourceSha256": "02394be65ce8fa792eab5637820d208df3405bd85b02c4d65ad047be16476b8d",
+    "passed": false,
+    "basicChecksPassed": false,
+    "scope": "CCTV-component-and-same-VLAN-path-only-not-whole-network-acceptance",
+    "rawRecordSha256": "88e8b6af28e183209b7fffc0aa08b488383927ef5fdce4d4baa807a913a19d8d",
+    "componentChecks": [
+      {
+        "task": "Reopened the source-bound CCTV L2 access switch only",
+        "passed": true,
+        "observed": "Previous serial application record had no RouterOS parser errors; no other RouterOS configured."
+      },
+      {
+        "task": "HQ-CAMERA-ENTRY cloud-init",
+        "passed": true,
+        "observed": "\r\r\nstatus: done\r\nextended_status: done\r\nboot_status_code: enabled-by-generator\r\nlast_update: Thu, 01 Jan 1970 00:00:20 +0000\r\ndetail: DataSourceNoCloud [seed=/dev/sr0]\r\nerrors: []\r\nrecoverable_errors: {}\r\n\r\nCV_SMOKE_DONE\r\nlabadmin@hq-camera-entry:~$ "
+      },
+      {
+        "task": "HQ-CAMERA-ENTRY serves a real synthetic JPEG over HTTP",
+        "passed": true,
+        "observed": "\r\r\n{\"device\": \"HQ entrance\", \"synthetic\": true, \"protocol\": \"HTTP/MJPEG\", \"physicalCamera\": false}VALID_JPEG True 9639\r\n\r\nCV_SMOKE_DONE\r\nlabadmin@hq-camera-entry:~$ "
+      },
+      {
+        "task": "HQ-CAMERA-HALL cloud-init",
+        "passed": true,
+        "observed": "\r\r\nstatus: done\r\nextended_status: done\r\nboot_status_code: enabled-by-generator\r\nlast_update: Thu, 01 Jan 1970 00:00:20 +0000\r\ndetail: DataSourceNoCloud [seed=/dev/sr0]\r\nerrors: []\r\nrecoverable_errors: {}\r\n\r\nCV_SMOKE_DONE\r\nlabadmin@hq-camera-hall:~$ "
+      },
+      {
+        "task": "HQ-CAMERA-HALL serves a real synthetic JPEG over HTTP",
+        "passed": true,
+        "observed": "\r\r\n{\"device\": \"HQ corridor\", \"synthetic\": true, \"protocol\": \"HTTP/MJPEG\", \"physicalCamera\": false}VALID_JPEG True 9639\r\n\r\nCV_SMOKE_DONE\r\nlabadmin@hq-camera-hall:~$ "
+      },
+      {
+        "task": "HQ-NVR cloud-init",
+        "passed": true,
+        "observed": "\r\r\nstatus: done\r\nextended_status: done\r\nboot_status_code: enabled-by-generator\r\nlast_update: Thu, 01 Jan 1970 00:00:19 +0000\r\ndetail: DataSourceNoCloud [seed=/dev/sr0]\r\nerrors: []\r\nrecoverable_errors: {}\r\n\r\nCV_SMOKE_DONE\r\nlabadmin@hq-nvr:~$ "
+      },
+      {
+        "task": "NVR actually collects both camera JPEGs across the configured GNS3 L2 switch",
+        "passed": true,
+        "observed": "\r                                                   \r\r\r\n{\"synthetic\": true, \"mode\": \"snapshot-collector-not-security-video-recorder\", \"expected\": 2, \"cameras\": [{\"name\": \"HQ-CAMERA-ENTRY\", \"ip\": \"10.1.57.10\", \"synthetic\": true, \"ok\": true, \"bytes\": 9639, \"sha256\": \"af44bf90158b5eaafbe56113a24c8f06c3a644a288829a2576e350321efdd1d0\"}, {\"name\": \"HQ-CAMERA-HALL\", \"ip\": \"10.1.57.11\", \"synthetic\": true, \"ok\": true, \"bytes\": 9639, \"sha256\": \"af44bf90158b5eaafbe56113a24c8f06c3a644a288829a2576e350321efdd1d0\"}]}/var/lib/cv-nvr/HQ-CAMERA-ENTRY.jpg\r\n/var/lib/cv-nvr/HQ-CAMERA-HALL.jpg\r\n{\"device\": \"HQ corridor\", \"synthetic\": true, \"protocol\": \"HTTP/MJPEG\", \"physicalCamera\": false}\r\nCV_SMOKE_DONE\r\nlabadmin@hq-nvr:~$ "
+      },
+      {
+        "task": "Camera lateral HTTP is denied after the same target health URL succeeded from NVR",
+        "passed": true,
+        "observed": "\r\r\nLATERAL_HTTP_RC=28\r\n\r\nCV_SMOKE_DONE\r\nlabadmin@hq-camera-entry:~$ "
+      }
+    ],
+    "methodology": [
+      "Only the e01 CCTV access switch, two camera guests and one NVR guest were started. Other network appliances were not configured.",
+      "The saved CCTV access switch and guests were reopened. Native camera HTTP responses were checked and both JPEG snapshots were actually collected over the GNS3 switch.",
+      "The same hall-camera health URL succeeded from NVR before its request from the other camera timed out. This is host-firewall same-VLAN isolation evidence, not a full security review.",
+      "find -H follows the systemd DynamicUser StateDirectory symlink; default find had not inspected its target. Earlier harness failures remain private and were not rewritten as passes.",
+      "Guests were shut down gracefully after all measurements. Screenshots were taken earlier with stopped, prepared devices."
+    ],
+    "unverified": [
+      "Whole-network VLAN/DHCP/routing and firewall acceptance",
+      "SIP registration of all new department phones and audio",
+      "Remote IPP printing paths",
+      "Cross-site NVR and VPN paths",
+      "Production performance, physical cameras/PoE, ONVIF/RTSP and security video recording"
+    ]
+  },
+  "e13-campus-ospf": {
+    "sourceSha256": "e3b2de8b75a4ae082d139f05da096028a37edb4c726d4c5e7e1ae74262cdee4d",
+    "passed": false,
+    "basicChecksPassed": true,
+    "scope": "Source-bound GNS3 2.2.61 / RouterOS 7.20.4 / VPCS basic IPv4 functional checks for project 13 only. Not production, performance or security certification.",
+    "checks": [
+      {
+        "task": "Reopen login R1",
+        "passed": true,
+        "observed": {
+          "consoleAuthenticated": true
+        }
+      },
+      {
+        "task": "Reopen login R2",
+        "passed": true,
+        "observed": {
+          "consoleAuthenticated": true
+        }
+      },
+      {
+        "task": "Reopen login S1",
+        "passed": true,
+        "observed": {
+          "consoleAuthenticated": true
+        }
+      },
+      {
+        "task": "Reopen login S2",
+        "passed": true,
+        "observed": {
+          "consoleAuthenticated": true
+        }
+      },
+      {
+        "task": "PC1 static address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.10.10/24"
+        }
+      },
+      {
+        "task": "PC2 static address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.10.20/24"
+        }
+      },
+      {
+        "task": "PC3 static address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.20.10/24"
+        }
+      },
+      {
+        "task": "PC4 static address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.20.20/24"
+        }
+      },
+      {
+        "task": "PC5 static address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.30.28/27"
+        }
+      },
+      {
+        "task": "PC6 static address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.30.29/27"
+        }
+      },
+      {
+        "task": "PC7 static address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.40.30/26"
+        }
+      },
+      {
+        "task": "PC8 static address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.40.33/26"
+        }
+      },
+      {
+        "task": "S1 bridge VLAN membership",
+        "passed": true,
+        "observed": {
+          "vlanIds": [
+            1,
+            10,
+            20
+          ],
+          "taggedTrunk": "ether25"
+        }
+      },
+      {
+        "task": "S1 26 real CHR interfaces",
+        "passed": true,
+        "observed": {
+          "ethernetInterfaces": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      },
+      {
+        "task": "S2 bridge VLAN membership",
+        "passed": true,
+        "observed": {
+          "vlanIds": [
+            1,
+            30,
+            40
+          ],
+          "taggedTrunk": "ether25"
+        }
+      },
+      {
+        "task": "S2 26 real CHR interfaces",
+        "passed": true,
+        "observed": {
+          "ethernetInterfaces": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      },
+      {
+        "task": "Initial R1 OSPF Full",
+        "passed": true,
+        "observed": {
+          "state": "Full",
+          "neighborCount": 1
+        }
+      },
+      {
+        "task": "Initial R1 OSPF remote routes",
+        "passed": true,
+        "observed": {
+          "destinationNetworks": [
+            "192.168.10.0/24",
+            "192.168.20.0/24",
+            "192.168.30.0/27",
+            "192.168.40.0/26",
+            "192.168.50.0/24"
+          ]
+        }
+      },
+      {
+        "task": "Initial R2 OSPF Full",
+        "passed": true,
+        "observed": {
+          "state": "Full",
+          "neighborCount": 1
+        }
+      },
+      {
+        "task": "Initial R2 OSPF remote routes",
+        "passed": true,
+        "observed": {
+          "destinationNetworks": [
+            "192.168.10.0/24",
+            "192.168.20.0/24",
+            "192.168.30.0/27",
+            "192.168.40.0/26",
+            "192.168.50.0/24"
+          ]
+        }
+      },
+      {
+        "task": "Initial PC1 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC1 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC1 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC1 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC1 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC1 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC1 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC2 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC2 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC2 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC2 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC2 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC2 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC2 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC3 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC3 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC3 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC3 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC3 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC3 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC3 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC4 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC4 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC4 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC4 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC4 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC4 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC4 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC5 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC5 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC5 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC5 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC5 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC5 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC5 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC6 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC6 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC6 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC6 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC6 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC6 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC6 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC7 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC7 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC7 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC7 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC7 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC7 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC7 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC8 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC8 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC8 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC8 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC8 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC8 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Initial PC8 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Same target working baseline before link failure",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "OSPF remote route withdrawn during transit failure",
+        "passed": true,
+        "observed": {
+          "destinationNetworks": [
+            "192.168.30.0/27",
+            "192.168.40.0/26",
+            "192.168.50.0/24"
+          ]
+        }
+      },
+      {
+        "task": "Same target fails during transit failure",
+        "passed": true,
+        "observed": {
+          "replies": 0,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Local building B routing remains during failure",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Restored R1 OSPF Full",
+        "passed": true,
+        "observed": {
+          "state": "Full",
+          "neighborCount": 1
+        }
+      },
+      {
+        "task": "Restored R1 OSPF remote routes",
+        "passed": true,
+        "observed": {
+          "destinationNetworks": [
+            "192.168.10.0/24",
+            "192.168.20.0/24",
+            "192.168.30.0/27",
+            "192.168.40.0/26",
+            "192.168.50.0/24"
+          ]
+        }
+      },
+      {
+        "task": "Restored R2 OSPF Full",
+        "passed": true,
+        "observed": {
+          "state": "Full",
+          "neighborCount": 1
+        }
+      },
+      {
+        "task": "Restored R2 OSPF remote routes",
+        "passed": true,
+        "observed": {
+          "destinationNetworks": [
+            "192.168.10.0/24",
+            "192.168.20.0/24",
+            "192.168.30.0/27",
+            "192.168.40.0/26",
+            "192.168.50.0/24"
+          ]
+        }
+      },
+      {
+        "task": "Same target succeeds after transit restoration",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopen login R1",
+        "passed": true,
+        "observed": {
+          "consoleAuthenticated": true
+        }
+      },
+      {
+        "task": "Reopen login R2",
+        "passed": true,
+        "observed": {
+          "consoleAuthenticated": true
+        }
+      },
+      {
+        "task": "Reopen login S1",
+        "passed": true,
+        "observed": {
+          "consoleAuthenticated": true
+        }
+      },
+      {
+        "task": "Reopen login S2",
+        "passed": true,
+        "observed": {
+          "consoleAuthenticated": true
+        }
+      },
+      {
+        "task": "Reopened R1 OSPF Full",
+        "passed": true,
+        "observed": {
+          "state": "Full",
+          "neighborCount": 1
+        }
+      },
+      {
+        "task": "Reopened R1 OSPF remote routes",
+        "passed": true,
+        "observed": {
+          "destinationNetworks": [
+            "192.168.10.0/24",
+            "192.168.20.0/24",
+            "192.168.30.0/27",
+            "192.168.40.0/26",
+            "192.168.50.0/24"
+          ]
+        }
+      },
+      {
+        "task": "Reopened R2 OSPF Full",
+        "passed": true,
+        "observed": {
+          "state": "Full",
+          "neighborCount": 1
+        }
+      },
+      {
+        "task": "Reopened R2 OSPF remote routes",
+        "passed": true,
+        "observed": {
+          "destinationNetworks": [
+            "192.168.10.0/24",
+            "192.168.20.0/24",
+            "192.168.30.0/27",
+            "192.168.40.0/26",
+            "192.168.50.0/24"
+          ]
+        }
+      },
+      {
+        "task": "Reopened PC1 persistent address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.10.10/24"
+        }
+      },
+      {
+        "task": "Reopened PC2 persistent address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.10.20/24"
+        }
+      },
+      {
+        "task": "Reopened PC3 persistent address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.20.10/24"
+        }
+      },
+      {
+        "task": "Reopened PC4 persistent address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.20.20/24"
+        }
+      },
+      {
+        "task": "Reopened PC5 persistent address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.30.28/27"
+        }
+      },
+      {
+        "task": "Reopened PC6 persistent address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.30.29/27"
+        }
+      },
+      {
+        "task": "Reopened PC7 persistent address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.40.30/26"
+        }
+      },
+      {
+        "task": "Reopened PC8 persistent address",
+        "passed": true,
+        "observed": {
+          "ip": "192.168.40.33/26"
+        }
+      },
+      {
+        "task": "Reopened PC1 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC1 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC1 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC1 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC1 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC1 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC1 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC2 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC2 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC2 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC2 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC2 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC2 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC2 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC3 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC3 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC3 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC3 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC3 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC3 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC3 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC4 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC4 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC4 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC4 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC4 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC4 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC4 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC5 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC5 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC5 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC5 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC5 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC5 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC5 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC6 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC6 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC6 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC6 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC6 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC6 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC6 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC7 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC7 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC7 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC7 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC7 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC7 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC7 -> PC8",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC8 -> PC1",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC8 -> PC2",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC8 -> PC3",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC8 -> PC4",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC8 -> PC5",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC8 -> PC6",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      },
+      {
+        "task": "Reopened PC8 -> PC7",
+        "passed": true,
+        "observed": {
+          "replies": 3,
+          "probes": 3
+        }
+      }
+    ],
+    "configurationApplication": {
+      "deviceErrorCounts": {
+        "R1": 0,
+        "R2": 0,
+        "S1": 0,
+        "S2": 0
+      },
+      "recordSha256": "46a625dc18ba6b5814e16f72bc561580dec920e0fc48def201cf1000d7469cc1"
+    },
+    "rawRecordSha256": "d79269f9128c0be3a9901720bd9ae775bc33e80c78c188ebc70bf205dc7cfe30",
+    "measuredMatrices": {
+      "initialDirectedPaths": 56,
+      "reopenedDirectedPaths": 56,
+      "echoesPerPath": 3,
+      "warmup": "Unscored ARP warmup probes preceded the measured matrix; no cold-start packet-loss claim."
+    },
+    "notVerified": [
+      "Production throughput, physical Cisco switching/PoE, HA, security audit, OSPF authentication and production backup/restore.",
+      "The other twelve networks are outside this test."
+    ],
+    "evidenceHandling": "Structured summaries derived from private console records. Passwords, configured disks, private transcripts and Packet Tracer artifacts are not published."
+  }
+}

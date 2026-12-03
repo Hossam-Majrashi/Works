@@ -1,0 +1,11 @@
+R1 ether2 <-> R2 ether2 | routed / OSPF Area 0 | 192.168.50.0/24
+R1 ether1 <-> S1 ether25 | tagged trunk | VLANs 10,20
+R2 ether1 <-> S2 ether25 | tagged trunk | VLANs 30,40
+PC1 eth0 <-> S1 ether1 | access VLAN 10
+PC2 eth0 <-> S1 ether5 | access VLAN 10
+PC3 eth0 <-> S1 ether23 | access VLAN 20
+PC4 eth0 <-> S1 ether24 | access VLAN 20
+PC5 eth0 <-> S2 ether5 | access VLAN 30
+PC6 eth0 <-> S2 ether1 | access VLAN 30
+PC7 eth0 <-> S2 ether23 | access VLAN 40
+PC8 eth0 <-> S2 ether24 | access VLAN 40

@@ -1,0 +1,3 @@
+set pcname BR1-OT-PC04
+ip dhcp
+save

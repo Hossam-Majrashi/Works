@@ -1,0 +1,3 @@
+set pcname HQ-EXECUTIVE-PC07
+ip dhcp
+save

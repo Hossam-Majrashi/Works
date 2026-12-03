@@ -1,0 +1,3 @@
+set pcname BR1-CLINICAL-PC01
+ip dhcp
+save

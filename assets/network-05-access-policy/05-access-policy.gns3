@@ -1,0 +1,292 @@
+{
+  "project_id": "dd17d35d-cf3a-5949-8110-03b6f861c40d",
+  "name": "05-access-policy",
+  "type": "topology",
+  "revision": 9,
+  "version": "2.2.61",
+  "auto_start": false,
+  "auto_close": true,
+  "auto_open": false,
+  "scene_width": 2000,
+  "scene_height": 1200,
+  "zoom": 80,
+  "show_interface_labels": true,
+  "topology": {
+    "nodes": [
+      {
+        "node_id": "803ae8c1-6dfc-502a-bf8d-fd97ae6bb2de",
+        "name": "HQ-R1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -260,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "label": {
+          "text": "HQ-R1",
+          "x": -25,
+          "y": -28,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 8,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Fresh MikroTik CHR. Apply configs/<name>.rsc from README; no automatic RouterOS provisioning."
+        }
+      },
+      {
+        "node_id": "ced1bdcd-bb61-5ba8-aaa4-c899cb9a2005",
+        "name": "HQ-SW1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -70,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-SW1",
+          "x": -25,
+          "y": -28,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 8,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Fresh MikroTik CHR. Apply configs/<name>.rsc from README; no automatic RouterOS provisioning."
+        }
+      },
+      {
+        "node_id": "aeae11c5-7fb8-5961-8278-ef59903a274e",
+        "name": "HQ-ADMIN-1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -160,
+        "y": 130,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-ADMIN-1",
+          "x": -25,
+          "y": -28,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname HQ-ADMIN-1\nip dhcp\n"
+        }
+      },
+      {
+        "node_id": "0bb078ba-05c5-5371-a36a-74ba05dfe0d7",
+        "name": "HQ-ADMIN-2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": 130,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-ADMIN-2",
+          "x": -25,
+          "y": -28,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname HQ-ADMIN-2\nip dhcp\n"
+        }
+      },
+      {
+        "node_id": "b743732b-ff8e-5769-a97c-8649a60ca8ca",
+        "name": "HQ-SALES-1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 160,
+        "y": 130,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-SALES-1",
+          "x": -25,
+          "y": -28,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname HQ-SALES-1\nip dhcp\n"
+        }
+      },
+      {
+        "node_id": "e6b6fb32-3901-5a83-b0bc-9718e3c220a2",
+        "name": "HQ-SALES-2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 320,
+        "y": 130,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-SALES-2",
+          "x": -25,
+          "y": -28,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname HQ-SALES-2\nip dhcp\n"
+        }
+      },
+      {
+        "node_id": "0c84a62c-c484-593c-b33a-50e86f3d4fe9",
+        "name": "HQ-MGMT-1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -160,
+        "y": 280,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-MGMT-1",
+          "x": -25,
+          "y": -28,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname HQ-MGMT-1\nip dhcp\n"
+        }
+      }
+    ],
+    "links": [
+      {
+        "link_id": "67c55ec7-5093-50b7-a7b7-41587a030306",
+        "nodes": [
+          {
+            "node_id": "803ae8c1-6dfc-502a-bf8d-fd97ae6bb2de",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "ced1bdcd-bb61-5ba8-aaa4-c899cb9a2005",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "c6618a1d-984d-53eb-8bbe-dc25595baca6",
+        "nodes": [
+          {
+            "node_id": "ced1bdcd-bb61-5ba8-aaa4-c899cb9a2005",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "aeae11c5-7fb8-5961-8278-ef59903a274e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "e3c9ea3b-5200-5879-83a0-9fd669906720",
+        "nodes": [
+          {
+            "node_id": "ced1bdcd-bb61-5ba8-aaa4-c899cb9a2005",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "0bb078ba-05c5-5371-a36a-74ba05dfe0d7",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "a72d9bf7-fa1c-5f6b-9696-a65fa36470f8",
+        "nodes": [
+          {
+            "node_id": "ced1bdcd-bb61-5ba8-aaa4-c899cb9a2005",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "b743732b-ff8e-5769-a97c-8649a60ca8ca",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "7bf559b5-4f50-5c34-a3cb-01251a390209",
+        "nodes": [
+          {
+            "node_id": "ced1bdcd-bb61-5ba8-aaa4-c899cb9a2005",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "e6b6fb32-3901-5a83-b0bc-9718e3c220a2",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "31b30e09-bd1d-5dd7-8081-5147c447285f",
+        "nodes": [
+          {
+            "node_id": "ced1bdcd-bb61-5ba8-aaa4-c899cb9a2005",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "0c84a62c-c484-593c-b33a-50e86f3d4fe9",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      }
+    ],
+    "drawings": [],
+    "computes": []
+  }
+}

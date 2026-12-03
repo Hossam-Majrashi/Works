@@ -1,0 +1,3 @@
+set pcname HQ-FINANCE-PC12
+ip dhcp
+save

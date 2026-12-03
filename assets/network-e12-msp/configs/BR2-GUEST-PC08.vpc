@@ -1,0 +1,3 @@
+set pcname BR2-GUEST-PC08
+ip dhcp
+save

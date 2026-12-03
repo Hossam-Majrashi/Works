@@ -1,0 +1,119 @@
+================================================================================
+  PROJECT SHOWCASE / ملف تعريفي بالمشروع للسيرة الذاتية والموقع الشخصي
+================================================================================
+Project: Driver: San Francisco — Offline Native Mod & Systems Tooling Suite
+Developer: Hossam Majrashi (حسام مجرشي)
+Domain: Game Reverse Engineering, Low-Level Systems Programming, C++, Tooling
+Version: 7.14 | Platform: Windows x86, Linux (Proton/Wine), macOS (Wine)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+[1] النسخة العربية (ARABIC VERSION)
+--------------------------------------------------------------------------------
+
+■ نبذة موجزة (Elevator Pitch / للبطاقات التعريفية في الموقع):
+مشروع هندسة عكسية وبرمجة أنظمة منخفضة المستوى (Low-Level Systems Programming) 
+للعبة Driver: San Francisco، يدمج قائمة تحكم وتعديل داخل اللعبة (In-Game Overlay) 
+مكتوبة بلغة C++ وتجميع x86 عبر حقن واعتراض DLL (DirectInput8 Proxying)، مع واجهة 
+DirectX 9 تدعم اللغة العربية بالكامل عبر تشكيل النصوص وتضمين الخطوط، ونظام متقدم للتحكم 
+في فيزيائية المركبات، وتجاوز منطق الذكاء الاصطناعي للمرور والشرطة، وأدوات أتمتة واختبار 
+مبنية بلغات Python وLua ومترجمة عبر Zig.
+
+--------------------------------------------------------------------------------
+
+■ نقاط السيرة الذاتية المركزة (Resume / CV Bullet Points):
+- تطوير نظام تعديل وحقن أصلي (Native DLL Injection) للعبة معمارية x86 عبر أسلوب Proxying لمكتبة DirectInput 8 (dinput8.dll) مع ربط الرموز والـ Trampolines باستخدام MinHook ولغة C++17 وتجميع x86 Assembly.
+- بناء واجهة مستخدم رسومية داخل اللعبة (DirectX 9 Hooking عبر Dear ImGui) بدعم كامل وثنائي الاتجاه للغة العربية وتشكيل النصوص (BiDi shaping via GNU FriBidi) وتضمين خطوط TrueType مضغوطة.
+- التلاعب اللحظي في فيزيائية المحرك ونواقل الحركة (Powertrain Dynamics) عبر خوارزميات تسريع تدريجية ومعدلات عزم متقدمة بدلاً من التعديل الساذج للسرعة، مع دعم معالجة مدخلات XInput وأيدي التحكم (DualShock 4).
+- هندسة واعتراض بيئة تشغيل اللعبة (Lua 5.1 Runtime Interception) للتلاعب بمهام اللعبة، والتحكم بكثافة حركة المرور والشرطة (Traffic & Police Lifecycle Management)، وتجميد المؤقتات ومؤشرات الشك ديناميكياً.
+- تصميم خط أنابيب مؤتمت (Data & Asset Filtering Pipeline) بلغة Python لمعالجة وفلترة الأصول الصوتية والمرئية مع الحفاظ على سلامة النسخ الاحتياطية وإمكانية الاسترجاع الكامل (Deterministic Backup/Restore).
+- إنشاء منظومة بناء واختبار عابرة للمنصات (Cross-platform) بالاعتماد على مجمّع Zig لتوليد كود Windows PE ثنائي من بيئة Linux، مع كتابة أكثر من 40 اختبار وحدة وتكامل (Unit & Integration Tests) تغطي C++ وLua وPython.
+
+--------------------------------------------------------------------------------
+
+■ تفاصيل تقنية موسعة (Detailed Project Case Study / لصفحة تفاصيل المشروع في الموقع):
+
+1. معمارية الحقن والهندسة العكسية (Reverse Engineering & Memory Hooking):
+   - استخدام تقنية Proxy DLL لاعتراض استدعاءات DirectInput دون المساس بالملف التنفيذي الأصلي للعبة.
+   - كتابة جسور لغة التجميع (Assembly ABI Bridges) مثل `speed_bridge.S` و `nitro_bridge.S` للتعامل الآمن مع مسجلات المعالج وتوافق الـ Calling Conventions الخاصة بمحرك اللعبة الداخلي.
+   - استخدام MinHook لعمل Function Detours والتقاط دورة الرسم الخاصة بـ Direct3D 9 Render Loop لعرض واجهة التحكم بسلاسة مع معدل إطارات اللعبة.
+
+2. واجهة المستخدم والتعريب (In-Game Overlay & Localization):
+   - دمج مكتبة Dear ImGui والعمل مباشرة على جهاز العرض D3D9.
+   - دعم كامل للغة العربية يحل مشكلة الحروف المنفصلة والمعكوسة في الألعاب القديمة عبر دمج مكتبة GNU FriBidi وتوليد الجداول المحرفية مسبقاً وتضمين خط DejaVu Sans في الذاكرة الثنائية.
+
+3. معالجة المنطق والفيزيائية (Gameplay & Physics Systems):
+   - نظام متطور للتحكم في منظومة الدفع (Powertrain): تعديل عزم الدوران، نسب القير، وحماية المحرك والهيكل مع دعم سرعات مستهدفة تصل إلى 500 MPH بطريقة فيزيائية متدرجة ومحاكية.
+   - إدارة ركاب المركبة والتفاعل الصوتي: عزل ركاب السيارة بصرياً مع الحفاظ على استقرار طابور التعليق الصوتي الداخلي للمحرك لمنع انهيار اللعبة (Crash Prevention).
+   - اعتراض منطق المهام وحركة المرور: دمج سكربتات Lua 5.1 Bytecode معدلة لحقن وظائف جديدة في محرك اللعبة للتحكم بظهور دوريات الشرطة والطقس والوقت.
+
+4. بيئة التشغيل وتوافق المنصات (Cross-Platform Orchestration):
+   - دعم تشغيل كامل على Linux عبر Proton Experimental وWine وUMU مع سكريبتات إطلاق متطورة (launch.sh) تكتشف المنافذ والبيئات تلقائياً.
+   - دعم لأنظمة Windows عبر PowerShell/Batch وmacOS عبر CrossOver.
+   - خط أنابيب البناء النظيف (Clean Release Tooling): سكربت تصدير آمن يعتمد على Whitelist صارمة لمنع تسريب أصول اللعبة المحمية بحقوق الملكية الفكرية، مع توثيق بصمات التجزئة SHA-256 لكافة المخرجات.
+
+--------------------------------------------------------------------------------
+
+■ التقنيات والأدوات المستخدمة (Tech Stack & Skills):
+- لغات البرمجة: C++17, C, x86 Assembly, Lua 5.1, Python 3, Bash, PowerShell.
+- المكتبات والهندسة العكسية: MinHook, Dear ImGui (DirectX 9 backend), GNU FriBidi, XInput, DirectInput8 API, Win32 API.
+- أدوات البناء والبيئة: Zig Toolchain (Cross-Compilation for Windows x86 on Linux), Git.
+- أنظمة التشغيل والتوافقية: Linux (Proton/UMU/Wine), Windows, macOS (CrossOver).
+- المهارات البرمجية: Reverse Engineering, Memory Patching, Hooking, ABI Conformance, Multilingual Rendering, Game Engine Lifecycle, Automated Testing.
+
+
+================================================================================
+[2] النسخة الإنجليزية (ENGLISH VERSION)
+================================================================================
+
+■ Short Summary / Elevator Pitch (For Project Cards & Portfolio Headers):
+A low-level game modification, reverse engineering, and systems tooling project 
+for "Driver: San Francisco". Built in C++17 and x86 Assembly via DirectInput8 
+proxy hooking, featuring a DirectX 9 in-game GUI (Dear ImGui) with native Arabic 
+BiDi shaping, real-time vehicle powertrain & physics simulation, Lua runtime 
+interception for world/traffic manipulation, and a comprehensive cross-platform 
+testing and build pipeline using Zig, Python, and Linux Proton/Wine.
+
+--------------------------------------------------------------------------------
+
+■ Key Resume / CV Bullet Points:
+- Engineered a native x86 DLL proxy injection framework (`dinput8.dll`) using C++17, x86 Assembly trampolines, and MinHook function detours without modifying original game binaries.
+- Rendered an in-game HUD/overlay using Dear ImGui hooked into the Direct3D 9 pipeline, implementing full bidirectional Arabic text shaping (GNU FriBidi) and embedded TrueType glyph sets.
+- Reverse-engineered vehicle powertrain mechanics to implement progressive acceleration, gear ratio modulation, and real-time physics tuning rather than simplistic speed cheats.
+- Intercepted the game's internal Lua 5.1 runtime and task closures to dynamically manage ambient traffic density, police patrol lifecycle, and mission countdown/suspicion meters.
+- Developed an automated Python asset and audio filtering pipeline featuring deterministic state tracking, audio bank reference analysis, and fail-safe backup/restore workflows.
+- Built a cross-platform compilation and test infrastructure using Zig (`zig cc/c++`) targeting Windows x86 from Linux, backed by 40+ automated unit and integration tests across C++, Lua, and Python.
+
+--------------------------------------------------------------------------------
+
+■ Detailed Project Case Study (For Dedicated Portfolio Page):
+
+1. Native Interception & Low-Level Architecture:
+   - Designed a DirectInput 8 wrapper DLL leveraging exported ordinal proxies and MinHook memory hooks.
+   - Authored custom x86 Assembly bridges (`speed_bridge.S`, `nitro_bridge.S`) to preserve calling conventions, registers, and floating-point states during high-frequency game engine detours.
+   - Intercepted the Direct3D 9 device creation and `EndScene` loops for glitch-free frame rendering and input handling.
+
+2. UI Engineering & Arabic Typography:
+   - Integrated Dear ImGui customized for multi-byte Unicode and right-to-left (RTL) Arabic typography.
+   - Pre-shaped Arabic text buffers using FriBidi to resolve character joining, glyph reversal, and ligatures on legacy DirectX 9 hardware.
+
+3. Engine Mechanics & Lua Script Hooking:
+   - Manipulated low-level physics parameters (torque curves, drive ratios, chassis health) with boundary checks to maintain game stability at speeds up to 500 MPH.
+   - Safely managed player car passenger states by detaching occupant profiles while maintaining the underlying native voice queue and commentary system to prevent crashes.
+   - Embedded standalone Lua 5.1 bytecode chunks into C++ headers to seamlessly interact with game-world managers, mission timers, and AI traffic quotas.
+
+4. Tooling, Automation & Legal Compliance:
+   - Automated cross-compilation pipeline utilizing the Zig toolchain (`x86-windows-gnu` target) on Linux workstations.
+   - Comprehensive multi-layer test suite (43+ automated tests) including mock Lua VM tests, C++ memory safety tests (UBSan), and asset verification scripts.
+   - Built a deterministic export tool (`export_github.py`) enforcing an IP-safe allowlist, excluding copyrighted game assets and proprietary binaries while computing cryptographic SHA-256 validation sums.
+
+--------------------------------------------------------------------------------
+
+■ Tech Stack & Competencies:
+- Core Languages: C++17, C, x86 Assembly, Python 3, Lua 5.1, Bash, PowerShell.
+- APIs & Systems: Win32 API, DirectX 9 (D3D9), DirectInput8, XInput, MinHook, Dear ImGui.
+- Toolchains & Environment: Zig (cross-compiler), GNU FriBidi, Proton / Wine / UMU, Git, Linux.
+- Software Engineering Concepts: Reverse Engineering, Binary Hooking, ABI Conformance, Memory Layout Analysis, Game Engine Interception, Cross-Platform Automation, Test-Driven Development.
+
+================================================================================

@@ -1,0 +1,3 @@
+set pcname HQ-GUEST-PC02
+ip dhcp
+save

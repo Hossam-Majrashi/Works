@@ -1,0 +1,3 @@
+set pcname HQ-MGMT-1
+ip dhcp
+save

@@ -1,0 +1,74 @@
+================================================================================
+                    مشروع: صبر (SABR) | PROJECT: SABR
+================================================================================
+[ملف مخصص للسيرة الذاتية وموقع المعرض الشخصي / For CV & Portfolio Website]
+================================================================================
+
+--------------------------------------------------------------------------------
+[1] النسخة العربية (Arabic Version)
+--------------------------------------------------------------------------------
+
+■ اسم المشروع:
+صبر (SABR) — بيئة التحليل الساكن والهندسة العكسية للملفات وحزم الألعاب
+
+■ نبذة سريعة (One-Liner / Card Pitch):
+منصة مكتبية فائقة السرعة مبنية بلغة Rust وإطار Tauri 2 للتحليل الساكن المتقدم والهندسة العكسية للبرمجيات التنفيذية وأصول الألعاب، مزودة بخادم MCP مدمج يتيح للذكاء الاصطناعي فحص وتحليل الشفرات محلياً.
+
+■ ملخص السيرة الذاتية (CV Bullet Points):
+• طوّرت منصة متقدمة للتحليل الساكن للبرمجيات التنفيذية وحزم الألعاب باستخدام Rust وTauri 2 وReact وSQLite، بأداء استثنائي واستهلاك منخفض للذاكرة.
+• وحّدت ودمجت أشهر أدوات ومحركات الهندسة العكسية العالمية في واجهة ومحرك موحد، بما فيها (Ghidra, capa, FLOSS, DIE, Binwalk, YARA-X, LIEF, ILSpy, AssetRipper).
+• بنيت خادم Model Context Protocol (MCP) داخلي يتيح لنماذج الذكاء الاصطناعي (مثل Pi وClaude وAntigravity) استكشاف الدوال، النصوص، الرموز، والبيانات المفككة برمجياً عبر جلسات آمنة.
+• طبقت سياسة أمان صارمة تعتمد على مبدأ عدم التشغيل (Zero-Execution Policy)، حيث تُعامل الملفات كبيانات قراءة فقط دون تنفيذ الشفرات المشبوهة، مع عزل المهام عبر Linux namespaces (bwrap) وموازنات cgroups v2.
+• دمجت محرك سياسات Lua 5.1 خاضع للمراجعة للتعامل مع استدعاءات الألعاب المحاكاة، ونماذج تجميع مرجعية x86-32 للتحقق الدقيق من سلامة الفحص.
+• أعددت دليلاً توثيقياً شاملاً من 24 صفحة باللغتين العربية والإنجليزية، وحزم تثبيت متوافقة مع أنظمة لينكس المختلفة (Arch Linux, Debian/Ubuntu, AppImage).
+
+■ الوصف التفصيلي للموقع (Full Portfolio Case Study):
+مشروع "صبر" (SABR) هو محطة عمل متكاملة لمحللي الأمن السيبراني ومطوري الهندسة العكسية والباحثين في ملفات الألعاب. تم تصميم المشروع للتغلب على تشتت الأدوات وصعوبة إدارتها محلياً، حيث يربط بين محركات تفكيك الشيفرات (Ghidra/REA) ومحللات الحزم والبصمات (DIE, YARA-X) ومفككات أصول الألعاب (AssetRipper) ضمن بيئة عمل واحدة منظمة تدير المهام وتخزن النتائج في قاعدة بيانات SQLite محلية وسريعة. ومن أهم ما يميز النظام تكامله العميق مع الذكاء الاصطناعي عبر بروتوكول MCP، مما يمكن المساعدات الذكية من قراءة الجداول البرمجية وإبداء التوصيات دون الحاجة لتصدير الملفات خارج الجهاز. يلتزم المشروع بأعلى معايير الخصوصية والأمان الصارم، حيث يعمل محلياً بالكامل (Offline-First) دون الحاجة إلى مفاتيح API أو خدمات سحابية.
+
+■ التقنيات المستخدمة (Tech Stack):
+• لغة النظام والأساس البرمجي: Rust (Core Engine & Backend)
+• إطار العمل المكتبي والواجهة: Tauri 2, React, TypeScript, Vite
+• قواعد البيانات وإدارة الحالة: SQLite, Async Worker Queues
+• محركات وأدوات التحليل المدمجة: Ghidra 12, capa, FLOSS, Detect It Easy (DIE), Binwalk, YARA-X, LIEF, ILSpy (.NET CLR), AssetRipper
+• بروتوكولات الذكاء الاصطناعي: Model Context Protocol (MCP) Stdio & Secure Local HTTP
+• الأمان والعزل البرمجي: Bubblewrap (bwrap) Linux Namespaces, cgroup-v2 Sandboxing, Zero-Execution Architecture
+• التعبئة والتوثيق: Arch Linux (.pkg.tar.zst), Debian/Ubuntu DEB, AppImage, 24-Page Illustrated Manuals (AR/EN)
+
+■ الكلمات المفتاحية للوسوم (Portfolio Tags):
+#Rust #Tauri #React #TypeScript #SQLite #ReverseEngineering #StaticAnalysis #Security #Ghidra #YARA #MCP #AI_Integration #Linux #SystemsProgramming
+
+
+================================================================================
+--------------------------------------------------------------------------------
+[2] النسخة الإنجليزية (English Version)
+--------------------------------------------------------------------------------
+
+■ Project Title:
+SABR · High-Performance Local Static Analysis & Binary Triage Workspace
+
+■ Short Pitch (One-Liner / Card Pitch):
+A blazingly fast, privacy-first static analysis and reverse engineering workspace built with Rust and Tauri 2, featuring a unified tool catalog and native Model Context Protocol (MCP) integration for AI-driven code inspection.
+
+■ Resume / CV Bullet Points:
+• Architected a comprehensive static analysis workspace using Rust, Tauri 2, React, TypeScript, and SQLite, delivering native performance and memory-safe binary triage.
+• Integrated an industry-standard static analysis suite into a unified interface, including Ghidra, capa, FLOSS, DIE (Detect It Easy), Binwalk, YARA-X, LIEF, ILSpy, and AssetRipper.
+• Designed and implemented a native Model Context Protocol (MCP) server, allowing local AI agents (e.g., Pi, Claude, Antigravity) to programmatically query functions, symbol tables, decompiled code, and references.
+• Enforced a strict Zero-Execution security architecture: binaries and assets are analyzed purely as immutable data within unprivileged Bubblewrap (`bwrap`) namespaces with cgroup v2 resource limits.
+• Built deterministic development fixtures including a reviewed Lua 5.1 policy execution engine and x86-32 assembly reference probes.
+• Authored 24-page bilingual (Arabic & English) comprehensive user guides and delivered verified distribution packages for Arch Linux (.pkg.tar.zst), Ubuntu/Debian (.deb), and AppImage.
+
+■ Detailed Description (Portfolio Website Case Study):
+SABR is an offline, security-focused local workspace engineered for reverse engineers, malware analysts, and game preservationists. It orchestrates fragmented static analysis tools into a cohesive local ecosystem with a high-throughput job queue and durable SQLite storage. By combining decompilation engines (Ghidra/REA), capability identifiers (capa), pattern matchers (YARA-X), and asset extractors (AssetRipper), SABR allows investigators to dissect PE, ELF, Mach-O, and UnityFS structures safely without ever executing untrusted bytes. Furthermore, SABR is among the first reverse engineering platforms to natively support the Model Context Protocol (MCP), enabling autonomous or semi-autonomous AI pairing while keeping all binaries, symbols, and analytical telemetry 100% on the user’s local machine.
+
+■ Technical Stack:
+• Core Systems Language: Rust (Multithreaded analysis runtime, Tokio, Native Interop)
+• UI & Desktop Layer: Tauri 2, React, TypeScript, Vite
+• Database & Queuing: SQLite, High-throughput asynchronous pipelines
+• Integrated Analyzers: Ghidra 12, capa, FLOSS, Detect It Easy (DIE), Binwalk, YARA-X, LIEF, ILSpy, AssetRipper
+• Protocols & AI: Model Context Protocol (MCP) Server (Stdio & Local HTTP)
+• Sandbox & Containment: Linux Namespaces (`bwrap`), cgroups v2, Zero-Target Execution
+• Packaging: Arch Linux PKGBUILD (.pkg.tar.zst), Debian/Ubuntu DEB, AppImage, Portable TAR
+
+■ Portfolio Tags:
+#Rust #Tauri #React #TypeScript #ReverseEngineering #StaticAnalysis #CyberSecurity #Ghidra #YARA #ModelContextProtocol #MCP #AI #SystemsEngineering #Linux
+================================================================================

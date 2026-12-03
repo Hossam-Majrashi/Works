@@ -1,41 +1,97 @@
-// Welcome toast alternating random message
-const wToast = document.getElementById('welcomeToast');
-const wtIcon = document.getElementById('wtIcon') || (wToast ? wToast.querySelector('.wt-ic') : null);
-const wtText = document.getElementById('wtText') || (wToast ? wToast.querySelector('p') : null);
-
-const toastMessages = [
-  {
-    icon: '🌙',
-    html: 'لا تنسى ذكر الله<br>قول ما شاء الله تبارك الله'
+// Safe localStorage wrapper to prevent uncaught exceptions in restricted environments
+const safeStorage = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch(e) { return null; }
   },
-  {
-    icon: '✨',
-    html: 'صلّوا على النبي محمد<br>صلى الله عليه وسلم'
+  set(key, val) {
+    try { localStorage.setItem(key, val); } catch(e) {}
   }
-];
+};
 
-// Alternating sequentially on each visit/refresh (0, 1, 0, 1...)
-let lastToastIdx = localStorage.getItem('last-toast-idx');
-let nextToastIdx = (lastToastIdx === '0') ? 1 : 0;
-localStorage.setItem('last-toast-idx', String(nextToastIdx));
+// Welcome toast alternating random message
+try {
+  const wToast = document.getElementById('welcomeToast');
+  const wtIcon = document.getElementById('wtIcon') || (wToast ? wToast.querySelector('.wt-ic') : null);
+  const wtText = document.getElementById('wtText') || (wToast ? wToast.querySelector('p') : null);
 
-const pickedToast = toastMessages[nextToastIdx];
-if (wtIcon) wtIcon.textContent = pickedToast.icon;
-if (wtText) wtText.innerHTML = pickedToast.html;
+  const toastMessages = [
+    {
+      icon: '🌙',
+      html: 'لا تنسى ذكر الله<br>قول ما شاء الله تبارك الله'
+    },
+    {
+      icon: '✨',
+      html: 'صلّوا على النبي محمد<br>صلى الله عليه وسلم'
+    }
+  ];
 
-const wCloseBtn = document.getElementById('welcomeClose');
-if (wCloseBtn && wToast) {
-  wCloseBtn.addEventListener('click', () => {
-    wToast.classList.add('hide');
-    setTimeout(() => wToast.remove(), 450);
+  // Alternating sequentially on each visit/refresh (0, 1, 0, 1...)
+  let lastToastIdx = safeStorage.get('last-toast-idx') || '0';
+  let nextToastIdx = (lastToastIdx === '0') ? 1 : 0;
+  safeStorage.set('last-toast-idx', String(nextToastIdx));
+
+  const pickedToast = toastMessages[nextToastIdx] || toastMessages[0];
+  if (wtIcon) wtIcon.textContent = pickedToast.icon;
+  if (wtText) wtText.innerHTML = pickedToast.html;
+
+  const wCloseBtn = document.getElementById('welcomeClose');
+  if (wCloseBtn && wToast) {
+    wCloseBtn.addEventListener('click', () => {
+      wToast.classList.add('hide');
+      setTimeout(() => wToast.remove(), 450);
+    });
+  }
+} catch(err) {
+  console.warn('Toast init failed:', err);
+}
+
+// Scroll reveal with IntersectionObserver + instant viewport check + safety fallback
+const revealElements = document.querySelectorAll('.reveal');
+
+function makeVisible(el) {
+  if (el) el.classList.add('in');
+}
+
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        makeVisible(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.02, rootMargin: '0px 0px 80px 0px' });
+
+  revealElements.forEach(el => io.observe(el));
+} else {
+  revealElements.forEach(makeVisible);
+}
+
+// Fallback scroll check ensures elements become visible immediately if entered or on hash navigation
+function checkVisibleReveals() {
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  revealElements.forEach(el => {
+    if (!el.classList.contains('in')) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 100 && rect.bottom >= -50) {
+        makeVisible(el);
+      }
+    }
   });
 }
 
-// Scroll reveal
-const io = new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+checkVisibleReveals();
+window.addEventListener('scroll', checkVisibleReveals, { passive: true });
+window.addEventListener('resize', checkVisibleReveals, { passive: true });
+window.addEventListener('hashchange', checkVisibleReveals, { passive: true });
+document.addEventListener('DOMContentLoaded', checkVisibleReveals);
+window.addEventListener('load', checkVisibleReveals);
+setTimeout(checkVisibleReveals, 100);
+setTimeout(checkVisibleReveals, 400);
+// Safety net: reveal all elements so nothing ever stays hidden
+setTimeout(() => {
+  revealElements.forEach(makeVisible);
+}, 1200);
 
 // Fullscreen Lightbox Gallery with Arrows and Thumbnail Squares (Images & Video)
 const lb = document.getElementById('lightbox');
@@ -50,7 +106,7 @@ const lbThumbs = document.getElementById('lbThumbs');
 // Fast Image Preloader & Memory Cache
 const preloadedImages = new Set();
 function preloadImage(src) {
-  if (!src || typeof src !== 'string' || preloadedImages.has(src)) return;
+  if (!src || typeof src !== 'string' || /\.(mp4|webm)(?:[?#]|$)/i.test(src) || preloadedImages.has(src)) return;
   preloadedImages.add(src);
   const img = new Image();
   img.src = src;
@@ -261,9 +317,10 @@ lb.addEventListener('touchend', e => {
   }
 }, { passive: true });
 
-// Project Card Sliders (Company & Personal)
+// Project Card Sliders (images and optional inline video)
 document.querySelectorAll('.card-slider').forEach(slider => {
   const img = slider.querySelector('.card-slider-img');
+  const video = slider.querySelector('.card-slider-video');
   const prevBtn = slider.querySelector('.card-slider-prev');
   const nextBtn = slider.querySelector('.card-slider-next');
   const counter = slider.querySelector('.card-slider-counter');
@@ -271,6 +328,7 @@ document.querySelectorAll('.card-slider').forEach(slider => {
   let shots = [];
   try { shots = JSON.parse(img.getAttribute('data-shots') || '[]'); } catch(e){}
   if (!shots.length) return;
+  shots = shots.map(normalizeMediaItem);
 
   // Preload all shots for this card immediately
   preloadImageList(shots);
@@ -280,15 +338,26 @@ document.querySelectorAll('.card-slider').forEach(slider => {
     if (idx < 0) idx = shots.length - 1;
     if (idx >= shots.length) idx = 0;
     cur = idx;
-    img.src = shots[cur];
-    img.style.opacity = '1';
+    const item = shots[cur];
+    const isVideo = item.type === 'video' && !!video;
+    slider.classList.toggle('is-video', isVideo);
+    img.style.display = isVideo ? 'none' : 'block';
+    if (video) {
+      video.pause();
+      video.style.display = isVideo ? 'block' : 'none';
+      if (isVideo && video.getAttribute('src') !== item.src) video.src = item.src;
+    }
+    if (!isVideo) {
+      img.src = item.src;
+      img.alt = item.alt || img.alt;
+      img.style.opacity = '1';
+    }
     if (counter) counter.textContent = (cur + 1) + ' / ' + shots.length;
 
-    // Preload adjacent images
+    // Preload adjacent image thumbnails, never the video itself.
     const nextIdx = (cur + 1) % shots.length;
     const prevIdx = (cur - 1 + shots.length) % shots.length;
-    preloadImage(shots[nextIdx]);
-    preloadImage(shots[prevIdx]);
+    preloadImageList([shots[nextIdx], shots[prevIdx]]);
   }
   if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); update(cur - 1); });
   if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); update(cur + 1); });
@@ -297,6 +366,7 @@ document.querySelectorAll('.card-slider').forEach(slider => {
   img.addEventListener('click', () => {
     openLightbox(shots, cur, (newIdx) => update(newIdx));
   });
+  update(0);
 });
 
 // Cisco Slider
@@ -465,10 +535,12 @@ function setLang(l){
   document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k = el.dataset.i18n;
-    if(d[k] !== undefined) el.innerHTML = d[k];
+    const value = d[k] !== undefined ? d[k] : (T.en && T.en[k] !== undefined ? T.en[k] : AR[k]);
+    if(value !== undefined) el.innerHTML = value;
   });
   if(typeof updateMsCounter === 'function') updateMsCounter();
-  localStorage.setItem('cv-lang', l);
+  if(typeof updateQualArchiveLocale === 'function') updateQualArchiveLocale(l);
+  safeStorage.set('cv-lang', l);
   if(typeof updateCustomSelectUI === 'function') updateCustomSelectUI(l);
 }
 
@@ -555,7 +627,7 @@ if(nativeSel){
   nativeSel.addEventListener('change', e=>setLang(e.target.value));
 }
 
-const saved = localStorage.getItem('cv-lang');
+const saved = safeStorage.get('cv-lang');
 const availableLangs = (window.T ? Object.keys(window.T) : Object.keys(T));
 if(saved && saved !== 'ar' && (availableLangs.includes(saved))){
   if(nativeSel) nativeSel.value = saved;
@@ -563,3 +635,142 @@ if(saved && saved !== 'ar' && (availableLangs.includes(saved))){
 } else {
   updateCustomSelectUI('ar');
 }
+
+// ===== Qualifications Archive Interactive Ledger =====
+const QUAL_COURSES = [
+  // 2026
+  { cat: 'netsec', cls: 'issuer-tuwaiq', ar: 'دورة الشبكات — برنامج تدريبي (30 ساعة)', en: 'Computer Networking — Training Program (30 hrs)', issAr: 'أكاديمية طويق', issEn: 'Tuwaiq Academy', dateAr: 'فبراير 2026', dateEn: 'Feb 2026' },
+  // 2025
+  { cat: 'dataai', cls: 'issuer-sdaia', ar: 'مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة', en: 'Artificial Intelligence Concepts & Advanced Applications', issAr: 'سدايا SDAIA', issEn: 'SDAIA', dateAr: '28/09/2025', dateEn: '28 Sep 2025' },
+  { cat: 'netsec', cls: 'issuer-satr', ar: 'أمن الشبكات 102', en: 'Network Security 102', issAr: 'أكاديمية طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '23/07/2025', dateEn: '23 Jul 2025' },
+  { cat: 'netsec', cls: 'issuer-satr', ar: 'أمن الشبكات 101', en: 'Network Security 101', issAr: 'أكاديمية طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '18/07/2025', dateEn: '18 Jul 2025' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'مهارات التسويق الحديث', en: 'Modern Marketing Skills', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'يوليو 2025', dateEn: 'Jul 2025' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'فن خدمة العملاء بالذكاء الاصطناعي', en: 'AI-Powered Customer Service', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'يونيو 2025', dateEn: 'Jun 2025' },
+  { cat: 'netsec', cls: 'issuer-ibm', ar: 'Cybersecurity Fundamentals with Capstone Project', en: 'Cybersecurity Fundamentals with Capstone Project', issAr: 'IBM SkillsBuild', issEn: 'IBM SkillsBuild', dateAr: '25/05/2025', dateEn: '25 May 2025', link: 'https://www.credly.com/badges/ae9e83aa-afec-424a-9b36-8c418d2ea58c', linkAr: 'التحقق عبر Credly ↗', linkEn: 'Verify on Credly ↗' },
+  { cat: 'dataai', cls: 'issuer-tvtc', ar: 'تحليل البيانات باستخدام Power BI (25 ساعة)', en: 'Data Analysis with Power BI (25 hrs)', issAr: 'وسم المعرفة · TVTC', issEn: 'Wasm · TVTC', dateAr: 'مايو 2025', dateEn: 'May 2025' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'مهارات إخصائي الجودة وتحليل الأداء', en: 'Quality Specialist & Performance Analysis', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'مايو 2025', dateEn: 'May 2025' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'كتابة التقارير والخطابات الإدارية', en: 'Administrative Report & Letter Writing', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'مايو 2025', dateEn: 'May 2025' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'إدارة الحشود وسلامة الفعاليات', en: 'Crowd Management & Event Safety', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'مايو 2025', dateEn: 'May 2025' },
+  { cat: 'netsec', cls: 'issuer-tvtc', ar: 'أساسيات الأمن السيبراني والجرائم المعلوماتية (20 ساعة)', en: 'Cybersecurity Fundamentals & Cybercrimes (20 hrs)', issAr: 'وسم المعرفة · TVTC', issEn: 'Wasm · TVTC', dateAr: 'مايو 2025', dateEn: 'May 2025' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'الاتصال الإداري الفعال', en: 'Effective Business Communication', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'مايو 2025', dateEn: 'May 2025' },
+  { cat: 'dataai', cls: 'issuer-tvtc', ar: 'مهارات الإكسل وتحليل البيانات', en: 'Excel Skills & Data Analysis', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'مايو 2025', dateEn: 'May 2025' },
+  { cat: 'dataai', cls: 'issuer-doroob', ar: 'برنامج العروض التقديمية PowerPoint', en: 'Microsoft PowerPoint Program', issAr: 'دروب — هدف', issEn: 'Doroob — HRDF', dateAr: '29/04/2025', dateEn: '29 Apr 2025' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'أساسيات السلامة والصحة المهنية بمعايير OSHA', en: 'OSHA Occupational Health & Safety Basics', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'أبريل 2025', dateEn: 'Apr 2025' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'إدارة الموارد البشرية الحديثة', en: 'Modern Human Resources Management', issAr: 'وسم المعرفة', issEn: 'Wasm Al-Ma\'rifah', dateAr: 'أبريل 2025', dateEn: 'Apr 2025' },
+  { cat: 'dataai', cls: 'issuer-doroob', ar: 'برنامج جداول البيانات Excel', en: 'Microsoft Excel Spreadsheets Program', issAr: 'دروب — هدف', issEn: 'Doroob — HRDF', dateAr: '06/02/2025', dateEn: '06 Feb 2025' },
+  // 2025 Linux Track (Satr)
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Command-line 106', en: 'Command-line 106', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '30/01/2025', dateEn: '30 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Linux: Devices', en: 'Linux: Devices', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '30/01/2025', dateEn: '30 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Linux: Text Processing 102', en: 'Linux: Text Processing 102', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '29/01/2025', dateEn: '29 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Linux: Text Processing 101', en: 'Linux: Text Processing 101', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '29/01/2025', dateEn: '29 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Bash 105', en: 'Bash 105', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '28/01/2025', dateEn: '28 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Bash 104', en: 'Bash 104', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '27/01/2025', dateEn: '27 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Command-line 105', en: 'Command-line 105', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '27/01/2025', dateEn: '27 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Bash 103', en: 'Bash 103', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '26/01/2025', dateEn: '26 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Bash 102', en: 'Bash 102', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '26/01/2025', dateEn: '26 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Bash 101', en: 'Bash 101', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '26/01/2025', dateEn: '26 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Linux: Files and Permissions', en: 'Linux: Files and Permissions', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '25/01/2025', dateEn: '25 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Command-line 103', en: 'Command-line 103', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '25/01/2025', dateEn: '25 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Command-line 102', en: 'Command-line 102', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '25/01/2025', dateEn: '25 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Command-line 101', en: 'Command-line 101', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '24/01/2025', dateEn: '24 Jan 2025' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'Linux 101', en: 'Linux 101', issAr: 'طويق — سطر', issEn: 'Tuwaiq — Satr', dateAr: '23/01/2025', dateEn: '23 Jan 2025' },
+  // 2024
+  { cat: 'dataai', cls: 'issuer-tvtc', ar: 'مهارات تطبيقات الحاسب في الأعمال المكتبية', en: 'Computer Applications in Office Work', issAr: 'الأكاديمية الدولية', issEn: 'High Int. Academy', dateAr: 'سبتمبر 2024', dateEn: 'Sep 2024' },
+  { cat: 'admin', cls: 'issuer-tvtc', ar: 'إدارة الموارد البشرية', en: 'Human Resources Management', issAr: 'الأكاديمية الدولية', issEn: 'High Int. Academy', dateAr: 'يونيو 2024', dateEn: 'Jun 2024' },
+  { cat: 'linux', cls: 'issuer-satr', ar: 'أساسيات نظام لينكس Linux', en: 'Linux Basics Course', issAr: 'FlexCourses', issEn: 'FlexCourses', dateAr: '04/01/2024', dateEn: '04 Jan 2024' },
+  // 2020-2022
+  { cat: 'netsec', cls: 'issuer-shield', ar: 'الأمن السيبراني', en: 'Cybersecurity', issAr: 'أكاديمية منشآت', issEn: 'Monsha\'at Academy', dateAr: 'سبتمبر 2022', dateEn: 'Sep 2022' },
+  { cat: 'dataai', cls: 'issuer-vol', ar: 'الرخصة الدولية لقيادة الحاسوب — المهارات الأساسية (إتمام المساقات)', en: 'ICDL Core Skills (Track Completion)', issAr: 'إدراك · Specto', issEn: 'Edraak · Specto', dateAr: '06/03/2022', dateEn: '06 Mar 2022' },
+  { cat: 'netsec', cls: 'issuer-shield', ar: 'مبادرة درع للأمن السيبراني (Penetration Testing)', en: 'Shield Cybersecurity Initiative (Penetration Testing)', issAr: 'شركة درع لتقنية المعلومات', issEn: 'Shield IT', dateAr: 'فبراير 2022', dateEn: 'Feb 2022' },
+  { cat: 'admin', cls: 'issuer-vol', ar: 'اصنع لعبتك على هاتفك الذكي', en: 'Build Your Own Mobile Game', issAr: 'العطاء الرقمي', issEn: 'Digital Giving', dateAr: '12/11/2020', dateEn: '12 Nov 2020' },
+  { cat: 'admin', cls: 'issuer-vol', ar: 'التحول الرقمي في مستقبل مكة المكرمة', en: 'Digital Transformation in Makkah\'s Future', issAr: 'العطاء الرقمي', issEn: 'Digital Giving', dateAr: '05/11/2020', dateEn: '05 Nov 2020' },
+  { cat: 'admin', cls: 'issuer-vol', ar: 'إدارة البيانات', en: 'Data Management', issAr: 'العطاء الرقمي', issEn: 'Digital Giving', dateAr: '04/11/2020', dateEn: '04 Nov 2020' },
+  { cat: 'admin', cls: 'issuer-vol', ar: 'علم النفس السيبراني', en: 'Cyber Psychology', issAr: 'العطاء الرقمي', issEn: 'Digital Giving', dateAr: '04/11/2020', dateEn: '04 Nov 2020' },
+  { cat: 'admin', cls: 'issuer-vol', ar: 'نظام الاستجابة الإلكتروني Poll Everywhere', en: 'Poll Everywhere Interactive Response System', issAr: 'العطاء الرقمي', issEn: 'Digital Giving', dateAr: '03/11/2020', dateEn: '03 Nov 2020' },
+  { cat: 'admin', cls: 'issuer-vol', ar: 'لغة Kotlin لتطوير تطبيقات أندرويد', en: 'Kotlin for Android App Development', issAr: 'العطاء الرقمي', issEn: 'Digital Giving', dateAr: '01/11/2020', dateEn: '01 Nov 2020' },
+  { cat: 'admin', cls: 'issuer-lab', ar: 'مبادئ المحاسبة المالية', en: 'Financial Accounting Principles', issAr: 'معهد الإدارة — إثرائي', issEn: 'IPA — Ethrai', dateAr: '29/05/2020', dateEn: '29 May 2020' },
+  { cat: 'netsec', cls: 'issuer-lab', ar: 'أساسيات أمن المعلومات', en: 'Information Security Basics', issAr: 'معهد الإدارة — إثرائي', issEn: 'IPA — Ethrai', dateAr: '27/05/2020', dateEn: '27 May 2020' }
+];
+
+const qualArchiveGrid = document.getElementById('qualArchiveGrid');
+const qualArchiveEmpty = document.getElementById('qualArchiveEmpty');
+const qualArchiveSearch = document.getElementById('qualArchiveSearch');
+const qualFilterBtns = document.querySelectorAll('.qual-filter-btn');
+let activeQualCat = 'all';
+
+function renderQualArchive(lang) {
+  if (!qualArchiveGrid) return;
+  const isAr = (lang || document.documentElement.lang || 'ar') === 'ar';
+  const query = (qualArchiveSearch ? qualArchiveSearch.value : '').trim().toLowerCase();
+  const filtered = QUAL_COURSES.filter(c => {
+    if (activeQualCat !== 'all' && c.cat !== activeQualCat) return false;
+    if (!query) return true;
+    const hay = [c.ar, c.en, c.issAr, c.issEn, c.dateAr, c.dateEn].join(' ').toLowerCase();
+    return hay.includes(query);
+  });
+
+  qualArchiveGrid.innerHTML = '';
+  if (qualArchiveEmpty) qualArchiveEmpty.hidden = filtered.length > 0;
+
+  filtered.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'archive-course-card';
+    card.dataset.cat = c.cat;
+
+    const top = document.createElement('div');
+    top.className = 'archive-course-top';
+
+    const iss = document.createElement('span');
+    iss.className = 'cert-issuer ' + c.cls;
+    iss.textContent = isAr ? c.issAr : c.issEn;
+
+    const dt = document.createElement('span');
+    dt.className = 'archive-course-date';
+    dt.textContent = isAr ? c.dateAr : c.dateEn;
+
+    top.appendChild(iss);
+    top.appendChild(dt);
+
+    const title = document.createElement('div');
+    title.className = 'archive-course-title';
+    title.textContent = isAr ? c.ar : c.en;
+
+    card.appendChild(top);
+    card.appendChild(title);
+
+    if (c.link) {
+      const a = document.createElement('a');
+      a.className = 'archive-course-link';
+      a.href = c.link;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = isAr ? c.linkAr : c.linkEn;
+      card.appendChild(a);
+    }
+
+    qualArchiveGrid.appendChild(card);
+  });
+}
+
+function updateQualArchiveLocale(lang) {
+  const isAr = (lang || document.documentElement.lang || 'ar') === 'ar';
+  if (qualArchiveSearch) {
+    qualArchiveSearch.placeholder = isAr ? 'ابحث باسم الدورة أو الجهة...' : 'Search by course or issuer...';
+    qualArchiveSearch.setAttribute('aria-label', isAr ? 'بحث في سجل الدورات' : 'Search training log');
+  }
+  renderQualArchive(lang);
+}
+
+if (qualFilterBtns.length) {
+  qualFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeQualCat = btn.dataset.qualFilter || 'all';
+      qualFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      renderQualArchive();
+    });
+  });
+}
+if (qualArchiveSearch) {
+  qualArchiveSearch.addEventListener('input', () => renderQualArchive());
+}
+updateQualArchiveLocale(document.documentElement.lang || 'ar');

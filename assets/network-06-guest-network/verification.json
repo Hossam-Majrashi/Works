@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "scope": "basic-functional-checks-only",
+  "method": "Automated checks on locally running CHR and VPCS in GNS3; not a claim of manual completion by the portfolio owner.",
+  "environment": {
+    "gns3": "2.2.61",
+    "routeros": "7.20.4",
+    "routerosLicense": "CHR Free (1 Mbps upload per interface)",
+    "network": "isolated simulated network, no live internet"
+  },
+  "checks": [
+    {
+      "task": "HQ-ADMIN-1 → HQ-SALES-1",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "task": "HQ-MGMT-1 → HQ-SALES-1",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "task": "HQ-SALES-1 → 10.1.99.10",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "task": "HQ-MGMT-1 → 10.1.99.10",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "task": "HQ-GUEST-1 → 10.1.99.10",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Not a full acceptance test or security audit.",
+    "No performance, Wi-Fi radio, hardware switching or production service validation.",
+    "Backup restore, off-device recovery and Netwatch alert delivery have not been acceptance-tested.",
+    "No WAN packet-capture analysis has been published.",
+    "The ZIP is a clean-source topology, not the configured working disks."
+  ],
+  "sourceSha256": "3c2b6092736da3b9eabc5fb4d5baa38ddf5719804c5d6f0a6faf34393b959b95"
+}

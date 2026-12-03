@@ -1,0 +1,3 @@
+set pcname BR-ADMIN-1
+ip dhcp
+save

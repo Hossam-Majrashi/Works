@@ -1,0 +1,59 @@
+/* Shares the existing portfolio palette, cards and grid; no global redesign. */
+#network-projects,#enterprise-networks{scroll-margin-top:90px}
+.network-card.enterprise-card .network-gallery{background:#f8fafc;height:360px;min-height:360px}
+.network-equipment-summary{padding:10px;border:1px solid var(--line);border-radius:8px;font-weight:700;font-size:.88rem;color:var(--acc2);line-height:1.9}
+.network-intro{grid-column:1 / -1;border-inline-start:3px solid var(--acc2)}
+.network-intro p{margin-top:10px;color:var(--muted)}
+.network-intro strong,.network-intro b{color:var(--txt)}
+.network-language-note{font-size:.8rem}
+.network-card{text-align:start;min-width:0;scroll-margin-top:90px}
+.network-role-badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.network-role-badges .tag{font-size:.68rem;white-space:normal}
+.network-card .top>div:last-child{min-width:0}
+.network-card .network-step{font-family:'Inter',sans-serif;font-size:1.2rem;font-weight:800;color:var(--acc2);background:rgba(34,211,238,.08)}
+.network-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.76rem;color:var(--gold);margin-bottom:10px}
+.network-delta{padding:10px 12px;border-inline-start:2px solid var(--acc2);background:rgba(34,211,238,.04);border-radius:6px;color:var(--muted);font-size:.9rem}
+.network-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
+.network-actions .btn,.network-command-toolbar .btn{font:inherit;font-size:.84rem;padding:9px 14px;cursor:pointer;line-height:1.6}
+.network-card .link{font-size:.82rem}
+.network-card .tags{margin-top:12px}
+.network-card .network-gallery{height:210px;min-height:210px;margin:10px 0 8px;background:var(--bg2);border:1px solid var(--line)}
+.network-card .network-gallery img{width:100%;height:100%;object-fit:contain}
+.network-card .network-image-note{font-size:.75rem;line-height:1.7;margin:0 0 8px;flex:none}
+.network-media-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+.network-card .network-media-links .link{margin:0;font-size:.78rem}
+.network-card a:focus-visible,.network-dialog :focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+body.network-dialog-open{overflow:hidden}
+.network-dialog{position:fixed;inset:0;margin:auto;width:min(1040px,94vw);max-height:90vh;max-height:90dvh;padding:0;border:1px solid rgba(79,140,255,.4);border-radius:var(--radius);background:var(--bg2);color:var(--txt);font-family:'Cairo','Inter',sans-serif;line-height:1.8;box-shadow:0 30px 100px #0009;overflow:auto;overscroll-behavior:contain}
+.network-dialog::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(5px)}
+.network-dialog-head{position:sticky;top:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.network-dialog-head h2{font-size:1.2rem;line-height:1.6}
+.network-dialog-head .sub{font-size:.78rem;color:var(--muted)}
+.network-close{flex-shrink:0;border:1px solid var(--line);border-radius:9px;color:var(--txt);background:var(--bg2);font-size:1.1rem;width:42px;height:42px;cursor:pointer}
+.network-dialog-body{padding:22px;min-width:0}
+.network-dialog-body>p{margin-bottom:14px}
+.network-dialog-warning{padding:12px 16px;border:1px solid #f5c45144;background:#f5c4510a;border-radius:10px;font-size:.85rem;color:var(--gold)}
+.network-dialog details{padding:16px 0;border-top:1px solid var(--line)}
+.network-dialog summary{cursor:pointer;font-weight:700;color:var(--acc2)}
+.network-dialog .sub{color:var(--muted);font-size:.83rem}
+.network-dialog ol{padding-inline-start:24px}
+.network-dialog li{margin:14px 0}
+.network-dialog li p{color:var(--muted);font-size:.88rem}
+.network-dialog pre{max-width:100%;overflow:auto;text-align:left;background:#080e1a;border:1px solid var(--line);border-radius:10px;padding:14px;font:12px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;unicode-bidi:plaintext;tab-size:2;margin:10px 0}
+.network-commands{padding:16px 0 0}
+.network-command-section{margin:16px 0 22px;padding:14px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.network-command-section h4{padding-block:8px;margin-bottom:10px;border-block:2px solid var(--line);color:var(--acc2);font-size:.95rem;overflow-wrap:anywhere}
+.network-command-section>p{color:var(--muted);font-size:.85rem}
+.network-command-section .network-command-explanation{margin-bottom:16px;font-size:.8rem}
+.network-device-guide>summary{direction:ltr;text-align:start;overflow-wrap:anywhere}
+.network-reference ul{padding-inline-start:24px;color:var(--muted);font-size:.85rem}
+.network-command-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.network-command-toolbar label{font-size:.85rem}
+.network-command-toolbar select{font:inherit;font-size:.8rem;max-width:100%;min-width:0;padding:8px;border-radius:8px;border:1px solid var(--line);color:var(--txt);background:var(--card)}
+#network-copy-status{font-size:.8rem;color:var(--acc2)}
+.network-table-wrap{max-width:100%;overflow:auto;margin-top:12px}
+.network-dialog table{border-collapse:collapse;width:100%;font-size:.8rem;white-space:nowrap}
+.network-dialog caption{text-align:start;color:var(--muted);padding-bottom:8px}
+.network-dialog td,.network-dialog th{border:1px solid var(--line);padding:8px;text-align:start}
+.network-dialog th{background:var(--card)}
+@media(max-width:600px){.network-dialog-head,.network-dialog-body{padding:14px}.network-dialog-head h2{font-size:1rem}.network-actions .btn{flex:1;justify-content:center}.network-dialog{width:96vw;max-height:94dvh}.network-command-toolbar select{width:100%}.network-card .network-gallery{height:180px;min-height:180px}.network-card.enterprise-card .network-gallery{height:340px;min-height:340px}}

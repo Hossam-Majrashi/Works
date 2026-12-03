@@ -1,0 +1,12 @@
+{
+  "sourceSha256": "01c43b1481734535338807822e1d9f13978710e173fbdff6a53f40f4193b1499",
+  "application": "GNS3 2.2.61 from /home/hossam/gns3-gui",
+  "kind": "actual-application-window",
+  "renderedNodeCount": 88,
+  "visibleSceneSamples": 623,
+  "width": 5600,
+  "height": 4000,
+  "deviceState": "stopped",
+  "configurationState": "not-applied",
+  "scope": "Prepared, unconfigured design opened in actual GNS3. Stopped nodes do not prove functional acceptance."
+}

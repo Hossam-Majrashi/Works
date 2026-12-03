@@ -1,0 +1,3 @@
+set pcname BR2-CUSTOMER-SERVICE-PC01
+ip dhcp
+save

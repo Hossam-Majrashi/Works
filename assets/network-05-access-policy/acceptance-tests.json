@@ -1,0 +1,27 @@
+[
+  {
+    "task": "افحص الروابط الموصولة والأسماء وفق المخطط.",
+    "command": "show ip / show arp (VPCS); /interface print (RouterOS)",
+    "expected": "كل جهاز له رابط فعلي؛ لا عناوين مكررة."
+  },
+  {
+    "task": "بعد تطبيق إعدادات الراوتر أعد طلب DHCP على كل VPCS.",
+    "command": "ip dhcp\nshow ip",
+    "expected": "عنوان .100–.199 وشبكة وقناع وبوابة صحيحة؛ الحفظ بعد النجاح بـ save."
+  },
+  {
+    "task": "اختبر الاتصال بين جهازين في VLAN واحدة (إن وجدا).",
+    "command": "show ip\nping <OTHER_PC_LEASE_ADDRESS>",
+    "expected": "نجاح؛ استخدم العنوان الفعلي من DHCP وليس عنوانًا مفترضًا."
+  },
+  {
+    "task": "اختبر الإدارة ← المبيعات، ثم الدعم ← المبيعات.",
+    "command": "ping <SALES_PC_LEASE_ADDRESS>",
+    "expected": "الأول يفشل، والثاني ينجح من جهاز VLAN 99؛ افحص عدادات الجدار الناري."
+  },
+  {
+    "task": "محاولة ping عنوان إدارة السويتش من المبيعات ثم الدعم.",
+    "command": "ping 10.1.99.10",
+    "expected": "يفشل من VLAN 20 وينجح من VLAN 99."
+  }
+]

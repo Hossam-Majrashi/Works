@@ -1,0 +1,775 @@
+{
+  "slug": "retail",
+  "title": "متجر ومقر: عزل نقاط البيع وربط الفرع",
+  "en": "Head office and retail store",
+  "count": 75,
+  "sites": 2,
+  "vlans": [
+    10,
+    20,
+    21,
+    22,
+    23,
+    24,
+    30,
+    50,
+    56,
+    60,
+    99
+  ],
+  "roles": [
+    "INFRA",
+    "APP",
+    "OPS",
+    "PBX",
+    "SIP-PHONE",
+    "PRINTER",
+    "CAMERA",
+    "NVR"
+  ],
+  "features": [
+    "pos",
+    "voice",
+    "printing",
+    "departments",
+    "files"
+  ],
+  "sources": [
+    "firewall",
+    "vpn",
+    "guest",
+    "printing",
+    "pbx",
+    "files"
+  ],
+  "need": "المبيعات في الفرع تصل إلى خدمة داخلية محددة عبر VPN، ولا تصل إلى الإدارة أو أجهزة الضيوف.",
+  "delta": "شبكة POS منفصلة، DHCP محلي بكل موقع، ونفق WireGuard بمفاتيح ينشئها المشغّل محليًا. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.",
+  "incident": "الفرع يصل إلى عنوان المقر الخارجي لكن التطبيق لا يفتح: افحص handshake ثم allowed-address ثم مسار العودة وقاعدة TCP/443.",
+  "limits": "لا أجهزة دفع أو بيانات بطاقات أو بنك حقيقي؛ ليست شهادة PCI DSS. صفحة HTTPS بديل اتصال لتطبيق الأعمال وليست نظام POS. الطباعة خدمة CUPS إلى ملف وليست طابعة ورقية؛ الهاتف عميل SIPp برتوكولي وليس جهازًا ماديًا. نقاط VPCS تمثل اتصال الحواسيب فقط. الكاميرات تبث إطارات JPEG اصطناعية عبر HTTP/MJPEG؛ NVR يجمع صورًا ثابتة، لا RTSP/ONVIF أو تسجيل فيديو أمني معتمد أو PoE.",
+  "layout": "retail",
+  "revision": "business-v3",
+  "businessAr": "شركة تجزئة ومقر ومتجر",
+  "businessEn": "Retail headquarters and store",
+  "workOrders": [
+    "افتتاح صندوق بيع واختبار وصوله للتطبيق فقط",
+    "فصل عطل الطابعة عن التطبيق وعن نفق الفرع"
+  ],
+  "equipmentIndex": 2,
+  "id": "e03-retail",
+  "number": 3,
+  "linux": [
+    {
+      "name": "HQ-PHONE-SALES",
+      "role": "SIP-PHONE",
+      "ip": "10.1.60.60",
+      "gateway": "10.1.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:d0:c7:4d:02:2e",
+      "seed": "seed-d0c74d02-2e96-5690-b9a0-c99c9830a9ff.iso",
+      "file": "services/HQ-PHONE-SALES.sh",
+      "extension": 1110,
+      "placementVlan": 10
+    },
+    {
+      "name": "HQ-PHONE-FINANCE",
+      "role": "SIP-PHONE",
+      "ip": "10.1.60.61",
+      "gateway": "10.1.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:51:9a:fc:65:86",
+      "seed": "seed-519afc65-86bc-58e7-9cf8-5623d553dd0c.iso",
+      "file": "services/HQ-PHONE-FINANCE.sh",
+      "extension": 1120,
+      "placementVlan": 20
+    },
+    {
+      "name": "HQ-PRINTER",
+      "role": "PRINTER",
+      "ip": "10.1.56.10",
+      "gateway": "10.1.56.1",
+      "dns": "10.1.40.10",
+      "vlan": 56,
+      "mac": "02:df:d1:30:28:64",
+      "seed": "seed-dfd13028-6443-5294-8b29-120a41f365dd.iso",
+      "file": "services/HQ-PRINTER.sh",
+      "placementVlan": 20
+    },
+    {
+      "name": "HQ-PHONE-ACCT",
+      "role": "SIP-PHONE",
+      "ip": "10.1.60.62",
+      "gateway": "10.1.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:5f:02:f2:4e:31",
+      "seed": "seed-5f02f24e-315d-5147-807a-672b6d0b3b00.iso",
+      "file": "services/HQ-PHONE-ACCT.sh",
+      "extension": 1121,
+      "placementVlan": 21
+    },
+    {
+      "name": "HQ-PHONE-HR",
+      "role": "SIP-PHONE",
+      "ip": "10.1.60.63",
+      "gateway": "10.1.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:f3:59:f3:5c:76",
+      "seed": "seed-f359f35c-76a2-5c2a-8ab9-1fd1778e76d7.iso",
+      "file": "services/HQ-PHONE-HR.sh",
+      "extension": 1122,
+      "placementVlan": 22
+    },
+    {
+      "name": "HQ-PRINTER-HR",
+      "role": "PRINTER",
+      "ip": "10.1.56.12",
+      "gateway": "10.1.56.1",
+      "dns": "10.1.40.10",
+      "vlan": 56,
+      "mac": "02:48:e4:6c:d0:02",
+      "seed": "seed-48e46cd0-0290-531f-956a-851ef25bb70a.iso",
+      "file": "services/HQ-PRINTER-HR.sh",
+      "placementVlan": 22
+    },
+    {
+      "name": "HQ-PHONE-EXEC",
+      "role": "SIP-PHONE",
+      "ip": "10.1.60.64",
+      "gateway": "10.1.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:f5:a3:61:32:83",
+      "seed": "seed-f5a36132-83af-5f70-8629-70990818762c.iso",
+      "file": "services/HQ-PHONE-EXEC.sh",
+      "extension": 1123,
+      "placementVlan": 23
+    },
+    {
+      "name": "HQ-SIP-PHONE",
+      "role": "SIP-PHONE",
+      "ip": "10.1.60.51",
+      "gateway": "10.1.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:b4:5f:6b:3a:72",
+      "seed": "seed-b45f6b3a-7274-5a4a-93f0-ca5ed4129f61.iso",
+      "file": "services/HQ-SIP-PHONE.sh",
+      "extension": 1001,
+      "placementVlan": 24
+    },
+    {
+      "name": "HQ-INFRA",
+      "role": "INFRA",
+      "ip": "10.1.40.10",
+      "gateway": "10.1.40.1",
+      "dns": "10.1.40.10",
+      "vlan": 40,
+      "mac": "02:34:75:18:5c:30",
+      "seed": "seed-3475185c-30b8-5c68-942c-f3940d6c2fee.iso",
+      "file": "services/HQ-INFRA.sh",
+      "placementVlan": 40
+    },
+    {
+      "name": "HQ-APP",
+      "role": "APP",
+      "ip": "10.1.40.20",
+      "gateway": "10.1.40.1",
+      "dns": "10.1.40.10",
+      "vlan": 40,
+      "mac": "02:7c:e4:83:3d:ac",
+      "seed": "seed-7ce4833d-ac97-5479-b46b-5a691eafc127.iso",
+      "file": "services/HQ-APP.sh",
+      "placementVlan": 40
+    },
+    {
+      "name": "HQ-CAMERA-ENTRY",
+      "role": "CAMERA",
+      "ip": "10.1.57.10",
+      "gateway": "10.1.57.1",
+      "dns": "10.1.40.10",
+      "vlan": 57,
+      "mac": "02:72:27:e4:3f:12",
+      "seed": "seed-7227e43f-1282-56ac-8a85-09cfa0702832.iso",
+      "file": "services/HQ-CAMERA-ENTRY.sh",
+      "cameraLabel": "HQ entrance",
+      "placementVlan": 57
+    },
+    {
+      "name": "HQ-NVR",
+      "role": "NVR",
+      "ip": "10.1.57.20",
+      "gateway": "10.1.57.1",
+      "dns": "10.1.40.10",
+      "vlan": 57,
+      "mac": "02:ce:68:ca:d0:c5",
+      "seed": "seed-ce68cad0-c517-5bb3-8536-705234455592.iso",
+      "file": "services/HQ-NVR.sh",
+      "placementVlan": 57
+    },
+    {
+      "name": "HQ-CAMERA-HALL",
+      "role": "CAMERA",
+      "ip": "10.1.57.11",
+      "gateway": "10.1.57.1",
+      "dns": "10.1.40.10",
+      "vlan": 57,
+      "mac": "02:62:2d:8d:be:1b",
+      "seed": "seed-622d8dbe-1b08-59c3-ac38-442055458d7c.iso",
+      "file": "services/HQ-CAMERA-HALL.sh",
+      "cameraLabel": "HQ corridor",
+      "placementVlan": 57
+    },
+    {
+      "name": "HQ-PBX",
+      "role": "PBX",
+      "ip": "10.1.60.10",
+      "gateway": "10.1.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:8e:b2:e3:a3:84",
+      "seed": "seed-8eb2e3a3-84a7-5980-bef9-f5ae765180d0.iso",
+      "file": "services/HQ-PBX.sh",
+      "placementVlan": 60
+    },
+    {
+      "name": "HQ-PHONE-IT",
+      "role": "SIP-PHONE",
+      "ip": "10.1.60.66",
+      "gateway": "10.1.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:bb:00:40:9f:24",
+      "seed": "seed-bb00409f-245c-530d-bc6b-8f3ad4151684.iso",
+      "file": "services/HQ-PHONE-IT.sh",
+      "extension": 1199,
+      "placementVlan": 99
+    },
+    {
+      "name": "HQ-OPS",
+      "role": "OPS",
+      "ip": "10.1.99.50",
+      "gateway": "10.1.99.1",
+      "dns": "10.1.40.10",
+      "vlan": 99,
+      "mac": "02:1e:93:ed:a8:2d",
+      "seed": "seed-1e93eda8-2d34-5918-8090-641eeb4a3e4d.iso",
+      "file": "services/HQ-OPS.sh",
+      "placementVlan": 99
+    },
+    {
+      "name": "BR1-PHONE-SALES",
+      "role": "SIP-PHONE",
+      "ip": "10.2.60.60",
+      "gateway": "10.2.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:d3:02:0c:f8:74",
+      "seed": "seed-d3020cf8-74b2-5180-ab2d-47b7632e479f.iso",
+      "file": "services/BR1-PHONE-SALES.sh",
+      "extension": 1210,
+      "placementVlan": 10
+    },
+    {
+      "name": "BR1-PRINTER",
+      "role": "PRINTER",
+      "ip": "10.2.56.10",
+      "gateway": "10.2.56.1",
+      "dns": "10.1.40.10",
+      "vlan": 56,
+      "mac": "02:c3:46:53:5e:64",
+      "seed": "seed-c346535e-6402-5a75-969a-2621f4eeb979.iso",
+      "file": "services/BR1-PRINTER.sh",
+      "placementVlan": 10
+    },
+    {
+      "name": "BR1-SIP-PHONE",
+      "role": "SIP-PHONE",
+      "ip": "10.2.60.51",
+      "gateway": "10.2.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:48:f7:6b:4b:cc",
+      "seed": "seed-48f76b4b-cc18-532a-8899-956770ecc004.iso",
+      "file": "services/BR1-SIP-PHONE.sh",
+      "extension": 1002,
+      "placementVlan": 24
+    },
+    {
+      "name": "BR1-PRINTER-OFFICE",
+      "role": "PRINTER",
+      "ip": "10.2.56.12",
+      "gateway": "10.2.56.1",
+      "dns": "10.1.40.10",
+      "vlan": 56,
+      "mac": "02:53:76:12:78:6a",
+      "seed": "seed-53761278-6af6-59f3-b092-f37ac4a4f7b4.iso",
+      "file": "services/BR1-PRINTER-OFFICE.sh",
+      "placementVlan": 24
+    },
+    {
+      "name": "BR1-CAMERA-ENTRY",
+      "role": "CAMERA",
+      "ip": "10.2.57.10",
+      "gateway": "10.2.57.1",
+      "dns": "10.1.40.10",
+      "vlan": 57,
+      "mac": "02:9d:49:11:ce:94",
+      "seed": "seed-9d4911ce-946d-57ed-ab2b-4e001cf0e73f.iso",
+      "file": "services/BR1-CAMERA-ENTRY.sh",
+      "cameraLabel": "BR1 entrance",
+      "placementVlan": 57
+    },
+    {
+      "name": "BR1-CAMERA-HALL",
+      "role": "CAMERA",
+      "ip": "10.2.57.11",
+      "gateway": "10.2.57.1",
+      "dns": "10.1.40.10",
+      "vlan": 57,
+      "mac": "02:33:b7:dc:5a:c2",
+      "seed": "seed-33b7dc5a-c217-58f4-b285-5bd2233b9abd.iso",
+      "file": "services/BR1-CAMERA-HALL.sh",
+      "cameraLabel": "BR1 corridor",
+      "placementVlan": 57
+    },
+    {
+      "name": "BR1-PHONE-IT",
+      "role": "SIP-PHONE",
+      "ip": "10.2.60.62",
+      "gateway": "10.2.60.1",
+      "dns": "10.1.40.10",
+      "vlan": 60,
+      "mac": "02:bd:be:4d:7b:83",
+      "seed": "seed-bdbe4d7b-83b5-5052-8d05-918107e09de0.iso",
+      "file": "services/BR1-PHONE-IT.sh",
+      "extension": 1299,
+      "placementVlan": 99
+    }
+  ],
+  "sitePlan": [
+    {
+      "name": "HQ",
+      "number": 1,
+      "pcCount": 17,
+      "switchCount": 12,
+      "vlans": [
+        10,
+        20,
+        21,
+        22,
+        23,
+        24,
+        30,
+        40,
+        50,
+        56,
+        57,
+        60,
+        99
+      ],
+      "publicIP": "203.0.113.6",
+      "layout": "retail"
+    },
+    {
+      "name": "BR1",
+      "number": 2,
+      "pcCount": 9,
+      "switchCount": 7,
+      "vlans": [
+        10,
+        24,
+        30,
+        50,
+        56,
+        57,
+        60,
+        99
+      ],
+      "publicIP": "203.0.113.10",
+      "layout": "retail"
+    }
+  ],
+  "departments": [
+    {
+      "site": "HQ",
+      "vlan": 10,
+      "ar": "المبيعات والتشغيل",
+      "en": "Sales and operations",
+      "access": "HQ-ACC01-SALES",
+      "devices": [
+        "HQ-PHONE-SALES",
+        "HQ-SALES-PC01",
+        "HQ-SALES-PC02"
+      ],
+      "vlans": [
+        10,
+        60
+      ],
+      "deviceVlans": {
+        "HQ-PHONE-SALES": 60,
+        "HQ-SALES-PC01": 10,
+        "HQ-SALES-PC02": 10
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 20,
+      "ar": "المالية",
+      "en": "Finance",
+      "access": "HQ-ACC02-FINANCE",
+      "devices": [
+        "HQ-PHONE-FINANCE",
+        "HQ-PRINTER",
+        "HQ-FINANCE-PC01",
+        "HQ-FINANCE-PC02"
+      ],
+      "vlans": [
+        20,
+        56,
+        60
+      ],
+      "deviceVlans": {
+        "HQ-PHONE-FINANCE": 60,
+        "HQ-PRINTER": 56,
+        "HQ-FINANCE-PC01": 20,
+        "HQ-FINANCE-PC02": 20
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 21,
+      "ar": "المحاسبة",
+      "en": "Accounting",
+      "access": "HQ-ACC03-ACCOUNTING",
+      "devices": [
+        "HQ-PHONE-ACCT",
+        "HQ-ACCOUNTING-PC01",
+        "HQ-ACCOUNTING-PC02"
+      ],
+      "vlans": [
+        21,
+        60
+      ],
+      "deviceVlans": {
+        "HQ-PHONE-ACCT": 60,
+        "HQ-ACCOUNTING-PC01": 21,
+        "HQ-ACCOUNTING-PC02": 21
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 22,
+      "ar": "الموارد البشرية",
+      "en": "Human resources",
+      "access": "HQ-ACC04-HR",
+      "devices": [
+        "HQ-PHONE-HR",
+        "HQ-PRINTER-HR",
+        "HQ-HR-PC01",
+        "HQ-HR-PC02"
+      ],
+      "vlans": [
+        22,
+        56,
+        60
+      ],
+      "deviceVlans": {
+        "HQ-PHONE-HR": 60,
+        "HQ-PRINTER-HR": 56,
+        "HQ-HR-PC01": 22,
+        "HQ-HR-PC02": 22
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 23,
+      "ar": "الإدارة التنفيذية",
+      "en": "Executive office",
+      "access": "HQ-ACC05-EXECUTIVE",
+      "devices": [
+        "HQ-PHONE-EXEC",
+        "HQ-EXECUTIVE-PC01",
+        "HQ-EXECUTIVE-PC02"
+      ],
+      "vlans": [
+        23,
+        60
+      ],
+      "deviceVlans": {
+        "HQ-PHONE-EXEC": 60,
+        "HQ-EXECUTIVE-PC01": 23,
+        "HQ-EXECUTIVE-PC02": 23
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 24,
+      "ar": "خدمة العملاء",
+      "en": "Customer service",
+      "access": "HQ-ACC06-CUSTOMER-SERVICE",
+      "devices": [
+        "HQ-SIP-PHONE",
+        "HQ-CUSTOMER-SERVICE-PC01",
+        "HQ-CUSTOMER-SERVICE-PC02"
+      ],
+      "vlans": [
+        24,
+        60
+      ],
+      "deviceVlans": {
+        "HQ-SIP-PHONE": 60,
+        "HQ-CUSTOMER-SERVICE-PC01": 24,
+        "HQ-CUSTOMER-SERVICE-PC02": 24
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 30,
+      "ar": "الضيوف",
+      "en": "Guests",
+      "access": "HQ-ACC07-GUEST",
+      "devices": [
+        "HQ-GUEST-PC01",
+        "HQ-GUEST-PC02"
+      ],
+      "vlans": [
+        30
+      ],
+      "deviceVlans": {
+        "HQ-GUEST-PC01": 30,
+        "HQ-GUEST-PC02": 30
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 40,
+      "ar": "الخوادم الداخلية",
+      "en": "Internal servers",
+      "access": "HQ-ACC08-SERVERS",
+      "devices": [
+        "HQ-INFRA",
+        "HQ-APP"
+      ],
+      "vlans": [
+        40
+      ],
+      "deviceVlans": {
+        "HQ-INFRA": 40,
+        "HQ-APP": 40
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 50,
+      "ar": "البيع والجرد",
+      "en": "POS and inventory",
+      "access": "HQ-ACC09-POS-INVENTORY",
+      "devices": [
+        "HQ-POS-INVENTORY-PC01"
+      ],
+      "vlans": [
+        50
+      ],
+      "deviceVlans": {
+        "HQ-POS-INVENTORY-PC01": 50
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 57,
+      "ar": "الأمن والكاميرات التمثيلية",
+      "en": "CCTV and synthetic NVR",
+      "access": "HQ-ACC10-CCTV",
+      "devices": [
+        "HQ-CAMERA-ENTRY",
+        "HQ-NVR",
+        "HQ-CAMERA-HALL"
+      ],
+      "vlans": [
+        57
+      ],
+      "deviceVlans": {
+        "HQ-CAMERA-ENTRY": 57,
+        "HQ-NVR": 57,
+        "HQ-CAMERA-HALL": 57
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 60,
+      "ar": "الاتصالات",
+      "en": "Telephony",
+      "access": "HQ-ACC11-VOICE",
+      "devices": [
+        "HQ-VOICE-PC01",
+        "HQ-PBX"
+      ],
+      "vlans": [
+        60
+      ],
+      "deviceVlans": {
+        "HQ-VOICE-PC01": 60,
+        "HQ-PBX": 60
+      }
+    },
+    {
+      "site": "HQ",
+      "vlan": 99,
+      "ar": "تقنية المعلومات",
+      "en": "Information technology",
+      "access": "HQ-ACC12-IT",
+      "devices": [
+        "HQ-PHONE-IT",
+        "HQ-IT-PC01",
+        "HQ-OPS"
+      ],
+      "vlans": [
+        60,
+        99
+      ],
+      "deviceVlans": {
+        "HQ-PHONE-IT": 60,
+        "HQ-IT-PC01": 99,
+        "HQ-OPS": 99
+      }
+    },
+    {
+      "site": "BR1",
+      "vlan": 10,
+      "ar": "المبيعات والتشغيل",
+      "en": "Sales and operations",
+      "access": "BR1-ACC01-SALES",
+      "devices": [
+        "BR1-PHONE-SALES",
+        "BR1-PRINTER",
+        "BR1-SALES-PC01",
+        "BR1-SALES-PC02"
+      ],
+      "vlans": [
+        10,
+        56,
+        60
+      ],
+      "deviceVlans": {
+        "BR1-PHONE-SALES": 60,
+        "BR1-PRINTER": 56,
+        "BR1-SALES-PC01": 10,
+        "BR1-SALES-PC02": 10
+      }
+    },
+    {
+      "site": "BR1",
+      "vlan": 24,
+      "ar": "خدمة العملاء",
+      "en": "Customer service",
+      "access": "BR1-ACC02-CUSTOMER-SERVICE",
+      "devices": [
+        "BR1-SIP-PHONE",
+        "BR1-PRINTER-OFFICE",
+        "BR1-CUSTOMER-SERVICE-PC01",
+        "BR1-CUSTOMER-SERVICE-PC02"
+      ],
+      "vlans": [
+        24,
+        56,
+        60
+      ],
+      "deviceVlans": {
+        "BR1-SIP-PHONE": 60,
+        "BR1-PRINTER-OFFICE": 56,
+        "BR1-CUSTOMER-SERVICE-PC01": 24,
+        "BR1-CUSTOMER-SERVICE-PC02": 24
+      }
+    },
+    {
+      "site": "BR1",
+      "vlan": 30,
+      "ar": "الضيوف",
+      "en": "Guests",
+      "access": "BR1-ACC03-GUEST",
+      "devices": [
+        "BR1-GUEST-PC01",
+        "BR1-GUEST-PC02"
+      ],
+      "vlans": [
+        30
+      ],
+      "deviceVlans": {
+        "BR1-GUEST-PC01": 30,
+        "BR1-GUEST-PC02": 30
+      }
+    },
+    {
+      "site": "BR1",
+      "vlan": 50,
+      "ar": "البيع والجرد",
+      "en": "POS and inventory",
+      "access": "BR1-ACC04-POS-INVENTORY",
+      "devices": [
+        "BR1-POS-INVENTORY-PC01"
+      ],
+      "vlans": [
+        50
+      ],
+      "deviceVlans": {
+        "BR1-POS-INVENTORY-PC01": 50
+      }
+    },
+    {
+      "site": "BR1",
+      "vlan": 57,
+      "ar": "الأمن والكاميرات التمثيلية",
+      "en": "CCTV and synthetic NVR",
+      "access": "BR1-ACC05-CCTV",
+      "devices": [
+        "BR1-CAMERA-ENTRY",
+        "BR1-CAMERA-HALL"
+      ],
+      "vlans": [
+        57
+      ],
+      "deviceVlans": {
+        "BR1-CAMERA-ENTRY": 57,
+        "BR1-CAMERA-HALL": 57
+      }
+    },
+    {
+      "site": "BR1",
+      "vlan": 60,
+      "ar": "الاتصالات",
+      "en": "Telephony",
+      "access": "BR1-ACC06-VOICE",
+      "devices": [
+        "BR1-VOICE-PC01"
+      ],
+      "vlans": [
+        60
+      ],
+      "deviceVlans": {
+        "BR1-VOICE-PC01": 60
+      }
+    },
+    {
+      "site": "BR1",
+      "vlan": 99,
+      "ar": "تقنية المعلومات",
+      "en": "Information technology",
+      "access": "BR1-ACC07-IT",
+      "devices": [
+        "BR1-PHONE-IT",
+        "BR1-IT-PC01"
+      ],
+      "vlans": [
+        60,
+        99
+      ],
+      "deviceVlans": {
+        "BR1-PHONE-IT": 60,
+        "BR1-IT-PC01": 99
+      }
+    }
+  ]
+}

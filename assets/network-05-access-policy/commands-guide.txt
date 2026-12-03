@@ -1,0 +1,556 @@
+MikroTik RouterOS 7 / VPCS — صلاحيات الاتصال بين الأقسام
+Switch & Router Commands — دليل الأوامر المشروح
+
+========================
+Notes — ملاحظات قبل التطبيق
+========================
+هذا دليل قراءة وشرح، وليس سكربتًا للصق. انسخ إعدادات الجهاز من ملفه .rsc أو .vpc فقط.
+في RouterOS تكون المطالبة مثل [admin@HQ-SW1] >. لا توجد أوضاع enable أو configure terminal؛ المسارات الكاملة تبدأ بـ /.
+F1 للمساعدة وTab للإكمال. أسطر الأمثلة العامة مرجع اختياري، وليست إعدادات إضافية واجبة للمشروع.
+RouterOS يحفظ تغييرات الإعدادات تلقائيًا. /export تصدير نصي وليس بديلًا عن حفظ مجلد GNS3 والأقراص.
+إعادة التشغيل تقطع الاتصال. لا تنفذها أثناء التطبيق أو قبل حفظ نسخة عمل خارج الجهاز.
+اختر كلمة مرور محلية قوية. تصنيفات Type 7 وType 5 ليست إعدادات RouterOS؛ لا نستخدم كلمات المرور القصيرة الواردة في المثال.
+على سويتش Bridge توضع إدارة IP على الـ Bridge أو واجهة VLAN المناسبة، لا على منفذ عضو في الـ Bridge. المنفذ الموجّه في RouterOS يمكن أن يحمل IP.
+الرموز YOUR_* و<...> قيم تستبدلها بنفسك، وليست أوامر صالحة للتطبيق كما هي.
+
+========================================
+Basic & Show Commands — الأساسيات والفحص
+========================================
+أوامر قراءة لا تغيّر إعدادات المختبر.
+الوظيفة: عرض اسم الجهاز والتأكد أنك في الجهاز المطلوب.
+[admin@DEVICE] > /system identity print
+الوظيفة: عرض إصدار RouterOS والذاكرة والمعالج.
+[admin@DEVICE] > /system resource print
+الوظيفة: عرض الواجهات وحالة التشغيل دون توقف الصفحات.
+[admin@DEVICE] > /interface print without-paging
+
+========================================
+Clock & Time — الساعة والمنطقة الزمنية
+========================================
+الساعة لا تثبت تاريخ إنجاز المشروع؛ لا نضع تاريخًا مصطنعًا.
+الوظيفة: عرض الوقت والمنطقة الزمنية الحالية.
+[admin@DEVICE] > /system clock print
+الوظيفة: مثال اختياري لتغيير المنطقة الزمنية إلى الرياض، وليس ضبط التاريخ نفسه.
+[admin@DEVICE] > /system clock set time-zone-name=Asia/Riyadh
+
+========================================
+Save, Export & Reboot — الحفظ والتصدير وإعادة التشغيل
+========================================
+مرجع اختياري؛ أوامر التصدير والنسخ قد تُنشئ ملفات، وإعادة التشغيل تسبب انقطاعًا.
+الوظيفة: عرض تصدير نصي للإعدادات؛ احفظه محليًا ولا تنشر الأسرار.
+[admin@DEVICE] > /export
+الوظيفة: إنشاء network-config.rsc داخل الجهاز. انسخه خارج الجهاز؛ الأسرار لا تُصدّر افتراضيًا.
+[admin@DEVICE] > /export file=network-config
+الوظيفة: أمر اختياري يطلب تأكيد إعادة التشغيل؛ لا يُنفّذ ضمن إعدادات المشروع.
+[admin@DEVICE] > /system reboot
+
+================================================================
+Device — HQ-R1
+================================================================
+
+========================================
+Security & Console — الحماية والدخول
+========================================
+تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.
+الوظيفة: استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة.
+[admin@HQ-R1] > :global LabPassword
+
+الوظيفة: التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ.
+[admin@HQ-R1] > :if ([:len $LabPassword] < 16) do={ :error "Set LabPassword (16+ characters) first" }
+
+
+========================================
+Device Identity — اسم الجهاز
+========================================
+تحديد هوية الجهاز قبل تهيئة منافذه.
+الوظيفة: تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر.
+[admin@HQ-R1] > /system identity set name=HQ-R1
+
+
+========================================
+Security & Console — الحماية والدخول
+========================================
+تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.
+الوظيفة: تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة.
+[admin@HQ-R1] > /user set [find name=admin] password=$LabPassword
+
+الوظيفة: تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية.
+[admin@HQ-R1] > /ip service disable [find where dynamic=no]
+
+الوظيفة: إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط.
+[admin@HQ-R1] > /ip dhcp-client remove [find]
+
+الوظيفة: إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS.
+[admin@HQ-R1] > /tool bandwidth-server set enabled=no
+
+الوظيفة: إيقاف إدارة RoMON في هذا المختبر.
+[admin@HQ-R1] > /tool romon set enabled=no
+
+الوظيفة: منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console.
+[admin@HQ-R1] > /tool mac-server set allowed-interface-list=none
+
+الوظيفة: منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console.
+[admin@HQ-R1] > /tool mac-server mac-winbox set allowed-interface-list=none
+
+الوظيفة: منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة.
+[admin@HQ-R1] > /ip neighbor discovery-settings set discover-interface-list=none
+
+الوظيفة: طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS.
+[admin@HQ-R1] > /ipv6 settings set disable-ipv6=yes
+
+
+========================================
+Interface Lists — مجموعات الواجهات
+========================================
+تجميع الواجهات لتطبيق قواعد LAN وWAN وSITE بوضوح.
+الوظيفة: إنشاء مجموعة واجهات باسم واضح قبل إسناد منافذها واستخدامها في السياسات.
+[admin@HQ-R1] > /interface list add name=LAN
+
+الوظيفة: إنشاء مجموعة واجهات باسم واضح قبل إسناد منافذها واستخدامها في السياسات.
+[admin@HQ-R1] > /interface list add name=WAN
+
+الوظيفة: إنشاء مجموعة واجهات باسم واضح قبل إسناد منافذها واستخدامها في السياسات.
+[admin@HQ-R1] > /interface list add name=SITE
+
+
+========================================
+VLAN Interfaces — واجهات الأقسام
+========================================
+إنشاء واجهات VLAN على المنفذ أو الـ Bridge المحدد فعليًا في المختبر.
+الوظيفة: إنشاء واجهة منطقية للـ VLAN على المنفذ أو Bridge المذكور، كي تحمل عنوان البوابة أو الإدارة.
+[admin@HQ-R1] > /interface vlan add name=vlan10 interface=ether1 vlan-id=10
+
+
+========================================
+Interface Lists — مجموعات الواجهات
+========================================
+تجميع الواجهات لتطبيق قواعد LAN وWAN وSITE بوضوح.
+الوظيفة: إلحاق الواجهة بمجموعة LAN أو WAN أو SITE التي تستخدمها قواعد الجدار الناري.
+[admin@HQ-R1] > /interface list member add list=LAN interface=vlan10
+
+
+========================================
+IP Addressing — العناوين
+========================================
+ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.
+الوظيفة: إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر.
+[admin@HQ-R1] > /ip address add address=10.1.10.1/24 interface=vlan10
+
+
+========================================
+DHCP — توزيع العناوين
+========================================
+تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.
+الوظيفة: إنشاء مجال العناوين الذي يوزعه DHCP، منفصلًا عن العناوين الثابتة للبوابة والسويتشات.
+[admin@HQ-R1] > /ip pool add name=pool10 ranges=10.1.10.100-10.1.10.199
+
+الوظيفة: تشغيل DHCP على واجهة القسم وربطه بمجال العناوين ومدة التأجير.
+[admin@HQ-R1] > /ip dhcp-server add name=dhcp10 interface=vlan10 address-pool=pool10 lease-time=8h disabled=no
+
+الوظيفة: إرسال القناع والبوابة وDNS لعملاء هذا المجال عبر DHCP.
+[admin@HQ-R1] > /ip dhcp-server network add address=10.1.10.0/24 gateway=10.1.10.1 dns-server=10.1.10.1
+
+
+========================================
+VLAN Interfaces — واجهات الأقسام
+========================================
+إنشاء واجهات VLAN على المنفذ أو الـ Bridge المحدد فعليًا في المختبر.
+الوظيفة: إنشاء واجهة منطقية للـ VLAN على المنفذ أو Bridge المذكور، كي تحمل عنوان البوابة أو الإدارة.
+[admin@HQ-R1] > /interface vlan add name=vlan20 interface=ether1 vlan-id=20
+
+
+========================================
+Interface Lists — مجموعات الواجهات
+========================================
+تجميع الواجهات لتطبيق قواعد LAN وWAN وSITE بوضوح.
+الوظيفة: إلحاق الواجهة بمجموعة LAN أو WAN أو SITE التي تستخدمها قواعد الجدار الناري.
+[admin@HQ-R1] > /interface list member add list=LAN interface=vlan20
+
+
+========================================
+IP Addressing — العناوين
+========================================
+ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.
+الوظيفة: إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر.
+[admin@HQ-R1] > /ip address add address=10.1.20.1/24 interface=vlan20
+
+
+========================================
+DHCP — توزيع العناوين
+========================================
+تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.
+الوظيفة: إنشاء مجال العناوين الذي يوزعه DHCP، منفصلًا عن العناوين الثابتة للبوابة والسويتشات.
+[admin@HQ-R1] > /ip pool add name=pool20 ranges=10.1.20.100-10.1.20.199
+
+الوظيفة: تشغيل DHCP على واجهة القسم وربطه بمجال العناوين ومدة التأجير.
+[admin@HQ-R1] > /ip dhcp-server add name=dhcp20 interface=vlan20 address-pool=pool20 lease-time=8h disabled=no
+
+الوظيفة: إرسال القناع والبوابة وDNS لعملاء هذا المجال عبر DHCP.
+[admin@HQ-R1] > /ip dhcp-server network add address=10.1.20.0/24 gateway=10.1.20.1 dns-server=10.1.20.1
+
+
+========================================
+VLAN Interfaces — واجهات الأقسام
+========================================
+إنشاء واجهات VLAN على المنفذ أو الـ Bridge المحدد فعليًا في المختبر.
+الوظيفة: إنشاء واجهة منطقية للـ VLAN على المنفذ أو Bridge المذكور، كي تحمل عنوان البوابة أو الإدارة.
+[admin@HQ-R1] > /interface vlan add name=vlan99 interface=ether1 vlan-id=99
+
+
+========================================
+Interface Lists — مجموعات الواجهات
+========================================
+تجميع الواجهات لتطبيق قواعد LAN وWAN وSITE بوضوح.
+الوظيفة: إلحاق الواجهة بمجموعة LAN أو WAN أو SITE التي تستخدمها قواعد الجدار الناري.
+[admin@HQ-R1] > /interface list member add list=LAN interface=vlan99
+
+
+========================================
+IP Addressing — العناوين
+========================================
+ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.
+الوظيفة: إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر.
+[admin@HQ-R1] > /ip address add address=10.1.99.1/24 interface=vlan99
+
+
+========================================
+DHCP — توزيع العناوين
+========================================
+تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.
+الوظيفة: إنشاء مجال العناوين الذي يوزعه DHCP، منفصلًا عن العناوين الثابتة للبوابة والسويتشات.
+[admin@HQ-R1] > /ip pool add name=pool99 ranges=10.1.99.100-10.1.99.199
+
+الوظيفة: تشغيل DHCP على واجهة القسم وربطه بمجال العناوين ومدة التأجير.
+[admin@HQ-R1] > /ip dhcp-server add name=dhcp99 interface=vlan99 address-pool=pool99 lease-time=8h disabled=no
+
+الوظيفة: إرسال القناع والبوابة وDNS لعملاء هذا المجال عبر DHCP.
+[admin@HQ-R1] > /ip dhcp-server network add address=10.1.99.0/24 gateway=10.1.99.1 dns-server=10.1.99.1
+
+
+========================================
+DNS — الأسماء
+========================================
+إعداد سجل الاختبار الداخلي؛ لا يعني وجود إنترنت حقيقي.
+الوظيفة: السماح بطلبات DNS على الراوتر؛ في مراحل الحماية تقيد قواعد input من يستطيع الوصول إليه.
+[admin@HQ-R1] > /ip dns set allow-remote-requests=yes
+
+الوظيفة: إضافة اسم الاختبار الداخلي وعنوانه الثابت؛ لا يعتمد على DNS عام.
+[admin@HQ-R1] > /ip dns static add name=training.example.test address=203.0.113.10
+
+
+========================================
+Firewall & Access — الجدار الناري والصلاحيات
+========================================
+ترتيب قواعد السماح والمنع مهم. بعض اختبارات Ping يجب أن تفشل لإثبات العزل.
+الوظيفة: السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=input connection-state=established,related action=accept
+
+الوظيفة: المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=input connection-state=invalid action=drop
+
+الوظيفة: السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=input in-interface-list=LAN protocol=udp dst-port=67 action=accept comment="DHCP"
+
+الوظيفة: السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=input in-interface-list=LAN protocol=udp dst-port=53 action=accept comment="DNS UDP"
+
+الوظيفة: السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=input in-interface-list=LAN protocol=tcp dst-port=53 action=accept comment="DNS TCP"
+
+الوظيفة: السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=input src-address=10.1.99.0/24 in-interface=vlan99 protocol=icmp action=accept comment="Management ping"
+
+الوظيفة: المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=input action=drop comment="Default deny input"
+
+الوظيفة: السماح للحزم المطابقة لشروط السطر في المرور الموجّه بين الشبكات. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=forward connection-state=established,related action=accept
+
+الوظيفة: المنع للحزم المطابقة لشروط السطر في المرور الموجّه بين الشبكات. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=forward connection-state=invalid action=drop
+
+الوظيفة: السماح للحزم المطابقة لشروط السطر في المرور الموجّه بين الشبكات. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=forward in-interface=vlan99 src-address=10.1.99.0/24 action=accept comment="Local support management"
+
+الوظيفة: المنع للحزم المطابقة لشروط السطر في المرور الموجّه بين الشبكات. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-R1] > /ip firewall filter add chain=forward action=drop comment="Default deny routed traffic"
+
+
+========================================
+IP Addressing — العناوين
+========================================
+ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.
+الوظيفة: عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية.
+[admin@HQ-R1] > /ip address print without-paging
+
+
+========================================
+Routing — التوجيه
+========================================
+ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.
+الوظيفة: عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية.
+[admin@HQ-R1] > /ip route print without-paging
+
+
+========================================
+DHCP — توزيع العناوين
+========================================
+تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.
+الوظيفة: عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية.
+[admin@HQ-R1] > /ip dhcp-server lease print without-paging
+
+
+========================================
+Firewall & Access — الجدار الناري والصلاحيات
+========================================
+ترتيب قواعد السماح والمنع مهم. بعض اختبارات Ping يجب أن تفشل لإثبات العزل.
+الوظيفة: عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية.
+[admin@HQ-R1] > /ip firewall filter print stats without-paging
+
+
+================================================================
+Device — HQ-SW1
+================================================================
+
+========================================
+Security & Console — الحماية والدخول
+========================================
+تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.
+الوظيفة: استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة.
+[admin@HQ-SW1] > :global LabPassword
+
+الوظيفة: التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ.
+[admin@HQ-SW1] > :if ([:len $LabPassword] < 16) do={ :error "Set LabPassword (16+ characters) first" }
+
+
+========================================
+Device Identity — اسم الجهاز
+========================================
+تحديد هوية الجهاز قبل تهيئة منافذه.
+الوظيفة: تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر.
+[admin@HQ-SW1] > /system identity set name=HQ-SW1
+
+
+========================================
+Security & Console — الحماية والدخول
+========================================
+تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.
+الوظيفة: تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة.
+[admin@HQ-SW1] > /user set [find name=admin] password=$LabPassword
+
+الوظيفة: تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية.
+[admin@HQ-SW1] > /ip service disable [find where dynamic=no]
+
+الوظيفة: إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط.
+[admin@HQ-SW1] > /ip dhcp-client remove [find]
+
+الوظيفة: إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS.
+[admin@HQ-SW1] > /tool bandwidth-server set enabled=no
+
+الوظيفة: إيقاف إدارة RoMON في هذا المختبر.
+[admin@HQ-SW1] > /tool romon set enabled=no
+
+الوظيفة: منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console.
+[admin@HQ-SW1] > /tool mac-server set allowed-interface-list=none
+
+الوظيفة: منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console.
+[admin@HQ-SW1] > /tool mac-server mac-winbox set allowed-interface-list=none
+
+الوظيفة: منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة.
+[admin@HQ-SW1] > /ip neighbor discovery-settings set discover-interface-list=none
+
+الوظيفة: طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS.
+[admin@HQ-SW1] > /ipv6 settings set disable-ipv6=yes
+
+
+========================================
+Switch, Bridge & Ports — السويتش والمنافذ
+========================================
+ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.
+الوظيفة: إنشاء Bridge للسويتش البرمجي؛ RSTP يحمي من حلقات الطبقة الثانية ضمن إمكانات المختبر.
+[admin@HQ-SW1] > /interface bridge add name=br-lan protocol-mode=rstp vlan-filtering=no
+
+الوظيفة: ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة.
+[admin@HQ-SW1] > /interface bridge port add bridge=br-lan interface=ether1 frame-types=admit-only-vlan-tagged ingress-filtering=yes
+
+الوظيفة: ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة.
+[admin@HQ-SW1] > /interface bridge port add bridge=br-lan interface=ether2 pvid=10 ingress-filtering=yes frame-types=admit-only-untagged-and-priority-tagged edge=yes bpdu-guard=yes
+
+الوظيفة: ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة.
+[admin@HQ-SW1] > /interface bridge port add bridge=br-lan interface=ether3 pvid=10 ingress-filtering=yes frame-types=admit-only-untagged-and-priority-tagged edge=yes bpdu-guard=yes
+
+الوظيفة: ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة.
+[admin@HQ-SW1] > /interface bridge port add bridge=br-lan interface=ether4 pvid=20 ingress-filtering=yes frame-types=admit-only-untagged-and-priority-tagged edge=yes bpdu-guard=yes
+
+الوظيفة: ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة.
+[admin@HQ-SW1] > /interface bridge port add bridge=br-lan interface=ether5 pvid=20 ingress-filtering=yes frame-types=admit-only-untagged-and-priority-tagged edge=yes bpdu-guard=yes
+
+الوظيفة: ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة.
+[admin@HQ-SW1] > /interface bridge port add bridge=br-lan interface=ether6 pvid=99 ingress-filtering=yes frame-types=admit-only-untagged-and-priority-tagged edge=yes bpdu-guard=yes
+
+الوظيفة: تحديد منافذ Tagged وUntagged لكل VLAN على هذا السويتش وفق التوصيلات.
+[admin@HQ-SW1] > /interface bridge vlan add bridge=br-lan vlan-ids=10 tagged=br-lan,ether1 untagged=ether2,ether3
+
+الوظيفة: تحديد منافذ Tagged وUntagged لكل VLAN على هذا السويتش وفق التوصيلات.
+[admin@HQ-SW1] > /interface bridge vlan add bridge=br-lan vlan-ids=20 tagged=br-lan,ether1 untagged=ether4,ether5
+
+الوظيفة: تحديد منافذ Tagged وUntagged لكل VLAN على هذا السويتش وفق التوصيلات.
+[admin@HQ-SW1] > /interface bridge vlan add bridge=br-lan vlan-ids=99 tagged=br-lan,ether1 untagged=ether6
+
+
+========================================
+VLAN Interfaces — واجهات الأقسام
+========================================
+إنشاء واجهات VLAN على المنفذ أو الـ Bridge المحدد فعليًا في المختبر.
+الوظيفة: إنشاء واجهة منطقية للـ VLAN على المنفذ أو Bridge المذكور، كي تحمل عنوان البوابة أو الإدارة.
+[admin@HQ-SW1] > /interface vlan add name=mgmt interface=br-lan vlan-id=99
+
+
+========================================
+IP Addressing — العناوين
+========================================
+ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.
+الوظيفة: إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر.
+[admin@HQ-SW1] > /ip address add address=10.1.99.10/24 interface=mgmt
+
+
+========================================
+Switch, Bridge & Ports — السويتش والمنافذ
+========================================
+ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.
+الوظيفة: تفعيل ترشيح VLAN بعد إنشاء جدول العضوية، لتجنب قطع الإدارة أثناء التهيئة.
+[admin@HQ-SW1] > /interface bridge set br-lan vlan-filtering=yes
+
+
+========================================
+Routing — التوجيه
+========================================
+ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.
+الوظيفة: إضافة مسار الوجهة عبر البوابة أو النفق المحدد؛ وجود مسار العودة شرط لنجاح الاتصال.
+[admin@HQ-SW1] > /ip route add dst-address=0.0.0.0/0 gateway=10.1.99.1
+
+
+========================================
+Firewall & Access — الجدار الناري والصلاحيات
+========================================
+ترتيب قواعد السماح والمنع مهم. بعض اختبارات Ping يجب أن تفشل لإثبات العزل.
+الوظيفة: السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-SW1] > /ip firewall filter add chain=input connection-state=established,related action=accept
+
+الوظيفة: المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-SW1] > /ip firewall filter add chain=input connection-state=invalid action=drop
+
+الوظيفة: السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-SW1] > /ip firewall filter add chain=input src-address=10.1.99.0/24 protocol=icmp action=accept
+
+الوظيفة: المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة.
+[admin@HQ-SW1] > /ip firewall filter add chain=input action=drop comment="Protect switch management"
+
+
+========================================
+Switch, Bridge & Ports — السويتش والمنافذ
+========================================
+ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.
+الوظيفة: عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية.
+[admin@HQ-SW1] > /interface bridge port print without-paging
+
+الوظيفة: عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية.
+[admin@HQ-SW1] > /interface bridge vlan print without-paging
+
+
+========================================
+IP Addressing — العناوين
+========================================
+ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.
+الوظيفة: عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية.
+[admin@HQ-SW1] > /ip address print without-paging
+
+
+================================================================
+Device — HQ-ADMIN-1
+================================================================
+
+========================================
+VPCS — جهاز المستخدم واختبار الاتصال
+========================================
+VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.
+الوظيفة: تسمية جهاز الاختبار بما يطابق مخطط GNS3.
+HQ-ADMIN-1> set pcname HQ-ADMIN-1
+
+الوظيفة: طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP.
+HQ-ADMIN-1> ip dhcp
+
+الوظيفة: حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به.
+HQ-ADMIN-1> save
+
+
+================================================================
+Device — HQ-ADMIN-2
+================================================================
+
+========================================
+VPCS — جهاز المستخدم واختبار الاتصال
+========================================
+VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.
+الوظيفة: تسمية جهاز الاختبار بما يطابق مخطط GNS3.
+HQ-ADMIN-2> set pcname HQ-ADMIN-2
+
+الوظيفة: طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP.
+HQ-ADMIN-2> ip dhcp
+
+الوظيفة: حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به.
+HQ-ADMIN-2> save
+
+
+================================================================
+Device — HQ-MGMT-1
+================================================================
+
+========================================
+VPCS — جهاز المستخدم واختبار الاتصال
+========================================
+VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.
+الوظيفة: تسمية جهاز الاختبار بما يطابق مخطط GNS3.
+HQ-MGMT-1> set pcname HQ-MGMT-1
+
+الوظيفة: طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP.
+HQ-MGMT-1> ip dhcp
+
+الوظيفة: حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به.
+HQ-MGMT-1> save
+
+
+================================================================
+Device — HQ-SALES-1
+================================================================
+
+========================================
+VPCS — جهاز المستخدم واختبار الاتصال
+========================================
+VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.
+الوظيفة: تسمية جهاز الاختبار بما يطابق مخطط GNS3.
+HQ-SALES-1> set pcname HQ-SALES-1
+
+الوظيفة: طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP.
+HQ-SALES-1> ip dhcp
+
+الوظيفة: حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به.
+HQ-SALES-1> save
+
+
+================================================================
+Device — HQ-SALES-2
+================================================================
+
+========================================
+VPCS — جهاز المستخدم واختبار الاتصال
+========================================
+VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.
+الوظيفة: تسمية جهاز الاختبار بما يطابق مخطط GNS3.
+HQ-SALES-2> set pcname HQ-SALES-2
+
+الوظيفة: طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP.
+HQ-SALES-2> ip dhcp
+
+الوظيفة: حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به.
+HQ-SALES-2> save

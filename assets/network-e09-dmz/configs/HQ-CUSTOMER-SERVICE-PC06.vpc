@@ -1,0 +1,3 @@
+set pcname HQ-CUSTOMER-SERVICE-PC06
+ip dhcp
+save

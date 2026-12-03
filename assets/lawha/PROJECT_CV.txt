@@ -1,0 +1,74 @@
+================================================================================
+                    مشروع: لوحة (Lawha) | PROJECT: LAWHA
+================================================================================
+[ملف مخصص للسيرة الذاتية وموقع المعرض الشخصي / For CV & Portfolio Website]
+================================================================================
+
+--------------------------------------------------------------------------------
+[1] النسخة العربية (Arabic Version)
+--------------------------------------------------------------------------------
+
+■ اسم المشروع:
+لوحة (Lawha) — مصمم واجهات فلاتر البصري والذكي (Visual UI Designer for Flutter)
+
+■ نبذة سريعة (One-Liner / Card Pitch):
+تطبيق احترافي متعدد المنصات لتصميم واجهات تطبيقات فلاتر (Flutter) بصرياً، يدعم المعاينة التفاعلية والتصدير المباشر لمشاريع كود كاملة، مع تكامل ثوري مع الذكاء الاصطناعي عبر بروتوكول MCP.
+
+■ ملخص السيرة الذاتية (CV Bullet Points):
+• طوّرت أداة تصميم واجهات بصرية احترافية مبنية بالكامل باستخدام Flutter & Dart تدعم منصات سطح المكتب (Linux, Windows, macOS)، الويب، والجوال (Android, iOS).
+• صممت محرك رسم ومعاينة تفاعلي (Interactive Canvas Engine) يدعم التكبير والتحريك (Pan/Zoom)، السحب والإفلات، وإدارة شجرة العناصر والطبقات المعقدة.
+• بنيت محرك توليد أكواد (Code Generation Engine) يقوم بتحويل التصاميم المرئية تلقائياً إلى مشاريع Flutter برمجية كاملة، نظيفة، ومختبرة بأعلى معايير (Flutter Analyze).
+• ابتكرت تكاملاً متقدماً مع وكلاء الذكاء الاصطناعي عبر بروتوكول Model Context Protocol (MCP)، مما يمكّن المطورين من تعديل الواجهات وتوليدها بالأوامر الطبيعية داخل محيط العمل.
+• دعمت استقلالية التصميم لكل شاشة ومنصة (Mobile, Desktop, Web) بشكل تكيفي، مع دعم كامل لثنائية اللغة (عربي/إنجليزي) واتجاه النصوص (RTL/LTR) والثيم الداكن والفاتح.
+• أعددت أدلة استخدام توثيقية مصورة وشاملة مكونة من 22 صفحة باللغتين العربية والإنجليزية.
+
+■ الوصف التفصيلي للموقع (Full Portfolio Case Study):
+"لوحة" هو بيئة متكاملة لتصميم الواجهات تهدف إلى سد الفجوة بين المصممين ومطوري فلاتر. يتيح التطبيق إنشاء واجهات رسومية مرنة، وربط الصفحات والتنقلات، وضبط الخصائص التفاعلية (أزرار، حقول إدخال، قوائم منسدلة، مفاتيح تبديل، تدرجات لونية، وظلال). يتميز النظام بقدرته الفريدة على استيعاب تصاميم مختلفة لنفس الصفحة بحسب المنصة المستهدفة (هاتف، حاسوب، متصفح). كما يتضمن خادم MCP داخلي يسمح لبرمجيات الذكاء الاصطناعي (مثل Antigravity و Claude) بفهم شجرة عناصر الواجهة وتعديلها مباشرة بناءً على المحادثة البرمجية. يتيح المشروع للمستخدم تصدير العمل بصيغ صور PNG عالية الدقة، أو ملفات JSON قابلة للمشاركة، أو مشروع Flutter كامل جاهز للتطوير والبناء.
+
+■ التقنيات المستخدمة (Tech Stack):
+• لغة البرمجة: Dart
+• إطار العمل الأساسي: Flutter (Desktop, Web, Mobile)
+• المعمارية وتوليد الأكواد: Custom Flutter Code Generator, AST Transformation
+• تكامل الذكاء الاصطناعي: Model Context Protocol (MCP) Integration, Python Bridge
+• تنسيقات التصدير: Flutter Project Scaffold, PNG High-Res, Portable JSON Schemas
+• حزم الأنظمة والبناء: Linux (Arch PKGBUILD, Flatpak), Windows, macOS, Android APK
+• التوطين وتجربة المستخدم: Internationalization (l10n - AR/EN), Bi-directional Layouts (RTL/LTR), Dark/Light Theming
+
+■ الكلمات المفتاحية للوسوم (Portfolio Tags):
+#Flutter #Dart #UIDesigner #CodeGeneration #MCP #AI_Tools #CrossPlatform #DesktopApp #MobileApp #OpenSource #SoftwareArchitecture
+
+
+================================================================================
+--------------------------------------------------------------------------------
+[2] النسخة الإنجليزية (English Version)
+--------------------------------------------------------------------------------
+
+■ Project Title:
+Lawha · Visual Flutter Interface Designer & AI-Assisted UI Engine
+
+■ Short Pitch (One-Liner / Card Pitch):
+A standalone, cross-platform visual UI designer built with Flutter that enables visual composition, interactive prototyping, and instant export to production-ready Flutter code, powered by AI integration via the Model Context Protocol (MCP).
+
+■ Resume / CV Bullet Points:
+• Architected and developed a full-featured visual UI designer using Flutter & Dart for Desktop (Linux, Windows, macOS), Web, and Mobile (Android, iOS).
+• Engineered a custom interactive 2D canvas supporting pan/zoom, spatial alignment, element hierarchies, nested layouts, and fine-grained styling (gradients, shadows, ARGB swatches).
+• Developed an automated code-generation engine that converts visual layouts into clean, idiomatic Flutter project scaffolds passing strict `flutter analyze` and test suites.
+• Integrated an embedded Model Context Protocol (MCP) server, allowing local AI agents (e.g., Google Antigravity, Claude) to programmatically inspect and edit UI layouts via natural language.
+• Built per-page adaptive platform targeting (independent layouts for mobile, desktop, and web) with full bi-directional (RTL/LTR) localization (Arabic & English).
+• Authored comprehensive, 22-page illustrated user reference manuals in both Arabic and English.
+
+■ Detailed Description (Portfolio Website Case Study):
+Lawha is an innovative desktop and multi-platform application designed to bridge the gap between UI prototyping and real Flutter code. It provides an intuitive visual workspace where developers and designers can compose interfaces using real Flutter widgets, configure responsive layouts, define stateful navigation, and test live interactions. Unlike simple mockup tools, Lawha features a deterministic code generation pipeline that produces complete, runnable Flutter projects with organized folder structures and verified dependencies. Additionally, it pioneers AI-assisted software design through an integrated Model Context Protocol (MCP) server, enabling AI pair-programming agents to create or modify design nodes with granular precision.
+
+■ Technical Stack:
+• Core Language: Dart
+• Framework: Flutter (Linux, Windows, macOS, Web, Android, iOS)
+• Architecture & Code Gen: AST Transformation, Clean Architecture, Flutter Project Builder
+• AI Protocols: Model Context Protocol (MCP), Python Bridge
+• Export Formats: Production Flutter Source Code, High-Resolution PNG, Schema JSON
+• Packaging & DevOps: Arch Linux (.pkg.tar.zst), Flatpak, Windows Installer, macOS DMG, Android APK, GitHub Actions CI/CD
+• UX & Localization: Full Arabic/English Localization (l10n), RTL/LTR Directionality, Adaptive Themes
+
+■ Portfolio Tags:
+#Flutter #Dart #UI_UX #VisualDesigner #CodeGenerator #ModelContextProtocol #MCP #CrossPlatform #Desktop #AI #OpenSource
+================================================================================

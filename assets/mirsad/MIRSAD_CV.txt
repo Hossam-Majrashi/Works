@@ -1,0 +1,83 @@
+================================================================================
+مشروع مرصاد (Mirsad) — نص السيرة الذاتية ومعرض الأعمال (CV & Portfolio)
+================================================================================
+
+--------------------------------------------------------------------------------
+القسم الأول: باللغة العربية (Arabic Section)
+--------------------------------------------------------------------------------
+
+[اسم المشروع]
+مرصاد (Mirsad) — فاحص أمان وتحليل الملفات متعدد المحركات
+
+[المسمى الوظيفي للدور في المشروع]
+مطور تطبيقات فلاتر وأمن سيبراني (Flutter & Cybersecurity Tools Developer)
+
+[نبذة سريعة للموقع / السيرة الذاتية (Short Summary - 1-2 lines)]
+تطبيق دفاعي متقدم ومفتوح المصدر مبني بإطار عمل Flutter لفحص وتحليل أمان الملفات عبر 7 محركات أمنية عالمية متوازية مع الحفاظ الصارم على خصوصية المستخدم (Hash-First Privacy Mode).
+
+[نقاط الإنجاز التقني للسيرة الذاتية (CV Bullet Points)]
+• تطوير وتصميم تطبيق أمني متعدد المنصات (Desktop: Linux, Windows, macOS | Mobile | Web) باستخدام Flutter و Dart بنية برمجية معيارية ونظيفة (Clean Architecture).
+• دمج وربط 7 محركات ومنصات أمنية عالمية لتحليل البرمجيات الخبيثة (VirusTotal, ANY.RUN, Hybrid Analysis, Intezer, MetaDefender, FileScan, Triage) عبر استدعاءات API متزامنة وموازية لتقليص وقت الفحص.
+• ابتكار مسار فحص يعتمد الخصوصية أولاً (Privacy-First Pipeline) بحساب البصمات الرقمية (SHA-256, SHA-1, MD5) محلياً والاستعلام عنها قبل طلب إذن المستخدم لرفع الملف.
+• بناء محرك تجميع النتائج (Aggregated Verdict Engine) لتصنيف التهديدات (سليم / مشبوه / خبيث) وإظهار إحصائيات ونسب الفحص بشكل بصري ولحظي.
+• تصميم وتطبيق واجهات مستخدم متكيفة بالكامل مع السحب والإفلات (Drag & Drop)، سطر الأوامر (CLI Arguments)، ومشاركة الملفات (Share Intent).
+• دعم التدويل الكامل (i18n) لـ 49 لغة مع دعم كامل لواجهات الكتابة من اليمين إلى اليسار (RTL) وخاصة اللغة العربية.
+• أتمتة عمليات بناء ونشر حزم لينكس عبر سكربتات Bash مخصصة تدعم صيغ: Flatpak, AppImage, DEB, RPM, و Arch Linux.
+
+[الوصف التفصيلي لمعرض الأعمال (Portfolio Description)]
+مشروع "مرصاد" هو منصة دفاعية سيبرانية طُوِّرت لسد الفجوة بين الفحص الأمني السريع وحماية الخصوصية. يتيح التطبيق للأفراد ومسؤولي الأنظمة والباحثين الأمنيين فحص أي ملف مشبوه في ثوانٍ معدودة عبر الاستعلام اللحظي من كبرى منصات تحليل التهديدات السحابية.
+
+يتميز التطبيق بحماية خصوصية الملفات عبر حساب الهاش المشفر محلياً وعدم رفع محتوى أي ملف إلا بعد موافقة صريحة من المستخدم. كما يتميز بنظام إدارة سجل الفحوصات محلياً، مع واجهة مستخدم احترافية بالوضعين الداكن والفاتح تتماشى مع أعلى معايير تجربة المستخدم.
+
+[التقنيات والمهارات المستخدمة (Tech Stack & Skills)]
+• لغات وأطر عمل: Flutter, Dart, Bash Scripting.
+• إدارة الحالة وهيكلة الكود: Provider, Clean Architecture, Repository Pattern.
+• الشبكات والخدمات السحابية: RESTful APIs, Asynchronous Programming, HTTP/Networking.
+• الأمان والتشفير: Cryptographic Hashing (SHA-256, SHA-1, MD5), Malware Intelligence APIs.
+• التدويل والواجهات: Localization (l10n/i18n) for 49 Languages, RTL Design, Adaptive UI.
+• أدوات البناء والتوزيع: Flatpak, AppImage, Debian Packaging, RPM, Arch Linux PKGBUILD, Linux Desktop Integration.
+
+
+--------------------------------------------------------------------------------
+القسم الثاني: باللغة الإنجليزية (English Section)
+--------------------------------------------------------------------------------
+
+[Project Name]
+Mirsad — Multi-Engine File Security & Threat Scanner
+
+[Role / Title]
+Flutter & Security Tools Developer
+
+[Short Summary for Portfolio / CV (1-2 lines)]
+An advanced, open-source multi-engine file security scanner built with Flutter that concurrently analyzes files and hashes across 7 leading threat intelligence providers with strict privacy-first architecture.
+
+[Resume / CV Bullet Points]
+• Architected and engineered a cross-platform security analysis application (Desktop: Linux, Windows, macOS | Mobile | Web) using Flutter and Dart, following Clean Architecture principles.
+• Integrated 7 premier threat intelligence and sandbox APIs (VirusTotal, ANY.RUN, Hybrid Analysis, Intezer, MetaDefender, FileScan, and Triage) utilizing concurrent asynchronous requests to minimize latency.
+• Engineered a privacy-first analysis pipeline that computes cryptographic hashes (SHA-256, SHA-1, MD5) on-device and queries existing threat intelligence databases before requesting user consent for full file uploads.
+• Built an aggregated verdict engine that consolidates multi-vendor findings into definitive statuses (Clean, Suspicious, Malicious) with granular detection metrics and direct report links.
+• Developed a responsive, adaptive UI supporting Drag & Drop file inputs, CLI argument parsing for automated workflows, and native OS share intents.
+• Implemented full internationalization (i18n) supporting 49 languages with seamless Right-to-Left (RTL) handling for Arabic, Persian, and Urdu.
+• Automated multi-target Linux packaging pipelines producing Flatpak, AppImage, DEB, RPM, and Arch Linux packages via customized Bash scripts.
+
+[Detailed Portfolio Project Description]
+Mirsad is an open-source defensive cybersecurity tool designed to bridge the gap between rapid threat detection and user privacy. It empowers cybersecurity researchers, system administrators, and everyday users to scrutinize suspicious files before execution by querying the world's most renowned security sandboxes and antivirus aggregation platforms.
+
+Built with an offline-first cryptographic engine, Mirsad ensures that confidential files are never exposed to external clouds without explicit user authorization. With its polished cyber-themed UI (supporting dark, light, and system themes) and local audit history, Mirsad provides enterprise-grade file verification in an accessible, unified desktop experience.
+
+[Key Technologies & Competencies]
+• Frameworks & Languages: Flutter, Dart, Bash.
+• Architecture & State Management: Provider, Clean Architecture, Separation of Concerns.
+• APIs & Networking: Asynchronous Concurrency (Future.wait), REST APIs, JSON Serialization.
+• Cryptography & Security: SHA-256 / SHA-1 / MD5 Hashing, Threat Intelligence Integration.
+• UI & UX: Adaptive Layouts (Desktop / Mobile / Web), RTL & i18n (49 languages), Dark/Light Themes.
+• DevOps & Packaging: Flatpak, AppImage, DEB, RPM, Arch Linux PKGBUILD, Snapcraft.
+
+--------------------------------------------------------------------------------
+بيانات التواصل والمطور (Developer Information)
+--------------------------------------------------------------------------------
+المطور / Developer: حسام حسن مجرشي (Hossam Hassan Majrashi)
+الاستوديو / Studio: جذور استوديو (Juthoor Studio)
+البريد الإلكتروني / Email: Hossam.Majrashi@gmail.com
+الموقع الشخصي / Website: https://hossam-majrashi.github.io/Works/
+================================================================================

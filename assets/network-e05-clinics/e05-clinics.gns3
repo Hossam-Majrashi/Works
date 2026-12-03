@@ -1,0 +1,4558 @@
+{
+  "project_id": "bb964a02-5874-5723-8c1a-fc8babcff576",
+  "name": "e05-clinics-business-v3",
+  "type": "topology",
+  "revision": 9,
+  "version": "2.2.61",
+  "auto_start": false,
+  "auto_close": true,
+  "auto_open": false,
+  "scene_width": 7164,
+  "scene_height": 8100,
+  "zoom": 45,
+  "show_interface_labels": true,
+  "topology": {
+    "nodes": [
+      {
+        "node_id": "4ef6f78b-7083-56b9-bff0-3bea92ebddb2",
+        "name": "LAB-ISP",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -1400,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "label": {
+          "text": "LAB-ISP",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "474ea998-99e7-5062-9a56-32abb068e531",
+        "name": "HQ-EDGE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1900,
+        "y": -1400,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "label": {
+          "text": "HQ-EDGE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "cf42b15a-689c-56ee-8105-011ccd088639",
+        "name": "HQ-FW",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1900,
+        "y": -1150,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "label": {
+          "text": "HQ-FW",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "abba461c-6075-5483-8722-408f7586a259",
+        "name": "HQ-CORE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1900,
+        "y": -850,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-CORE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 13,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "63ed07a5-99a6-513d-82d5-6ad3b071901d",
+        "name": "HQ-ACC01-SALES",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2550,
+        "y": -50,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC01-SALES",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 6,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "cd9412e7-7f8b-50c5-b690-5bbdb3422175",
+        "name": "HQ-PHONE-SALES",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2782,
+        "y": 105,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "HQ-PHONE-SALES",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-cd9412e7-7f8b-50c5-b690-5bbdb3422175.iso",
+          "mac_address": "02:cd:94:12:e7:7f"
+        }
+      },
+      {
+        "node_id": "0d997c8b-fd9b-55b8-8597-7f20916c3bc3",
+        "name": "HQ-SALES-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2627,
+        "y": 105,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-SALES-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "2fcf1f11-ab60-546d-b292-381f95bf62f8",
+        "name": "HQ-SALES-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2472,
+        "y": 105,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-SALES-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "f3226dbd-2d86-5f28-baa1-68fc071c04c7",
+        "name": "HQ-SALES-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2317,
+        "y": 105,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-SALES-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "3df442d9-a727-5649-9e93-19ed50c75382",
+        "name": "HQ-SALES-PC04",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2782,
+        "y": 200,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-SALES-PC04",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "fda8044a-9a8f-57c1-8b4e-9c0063bde7ab",
+        "name": "HQ-ACC02-FINANCE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1250,
+        "y": -50,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC02-FINANCE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 7,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "5f4003a1-42f2-5e10-9a8c-0c5dc3d412a2",
+        "name": "HQ-PHONE-FINANCE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 105,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "HQ-PHONE-FINANCE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-5f4003a1-42f2-5e10-9a8c-0c5dc3d412a2.iso",
+          "mac_address": "02:5f:40:03:a1:42"
+        }
+      },
+      {
+        "node_id": "3e0bc5a1-2f0e-53d0-95fd-3c30b21ae124",
+        "name": "HQ-PRINTER",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1327,
+        "y": 105,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/printer.svg",
+        "label": {
+          "text": "HQ-PRINTER",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-3e0bc5a1-2f0e-53d0-95fd-3c30b21ae124.iso",
+          "mac_address": "02:3e:0b:c5:a1:2f"
+        }
+      },
+      {
+        "node_id": "85390424-029c-59f8-9f4b-b835e41eaa92",
+        "name": "HQ-FINANCE-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1172,
+        "y": 105,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-FINANCE-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "f24ad519-3ec4-55ac-afd4-12611d0a598c",
+        "name": "HQ-FINANCE-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1017,
+        "y": 105,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-FINANCE-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "e2f7b100-f4c5-5bc6-8b6e-425abf5ddf02",
+        "name": "HQ-FINANCE-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 200,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-FINANCE-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "91439ea5-97de-5e9a-8b2e-4a392aa4d2d8",
+        "name": "HQ-FINANCE-PC04",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1327,
+        "y": 200,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-FINANCE-PC04",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "ab0e1f55-4d2d-54c8-998e-bfd918f98a5b",
+        "name": "HQ-ACC03-ACCOUNTING",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2550,
+        "y": 600,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC03-ACCOUNTING",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 6,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "16b36f84-b8e0-509b-98f5-7a69b835ff40",
+        "name": "HQ-PHONE-ACCT",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2782,
+        "y": 755,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "HQ-PHONE-ACCT",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-16b36f84-b8e0-509b-98f5-7a69b835ff40.iso",
+          "mac_address": "02:16:b3:6f:84:b8"
+        }
+      },
+      {
+        "node_id": "32db172b-35fd-509f-8601-6a0fb1a042c8",
+        "name": "HQ-ACCOUNTING-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2627,
+        "y": 755,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-ACCOUNTING-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "b330a690-77e3-57ae-ae6b-62faf317f21c",
+        "name": "HQ-ACCOUNTING-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2472,
+        "y": 755,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-ACCOUNTING-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "52a3941e-39c6-5c5a-9055-15065f863a3c",
+        "name": "HQ-ACCOUNTING-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2317,
+        "y": 755,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-ACCOUNTING-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "71061197-05d4-5a8c-9b8c-f6896eb3fffa",
+        "name": "HQ-ACCOUNTING-PC04",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2782,
+        "y": 850,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-ACCOUNTING-PC04",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "41c0f965-cd55-548d-a844-ee8964bc180e",
+        "name": "HQ-ACC04-HR",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1250,
+        "y": 600,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC04-HR",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 6,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "84e5456d-b5f2-5da3-a9b3-f72a90a6114e",
+        "name": "HQ-PHONE-HR",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 755,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "HQ-PHONE-HR",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-84e5456d-b5f2-5da3-a9b3-f72a90a6114e.iso",
+          "mac_address": "02:84:e5:45:6d:b5"
+        }
+      },
+      {
+        "node_id": "558ba032-1d91-5d09-9556-02aa488ecab5",
+        "name": "HQ-PRINTER-HR",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1327,
+        "y": 755,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/printer.svg",
+        "label": {
+          "text": "HQ-PRINTER-HR",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-558ba032-1d91-5d09-9556-02aa488ecab5.iso",
+          "mac_address": "02:55:8b:a0:32:1d"
+        }
+      },
+      {
+        "node_id": "04de8c99-79d8-55e4-a73d-f262e8f1298b",
+        "name": "HQ-HR-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1172,
+        "y": 755,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-HR-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "c27ee8c1-d4b1-535d-a275-dc9978567abd",
+        "name": "HQ-HR-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1017,
+        "y": 755,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-HR-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "81df8f47-f972-5916-bb6e-83416870fe6b",
+        "name": "HQ-HR-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 850,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-HR-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "deed02a0-a4bc-5210-b31d-5803fddf89ea",
+        "name": "HQ-ACC05-EXECUTIVE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2550,
+        "y": 1250,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC05-EXECUTIVE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 5,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "d4f4a4a8-c3b9-58d2-8e53-38f8a7c46a18",
+        "name": "HQ-PHONE-EXEC",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2782,
+        "y": 1405,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "HQ-PHONE-EXEC",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-d4f4a4a8-c3b9-58d2-8e53-38f8a7c46a18.iso",
+          "mac_address": "02:d4:f4:a4:a8:c3"
+        }
+      },
+      {
+        "node_id": "6b473a22-cfa4-5b78-a449-e99fa96ef1a5",
+        "name": "HQ-EXECUTIVE-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2627,
+        "y": 1405,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-EXECUTIVE-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "ec951033-36e8-5c57-9938-3c1026d94f04",
+        "name": "HQ-EXECUTIVE-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2472,
+        "y": 1405,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-EXECUTIVE-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "4a0c9e5b-4d37-5306-add6-2d76a518ba59",
+        "name": "HQ-EXECUTIVE-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2317,
+        "y": 1405,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-EXECUTIVE-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "3d953430-8625-57f9-aaa4-d39fdff80e90",
+        "name": "HQ-ACC06-CUSTOMER-SERVICE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1250,
+        "y": 1250,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC06-CUSTOMER-SERVICE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 5,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "d8acfeba-bd21-5063-9b41-81cb42a5a74d",
+        "name": "HQ-SIP-PHONE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 1405,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "HQ-SIP-PHONE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-d8acfeba-bd21-5063-9b41-81cb42a5a74d.iso",
+          "mac_address": "02:d8:ac:fe:ba:bd"
+        }
+      },
+      {
+        "node_id": "5d73a071-81fc-54d3-9d2e-1bf0c4b77b56",
+        "name": "HQ-CUSTOMER-SERVICE-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1327,
+        "y": 1405,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-CUSTOMER-SERVICE-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "f8723d74-76a0-5ccb-89e4-da0dd02bc9a0",
+        "name": "HQ-CUSTOMER-SERVICE-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1172,
+        "y": 1405,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-CUSTOMER-SERVICE-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "8b94d7e8-e1b3-58db-9782-560fe3580c42",
+        "name": "HQ-CUSTOMER-SERVICE-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1017,
+        "y": 1405,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-CUSTOMER-SERVICE-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "ef2916d9-bb94-57d5-a000-24ef2107e4ae",
+        "name": "HQ-ACC07-GUEST",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2550,
+        "y": 1900,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC07-GUEST",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 4,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "39141011-6399-5e9f-9cea-7d5763cefe1c",
+        "name": "HQ-GUEST-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2782,
+        "y": 2055,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-GUEST-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "a76349c1-7c3f-5142-ad5e-486f50ff12c3",
+        "name": "HQ-GUEST-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2627,
+        "y": 2055,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-GUEST-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "a5cd09e9-9a55-5e56-9b69-be8cf3a01724",
+        "name": "HQ-GUEST-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2472,
+        "y": 2055,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-GUEST-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "07b381fa-3358-57be-9a80-dce36fc3ae7e",
+        "name": "HQ-ACC08-SERVERS",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1250,
+        "y": 1900,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC08-SERVERS",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 3,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "c64c6727-767a-5b5c-be1c-189ce8c707db",
+        "name": "HQ-INFRA",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 2055,
+        "z": 1,
+        "symbol": ":/symbols/server.svg",
+        "label": {
+          "text": "HQ-INFRA",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-c64c6727-767a-5b5c-be1c-189ce8c707db.iso",
+          "mac_address": "02:c6:4c:67:27:76"
+        }
+      },
+      {
+        "node_id": "bfa9c176-d399-5ae6-8083-d9d65b934ff2",
+        "name": "HQ-APP",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1327,
+        "y": 2055,
+        "z": 1,
+        "symbol": ":/symbols/server.svg",
+        "label": {
+          "text": "HQ-APP",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-bfa9c176-d399-5ae6-8083-d9d65b934ff2.iso",
+          "mac_address": "02:bf:a9:c1:76:d3"
+        }
+      },
+      {
+        "node_id": "f50fbfc9-38cf-531b-b641-0ed9c552f156",
+        "name": "HQ-ACC09-CCTV",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2550,
+        "y": 2550,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC09-CCTV",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 4,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "da9846e8-0879-52ff-937f-3c692e6f4adc",
+        "name": "HQ-CAMERA-ENTRY",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2782,
+        "y": 2705,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/camera.svg",
+        "label": {
+          "text": "HQ-CAMERA-ENTRY",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-da9846e8-0879-52ff-937f-3c692e6f4adc.iso",
+          "mac_address": "02:da:98:46:e8:08"
+        }
+      },
+      {
+        "node_id": "f5c9b4b1-4785-5f97-9bdb-032f1c8c301c",
+        "name": "HQ-NVR",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2627,
+        "y": 2705,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/storage.svg",
+        "label": {
+          "text": "HQ-NVR",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-f5c9b4b1-4785-5f97-9bdb-032f1c8c301c.iso",
+          "mac_address": "02:f5:c9:b4:b1:47"
+        }
+      },
+      {
+        "node_id": "f8fcd925-c94c-5c3a-80ec-7f364a3fd660",
+        "name": "HQ-CAMERA-HALL",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2472,
+        "y": 2705,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/camera.svg",
+        "label": {
+          "text": "HQ-CAMERA-HALL",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-f8fcd925-c94c-5c3a-80ec-7f364a3fd660.iso",
+          "mac_address": "02:f8:fc:d9:25:c9"
+        }
+      },
+      {
+        "node_id": "d01be684-b801-511a-b4e2-1378616855d9",
+        "name": "HQ-ACC10-VOICE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1250,
+        "y": 2550,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC10-VOICE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 5,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "d495d461-7df2-5450-bb25-36e6390e54e3",
+        "name": "HQ-VOICE-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 2705,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-VOICE-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "c82492fa-b0a0-5ebc-a0e4-8d3d16da3cfb",
+        "name": "HQ-VOICE-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1327,
+        "y": 2705,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-VOICE-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "b9f83af5-4405-547b-bc9c-11ae407ffe19",
+        "name": "HQ-VOICE-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1172,
+        "y": 2705,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-VOICE-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "79ee45a3-dbd1-5d39-990e-c21c28ee01c5",
+        "name": "HQ-PBX",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1017,
+        "y": 2705,
+        "z": 1,
+        "symbol": ":/symbols/server.svg",
+        "label": {
+          "text": "HQ-PBX",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-79ee45a3-dbd1-5d39-990e-c21c28ee01c5.iso",
+          "mac_address": "02:79:ee:45:a3:db"
+        }
+      },
+      {
+        "node_id": "3cf8da0c-d3d9-50a8-be76-2ba008020d35",
+        "name": "HQ-ACC11-CLINICAL",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2550,
+        "y": 3200,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC11-CLINICAL",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 4,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "91f4100b-fc2f-5a6e-aebe-0a90fd579023",
+        "name": "HQ-CLINICAL-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2782,
+        "y": 3355,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-CLINICAL-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "56fb59ce-c6ab-5f26-a6bf-fefc6937b9c5",
+        "name": "HQ-CLINICAL-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2627,
+        "y": 3355,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-CLINICAL-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "67f1a09f-5d60-5bd4-b168-1217dec4c444",
+        "name": "HQ-CLINICAL-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -2472,
+        "y": 3355,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-CLINICAL-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "7d7476fb-1c51-5d21-ac4f-5675af7c39a1",
+        "name": "HQ-ACC12-IT",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1250,
+        "y": 3200,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "HQ-ACC12-IT",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 7,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "fad9deaf-29fe-5ce2-9932-8bd235d3c555",
+        "name": "HQ-PHONE-IT",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 3355,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "HQ-PHONE-IT",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-fad9deaf-29fe-5ce2-9932-8bd235d3c555.iso",
+          "mac_address": "02:fa:d9:de:af:29"
+        }
+      },
+      {
+        "node_id": "ae92eb42-3eb5-525e-98c6-9335b4011ffa",
+        "name": "HQ-IT-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1327,
+        "y": 3355,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-IT-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "981f1f36-f5ef-599d-abc9-d9ab7ee22001",
+        "name": "HQ-IT-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1172,
+        "y": 3355,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-IT-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "1f9835ba-4bc8-584d-80e5-f94da6b5ef0f",
+        "name": "HQ-IT-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1017,
+        "y": 3355,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "HQ-IT-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "5ae70367-21e5-5b54-93aa-5c3adb83231a",
+        "name": "HQ-OPS",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1482,
+        "y": 3450,
+        "z": 1,
+        "symbol": ":/symbols/server.svg",
+        "label": {
+          "text": "HQ-OPS",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-5ae70367-21e5-5b54-93aa-5c3adb83231a.iso",
+          "mac_address": "02:5a:e7:03:67:21"
+        }
+      },
+      {
+        "node_id": "cb42a17d-cc7a-58fd-837a-89b806452939",
+        "name": "HQ-NMS",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -1327,
+        "y": 3450,
+        "z": 1,
+        "symbol": ":/symbols/server.svg",
+        "label": {
+          "text": "HQ-NMS",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1536,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-cb42a17d-cc7a-58fd-837a-89b806452939.iso",
+          "mac_address": "02:cb:42:a1:7d:cc"
+        }
+      },
+      {
+        "node_id": "dde48332-5e81-59f6-8d60-83babb8553f2",
+        "name": "BR1-EDGE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2100,
+        "y": -600,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "label": {
+          "text": "BR1-EDGE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "01370cc3-4041-5a83-a6ca-174f230304d9",
+        "name": "BR1-FW",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2100,
+        "y": -350,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "label": {
+          "text": "BR1-FW",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+        "name": "BR1-CORE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2100,
+        "y": -50,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "BR1-CORE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 8,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "e0ce560b-5b4f-5f48-a6e0-4b04b07c74a1",
+        "name": "BR1-ACC01-SALES",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1450,
+        "y": 750,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "BR1-ACC01-SALES",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 6,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "d0296f9e-99ee-5769-b2e0-0fac50bc1f17",
+        "name": "BR1-PHONE-SALES",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1217,
+        "y": 905,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "BR1-PHONE-SALES",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-d0296f9e-99ee-5769-b2e0-0fac50bc1f17.iso",
+          "mac_address": "02:d0:29:6f:9e:99"
+        }
+      },
+      {
+        "node_id": "2f5ffb20-4cea-5d60-8807-412773b33816",
+        "name": "BR1-PRINTER",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1372,
+        "y": 905,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/printer.svg",
+        "label": {
+          "text": "BR1-PRINTER",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-2f5ffb20-4cea-5d60-8807-412773b33816.iso",
+          "mac_address": "02:2f:5f:fb:20:4c"
+        }
+      },
+      {
+        "node_id": "b9d2d7eb-08d6-5f52-8059-67488f4db570",
+        "name": "BR1-SALES-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1527,
+        "y": 905,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-SALES-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "df7a1841-1cdf-5a58-b27a-dcdd8cffc3af",
+        "name": "BR1-SALES-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1682,
+        "y": 905,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-SALES-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "2ba53915-e5da-564a-9aec-1264cecf9969",
+        "name": "BR1-SALES-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1217,
+        "y": 1000,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-SALES-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "95c936ee-3d4f-57db-ac83-6b85f27b885a",
+        "name": "BR1-ACC02-CUSTOMER-SERVICE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2750,
+        "y": 750,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "BR1-ACC02-CUSTOMER-SERVICE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 6,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "19873748-2343-51d7-a9b5-58113122860e",
+        "name": "BR1-SIP-PHONE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2517,
+        "y": 905,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "BR1-SIP-PHONE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-19873748-2343-51d7-a9b5-58113122860e.iso",
+          "mac_address": "02:19:87:37:48:23"
+        }
+      },
+      {
+        "node_id": "56d338a1-c4b2-5de2-afba-fe377749a7de",
+        "name": "BR1-PRINTER-OFFICE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2672,
+        "y": 905,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/printer.svg",
+        "label": {
+          "text": "BR1-PRINTER-OFFICE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 1024,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-56d338a1-c4b2-5de2-afba-fe377749a7de.iso",
+          "mac_address": "02:56:d3:38:a1:c4"
+        }
+      },
+      {
+        "node_id": "6f60abe2-1e80-5cd4-abc2-dbb8dc45791e",
+        "name": "BR1-CUSTOMER-SERVICE-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2827,
+        "y": 905,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-CUSTOMER-SERVICE-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "d8e53689-170a-5caf-8265-1ae7384e3657",
+        "name": "BR1-CUSTOMER-SERVICE-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2982,
+        "y": 905,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-CUSTOMER-SERVICE-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "ea8dc558-5b83-5a1a-820f-34ced6878a28",
+        "name": "BR1-CUSTOMER-SERVICE-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2517,
+        "y": 1000,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-CUSTOMER-SERVICE-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "d175ed32-5839-5d47-ab0f-a168e8f1b043",
+        "name": "BR1-ACC03-GUEST",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1450,
+        "y": 1400,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "BR1-ACC03-GUEST",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 4,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "5b0a7ca5-bc15-51ed-839b-940f8318367d",
+        "name": "BR1-GUEST-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1217,
+        "y": 1555,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-GUEST-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "6510f877-7328-5e39-b92d-79cf98c46638",
+        "name": "BR1-GUEST-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1372,
+        "y": 1555,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-GUEST-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "539a2cc8-0d27-598a-89c8-0e1a728f1031",
+        "name": "BR1-GUEST-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1527,
+        "y": 1555,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-GUEST-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "c74dfe47-4bf5-53c9-8e65-fd17e933d4bb",
+        "name": "BR1-ACC04-CCTV",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2750,
+        "y": 1400,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "BR1-ACC04-CCTV",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 3,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "d30ed4f7-5863-5793-8fb5-07fb1ff874ca",
+        "name": "BR1-CAMERA-ENTRY",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2517,
+        "y": 1555,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/camera.svg",
+        "label": {
+          "text": "BR1-CAMERA-ENTRY",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-d30ed4f7-5863-5793-8fb5-07fb1ff874ca.iso",
+          "mac_address": "02:d3:0e:d4:f7:58"
+        }
+      },
+      {
+        "node_id": "9d2f5385-f9d6-588a-a2d9-a74c9d0e2610",
+        "name": "BR1-CAMERA-HALL",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2672,
+        "y": 1555,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/camera.svg",
+        "label": {
+          "text": "BR1-CAMERA-HALL",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-9d2f5385-f9d6-588a-a2d9-a74c9d0e2610.iso",
+          "mac_address": "02:9d:2f:53:85:f9"
+        }
+      },
+      {
+        "node_id": "985d6845-1eb9-5df5-a582-54c06809e41a",
+        "name": "BR1-ACC05-VOICE",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1450,
+        "y": 2050,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "BR1-ACC05-VOICE",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 4,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "ed0c59df-8e4e-588a-9f13-46baf9aeb6d4",
+        "name": "BR1-VOICE-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1217,
+        "y": 2205,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-VOICE-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "300c770f-04a0-5cae-b3d3-33e0819f8523",
+        "name": "BR1-VOICE-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1372,
+        "y": 2205,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-VOICE-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "1a28f8f1-8df4-5101-be7a-2363077b8e88",
+        "name": "BR1-VOICE-PC03",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1527,
+        "y": 2205,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-VOICE-PC03",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "cf0ea4be-4a2a-5296-a356-540580d7fa8e",
+        "name": "BR1-ACC06-CLINICAL",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2750,
+        "y": 2050,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "BR1-ACC06-CLINICAL",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 3,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "60973972-bd1d-5762-9f40-57f630a59373",
+        "name": "BR1-CLINICAL-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2517,
+        "y": 2205,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-CLINICAL-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "11bfc36f-58ea-5afd-a7a3-0985473cb272",
+        "name": "BR1-CLINICAL-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 2672,
+        "y": 2205,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-CLINICAL-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "9a902c70-02b7-583d-b003-87d7ef504c6e",
+        "name": "BR1-ACC07-IT",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1450,
+        "y": 2700,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "label": {
+          "text": "BR1-ACC07-IT",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 4,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "power_off",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim."
+        }
+      },
+      {
+        "node_id": "fbda8de9-43b5-5474-a094-ef99683e8732",
+        "name": "BR1-PHONE-IT",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1217,
+        "y": 2855,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/ip_phone.svg",
+        "label": {
+          "text": "BR1-PHONE-IT",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #036987;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "enterprise-ubuntu24-business-v2.qcow2",
+          "hda_disk_interface": "virtio",
+          "ram": 512,
+          "cpus": 1,
+          "adapters": 1,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "on_close": "shutdown_signal",
+          "usage": "Read README. Private working disks only; no runtime acceptance claim.",
+          "cdrom_image": "seed-fbda8de9-43b5-5474-a094-ef99683e8732.iso",
+          "mac_address": "02:fb:da:8d:e9:43"
+        }
+      },
+      {
+        "node_id": "a09d4150-1c38-56b2-afef-f783eeccec42",
+        "name": "BR1-IT-PC01",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1372,
+        "y": 2855,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-IT-PC01",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      },
+      {
+        "node_id": "88c0bb7f-a5c4-5e71-b251-2926be6ba011",
+        "name": "BR1-IT-PC02",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 1527,
+        "y": 2855,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "label": {
+          "text": "BR1-IT-PC02",
+          "x": -30,
+          "y": -27,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #18223c;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": ""
+        }
+      }
+    ],
+    "links": [
+      {
+        "link_id": "8fa78992-9253-553c-9eef-081f21aee19f",
+        "nodes": [
+          {
+            "node_id": "4ef6f78b-7083-56b9-bff0-3bea92ebddb2",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "474ea998-99e7-5062-9a56-32abb068e531",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6f33d644-d89b-5413-a4ae-add304a5a558",
+        "nodes": [
+          {
+            "node_id": "474ea998-99e7-5062-9a56-32abb068e531",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "cf42b15a-689c-56ee-8105-011ccd088639",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "b40d6cbc-7170-5ac8-8652-9d7dceab35b9",
+        "nodes": [
+          {
+            "node_id": "cf42b15a-689c-56ee-8105-011ccd088639",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6244ebbf-a57b-5505-a907-51992f61c113",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "63ed07a5-99a6-513d-82d5-6ad3b071901d",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "bffcf120-ded5-5e44-aadf-b5210522bacf",
+        "nodes": [
+          {
+            "node_id": "63ed07a5-99a6-513d-82d5-6ad3b071901d",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "cd9412e7-7f8b-50c5-b690-5bbdb3422175",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "9959306a-c600-5add-b116-6437d44a754b",
+        "nodes": [
+          {
+            "node_id": "63ed07a5-99a6-513d-82d5-6ad3b071901d",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "0d997c8b-fd9b-55b8-8597-7f20916c3bc3",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "33cb709c-3076-532d-82bc-0ee6a3572617",
+        "nodes": [
+          {
+            "node_id": "63ed07a5-99a6-513d-82d5-6ad3b071901d",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "2fcf1f11-ab60-546d-b292-381f95bf62f8",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "4e2340eb-ceac-5216-971d-a95d33ba091b",
+        "nodes": [
+          {
+            "node_id": "63ed07a5-99a6-513d-82d5-6ad3b071901d",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "f3226dbd-2d86-5f28-baa1-68fc071c04c7",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "3e9beec1-2c0c-5832-b9dc-d6e109b32848",
+        "nodes": [
+          {
+            "node_id": "63ed07a5-99a6-513d-82d5-6ad3b071901d",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "3df442d9-a727-5649-9e93-19ed50c75382",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "d0fcadb1-bfd0-5878-9b85-9a8a11f62a7e",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "fda8044a-9a8f-57c1-8b4e-9c0063bde7ab",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "a0ad4ea9-a7ae-5888-b8e0-3b35e3f5ce68",
+        "nodes": [
+          {
+            "node_id": "fda8044a-9a8f-57c1-8b4e-9c0063bde7ab",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "5f4003a1-42f2-5e10-9a8c-0c5dc3d412a2",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "5f047bac-ac14-51c4-9767-89251adeaed1",
+        "nodes": [
+          {
+            "node_id": "fda8044a-9a8f-57c1-8b4e-9c0063bde7ab",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "3e0bc5a1-2f0e-53d0-95fd-3c30b21ae124",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "8d9daa4d-b398-529d-9c2b-dead41454221",
+        "nodes": [
+          {
+            "node_id": "fda8044a-9a8f-57c1-8b4e-9c0063bde7ab",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "85390424-029c-59f8-9f4b-b835e41eaa92",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "575bfcb8-8ec9-5713-b771-141af69cb947",
+        "nodes": [
+          {
+            "node_id": "fda8044a-9a8f-57c1-8b4e-9c0063bde7ab",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "f24ad519-3ec4-55ac-afd4-12611d0a598c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "c7eec78a-e5bc-503c-a599-fded6838748d",
+        "nodes": [
+          {
+            "node_id": "fda8044a-9a8f-57c1-8b4e-9c0063bde7ab",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "e2f7b100-f4c5-5bc6-8b6e-425abf5ddf02",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "683a7cea-0715-56ba-b708-6c16f6f5e226",
+        "nodes": [
+          {
+            "node_id": "fda8044a-9a8f-57c1-8b4e-9c0063bde7ab",
+            "adapter_number": 6,
+            "port_number": 0
+          },
+          {
+            "node_id": "91439ea5-97de-5e9a-8b2e-4a392aa4d2d8",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "f09ad4e5-8702-5751-9693-461e1ce7448d",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "ab0e1f55-4d2d-54c8-998e-bfd918f98a5b",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "69191c07-2caa-5e1e-8208-475763a3d602",
+        "nodes": [
+          {
+            "node_id": "ab0e1f55-4d2d-54c8-998e-bfd918f98a5b",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "16b36f84-b8e0-509b-98f5-7a69b835ff40",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "5ed5f64a-cc30-5406-a0e2-bebae59fbc21",
+        "nodes": [
+          {
+            "node_id": "ab0e1f55-4d2d-54c8-998e-bfd918f98a5b",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "32db172b-35fd-509f-8601-6a0fb1a042c8",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "51baabba-4dbf-5d0c-ae2b-2d655ec85d58",
+        "nodes": [
+          {
+            "node_id": "ab0e1f55-4d2d-54c8-998e-bfd918f98a5b",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "b330a690-77e3-57ae-ae6b-62faf317f21c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "940e6912-5593-5625-91ac-966a48cfd8eb",
+        "nodes": [
+          {
+            "node_id": "ab0e1f55-4d2d-54c8-998e-bfd918f98a5b",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "52a3941e-39c6-5c5a-9055-15065f863a3c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "8861ce5d-8431-59fd-a64c-3b9459f90134",
+        "nodes": [
+          {
+            "node_id": "ab0e1f55-4d2d-54c8-998e-bfd918f98a5b",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "71061197-05d4-5a8c-9b8c-f6896eb3fffa",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6e39d0f5-505f-5319-89d2-b731beefa283",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "41c0f965-cd55-548d-a844-ee8964bc180e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "faab59c8-3795-5912-bde6-0a6755b4ae0d",
+        "nodes": [
+          {
+            "node_id": "41c0f965-cd55-548d-a844-ee8964bc180e",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "84e5456d-b5f2-5da3-a9b3-f72a90a6114e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "e22e0e56-5925-5f8d-afea-c5ba3c35e85a",
+        "nodes": [
+          {
+            "node_id": "41c0f965-cd55-548d-a844-ee8964bc180e",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "558ba032-1d91-5d09-9556-02aa488ecab5",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "1866b091-94fa-5a33-be7e-4191b31b518f",
+        "nodes": [
+          {
+            "node_id": "41c0f965-cd55-548d-a844-ee8964bc180e",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "04de8c99-79d8-55e4-a73d-f262e8f1298b",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "e173b4dc-335e-5b44-bbc9-9eda002f6a14",
+        "nodes": [
+          {
+            "node_id": "41c0f965-cd55-548d-a844-ee8964bc180e",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "c27ee8c1-d4b1-535d-a275-dc9978567abd",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "0e4036fa-e365-51a5-8a30-0ecc79e3fa80",
+        "nodes": [
+          {
+            "node_id": "41c0f965-cd55-548d-a844-ee8964bc180e",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "81df8f47-f972-5916-bb6e-83416870fe6b",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "9f8b86a4-de4b-5f0c-85be-a37689116fd6",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "deed02a0-a4bc-5210-b31d-5803fddf89ea",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "7e21af6e-3e26-51df-a1e6-904b9fcaab5d",
+        "nodes": [
+          {
+            "node_id": "deed02a0-a4bc-5210-b31d-5803fddf89ea",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "d4f4a4a8-c3b9-58d2-8e53-38f8a7c46a18",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "3b19f627-5f2a-56f8-8f0f-e43bfd34eaf7",
+        "nodes": [
+          {
+            "node_id": "deed02a0-a4bc-5210-b31d-5803fddf89ea",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "6b473a22-cfa4-5b78-a449-e99fa96ef1a5",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "a57dfef3-ea84-518d-82a9-4b4e9e343af5",
+        "nodes": [
+          {
+            "node_id": "deed02a0-a4bc-5210-b31d-5803fddf89ea",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "ec951033-36e8-5c57-9938-3c1026d94f04",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "aa1ec374-9830-55cc-8212-5e3dbc0f00ab",
+        "nodes": [
+          {
+            "node_id": "deed02a0-a4bc-5210-b31d-5803fddf89ea",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "4a0c9e5b-4d37-5306-add6-2d76a518ba59",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "f4284105-0aa4-5439-8c80-63774ae7f21a",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 6,
+            "port_number": 0
+          },
+          {
+            "node_id": "3d953430-8625-57f9-aaa4-d39fdff80e90",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "23e34bfc-2963-5c8e-a14c-c7df2e037288",
+        "nodes": [
+          {
+            "node_id": "3d953430-8625-57f9-aaa4-d39fdff80e90",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "d8acfeba-bd21-5063-9b41-81cb42a5a74d",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "e1a5100d-03fc-5308-a94d-a2de29032765",
+        "nodes": [
+          {
+            "node_id": "3d953430-8625-57f9-aaa4-d39fdff80e90",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "5d73a071-81fc-54d3-9d2e-1bf0c4b77b56",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "e82221c1-947b-50c3-aa9e-53c2dcb727a5",
+        "nodes": [
+          {
+            "node_id": "3d953430-8625-57f9-aaa4-d39fdff80e90",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "f8723d74-76a0-5ccb-89e4-da0dd02bc9a0",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "bb46d1ee-532b-5698-8577-a18870b5030f",
+        "nodes": [
+          {
+            "node_id": "3d953430-8625-57f9-aaa4-d39fdff80e90",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "8b94d7e8-e1b3-58db-9782-560fe3580c42",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "45ff8428-1242-5413-a7c0-63adbf3d4550",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 7,
+            "port_number": 0
+          },
+          {
+            "node_id": "ef2916d9-bb94-57d5-a000-24ef2107e4ae",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "52223321-3876-5463-8879-05356b0bdc2a",
+        "nodes": [
+          {
+            "node_id": "ef2916d9-bb94-57d5-a000-24ef2107e4ae",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "39141011-6399-5e9f-9cea-7d5763cefe1c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "7f373823-b7af-59ce-a77c-4745cdbb6dd0",
+        "nodes": [
+          {
+            "node_id": "ef2916d9-bb94-57d5-a000-24ef2107e4ae",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "a76349c1-7c3f-5142-ad5e-486f50ff12c3",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "eee91171-1896-5e35-a851-b27c2c0827d5",
+        "nodes": [
+          {
+            "node_id": "ef2916d9-bb94-57d5-a000-24ef2107e4ae",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "a5cd09e9-9a55-5e56-9b69-be8cf3a01724",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "60316b71-1703-58f1-b105-e4e37ed69206",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 8,
+            "port_number": 0
+          },
+          {
+            "node_id": "07b381fa-3358-57be-9a80-dce36fc3ae7e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "e631af51-51d7-55fe-a3e6-2f7b5fc6e6dd",
+        "nodes": [
+          {
+            "node_id": "07b381fa-3358-57be-9a80-dce36fc3ae7e",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "c64c6727-767a-5b5c-be1c-189ce8c707db",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "08b79ef8-d4b3-55f5-b6f4-df4ee95d0df0",
+        "nodes": [
+          {
+            "node_id": "07b381fa-3358-57be-9a80-dce36fc3ae7e",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "bfa9c176-d399-5ae6-8083-d9d65b934ff2",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "716d62a4-ebee-5af7-ab01-30178d158aae",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 9,
+            "port_number": 0
+          },
+          {
+            "node_id": "f50fbfc9-38cf-531b-b641-0ed9c552f156",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "35c4069d-1f85-5bf7-ae55-ac12c1b1e2e4",
+        "nodes": [
+          {
+            "node_id": "f50fbfc9-38cf-531b-b641-0ed9c552f156",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "da9846e8-0879-52ff-937f-3c692e6f4adc",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6bb48852-73ed-545a-8094-ac97772e7b33",
+        "nodes": [
+          {
+            "node_id": "f50fbfc9-38cf-531b-b641-0ed9c552f156",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "f5c9b4b1-4785-5f97-9bdb-032f1c8c301c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "1d3342c9-c66a-5d0e-904d-941586fe4d4f",
+        "nodes": [
+          {
+            "node_id": "f50fbfc9-38cf-531b-b641-0ed9c552f156",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "f8fcd925-c94c-5c3a-80ec-7f364a3fd660",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "1bc7113b-1f78-5b88-98de-686b3bc3dd91",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 10,
+            "port_number": 0
+          },
+          {
+            "node_id": "d01be684-b801-511a-b4e2-1378616855d9",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "496334e3-906a-5e02-9085-f90b319e06f1",
+        "nodes": [
+          {
+            "node_id": "d01be684-b801-511a-b4e2-1378616855d9",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "d495d461-7df2-5450-bb25-36e6390e54e3",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "161a00ce-9545-50fc-93a3-9353d66158d1",
+        "nodes": [
+          {
+            "node_id": "d01be684-b801-511a-b4e2-1378616855d9",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "c82492fa-b0a0-5ebc-a0e4-8d3d16da3cfb",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "5e8f5783-b5ca-5f4f-a6ea-765384c0aadc",
+        "nodes": [
+          {
+            "node_id": "d01be684-b801-511a-b4e2-1378616855d9",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "b9f83af5-4405-547b-bc9c-11ae407ffe19",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "afbd75b1-b2af-500f-b8a5-b94c86ce5008",
+        "nodes": [
+          {
+            "node_id": "d01be684-b801-511a-b4e2-1378616855d9",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "79ee45a3-dbd1-5d39-990e-c21c28ee01c5",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "0f8d784f-988e-58d0-a896-64a6215f1863",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 11,
+            "port_number": 0
+          },
+          {
+            "node_id": "3cf8da0c-d3d9-50a8-be76-2ba008020d35",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "76a23018-3036-505a-bbd6-40f62ae82719",
+        "nodes": [
+          {
+            "node_id": "3cf8da0c-d3d9-50a8-be76-2ba008020d35",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "91f4100b-fc2f-5a6e-aebe-0a90fd579023",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "625752cd-f165-55df-a71a-8a285fd31f9b",
+        "nodes": [
+          {
+            "node_id": "3cf8da0c-d3d9-50a8-be76-2ba008020d35",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "56fb59ce-c6ab-5f26-a6bf-fefc6937b9c5",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "53febb4f-a11d-5add-8465-561e475185b0",
+        "nodes": [
+          {
+            "node_id": "3cf8da0c-d3d9-50a8-be76-2ba008020d35",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "67f1a09f-5d60-5bd4-b168-1217dec4c444",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "e5f8256b-0792-5afe-8ff1-9a7f029ef92c",
+        "nodes": [
+          {
+            "node_id": "abba461c-6075-5483-8722-408f7586a259",
+            "adapter_number": 12,
+            "port_number": 0
+          },
+          {
+            "node_id": "7d7476fb-1c51-5d21-ac4f-5675af7c39a1",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "642e6b30-8854-5635-9433-f2f1648c4a37",
+        "nodes": [
+          {
+            "node_id": "7d7476fb-1c51-5d21-ac4f-5675af7c39a1",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "fad9deaf-29fe-5ce2-9932-8bd235d3c555",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ddb1a99f-a61c-51c7-863f-e61bfb5b21ff",
+        "nodes": [
+          {
+            "node_id": "7d7476fb-1c51-5d21-ac4f-5675af7c39a1",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "ae92eb42-3eb5-525e-98c6-9335b4011ffa",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "27fa16ed-abce-5a86-a341-90964e47eb71",
+        "nodes": [
+          {
+            "node_id": "7d7476fb-1c51-5d21-ac4f-5675af7c39a1",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "981f1f36-f5ef-599d-abc9-d9ab7ee22001",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ef7dbda7-da54-5ade-a9c2-b7ab454048cb",
+        "nodes": [
+          {
+            "node_id": "7d7476fb-1c51-5d21-ac4f-5675af7c39a1",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "1f9835ba-4bc8-584d-80e5-f94da6b5ef0f",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "b40b3fc8-c8a2-5d43-93bd-e8e47a6137fe",
+        "nodes": [
+          {
+            "node_id": "7d7476fb-1c51-5d21-ac4f-5675af7c39a1",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "5ae70367-21e5-5b54-93aa-5c3adb83231a",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "3cb639ae-68d8-5d67-9b98-895153634edd",
+        "nodes": [
+          {
+            "node_id": "7d7476fb-1c51-5d21-ac4f-5675af7c39a1",
+            "adapter_number": 6,
+            "port_number": 0
+          },
+          {
+            "node_id": "cb42a17d-cc7a-58fd-837a-89b806452939",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6f1cbfdc-3fa2-53d4-ab71-1e3128ca22df",
+        "nodes": [
+          {
+            "node_id": "4ef6f78b-7083-56b9-bff0-3bea92ebddb2",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "dde48332-5e81-59f6-8d60-83babb8553f2",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "d3e493cd-8808-5601-b62e-cec325995bc5",
+        "nodes": [
+          {
+            "node_id": "dde48332-5e81-59f6-8d60-83babb8553f2",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "01370cc3-4041-5a83-a6ca-174f230304d9",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "367a1b61-585f-50fd-a31a-49616e110842",
+        "nodes": [
+          {
+            "node_id": "01370cc3-4041-5a83-a6ca-174f230304d9",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "63ad59c5-254a-5ca3-81e1-1ff73eb57283",
+        "nodes": [
+          {
+            "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "e0ce560b-5b4f-5f48-a6e0-4b04b07c74a1",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6c771ae3-b654-5d12-a61a-1cf1c01cca47",
+        "nodes": [
+          {
+            "node_id": "e0ce560b-5b4f-5f48-a6e0-4b04b07c74a1",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "d0296f9e-99ee-5769-b2e0-0fac50bc1f17",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "e67f664c-e1d5-5401-bf8a-ab255875cdea",
+        "nodes": [
+          {
+            "node_id": "e0ce560b-5b4f-5f48-a6e0-4b04b07c74a1",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "2f5ffb20-4cea-5d60-8807-412773b33816",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "1eec3513-afbb-5d20-9a4a-0f3f8b485212",
+        "nodes": [
+          {
+            "node_id": "e0ce560b-5b4f-5f48-a6e0-4b04b07c74a1",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "b9d2d7eb-08d6-5f52-8059-67488f4db570",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "b3ea61ba-578b-5edb-8740-e4b380ff271f",
+        "nodes": [
+          {
+            "node_id": "e0ce560b-5b4f-5f48-a6e0-4b04b07c74a1",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "df7a1841-1cdf-5a58-b27a-dcdd8cffc3af",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "0f85be33-20cc-5950-9ede-2623386c9b3a",
+        "nodes": [
+          {
+            "node_id": "e0ce560b-5b4f-5f48-a6e0-4b04b07c74a1",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "2ba53915-e5da-564a-9aec-1264cecf9969",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "96034dc1-048b-5c46-841b-da9913eac730",
+        "nodes": [
+          {
+            "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "95c936ee-3d4f-57db-ac83-6b85f27b885a",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ce5552bf-85fa-58a0-9e19-e1ba9c996070",
+        "nodes": [
+          {
+            "node_id": "95c936ee-3d4f-57db-ac83-6b85f27b885a",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "19873748-2343-51d7-a9b5-58113122860e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "42626304-2300-5042-986f-4e24e09d12b0",
+        "nodes": [
+          {
+            "node_id": "95c936ee-3d4f-57db-ac83-6b85f27b885a",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "56d338a1-c4b2-5de2-afba-fe377749a7de",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "a279a875-b3fc-594a-8241-41a39ba2a73e",
+        "nodes": [
+          {
+            "node_id": "95c936ee-3d4f-57db-ac83-6b85f27b885a",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "6f60abe2-1e80-5cd4-abc2-dbb8dc45791e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "cc96a69e-984d-5c15-a203-13b39841cb94",
+        "nodes": [
+          {
+            "node_id": "95c936ee-3d4f-57db-ac83-6b85f27b885a",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "d8e53689-170a-5caf-8265-1ae7384e3657",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "afd32177-e908-5282-9ad6-11aa18fa7b4c",
+        "nodes": [
+          {
+            "node_id": "95c936ee-3d4f-57db-ac83-6b85f27b885a",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "ea8dc558-5b83-5a1a-820f-34ced6878a28",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "7b0d041d-fb22-5c8f-b83b-91f5296d717c",
+        "nodes": [
+          {
+            "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "d175ed32-5839-5d47-ab0f-a168e8f1b043",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "51277482-f67f-5fbe-82df-5371c9224258",
+        "nodes": [
+          {
+            "node_id": "d175ed32-5839-5d47-ab0f-a168e8f1b043",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "5b0a7ca5-bc15-51ed-839b-940f8318367d",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "d8ceb0a9-e38e-54e8-9a64-021b81159f2e",
+        "nodes": [
+          {
+            "node_id": "d175ed32-5839-5d47-ab0f-a168e8f1b043",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "6510f877-7328-5e39-b92d-79cf98c46638",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "a858b6ba-bb0e-5b2c-9534-dfd70e4a4e44",
+        "nodes": [
+          {
+            "node_id": "d175ed32-5839-5d47-ab0f-a168e8f1b043",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "539a2cc8-0d27-598a-89c8-0e1a728f1031",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "73f540ef-19ee-5dee-a80c-9683353f12c1",
+        "nodes": [
+          {
+            "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "c74dfe47-4bf5-53c9-8e65-fd17e933d4bb",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "344b85ae-0f0b-5284-a0c6-614c1a85299a",
+        "nodes": [
+          {
+            "node_id": "c74dfe47-4bf5-53c9-8e65-fd17e933d4bb",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "d30ed4f7-5863-5793-8fb5-07fb1ff874ca",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "19d448a0-e5b6-5001-9dca-9ca255a2da8f",
+        "nodes": [
+          {
+            "node_id": "c74dfe47-4bf5-53c9-8e65-fd17e933d4bb",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "9d2f5385-f9d6-588a-a2d9-a74c9d0e2610",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "2db79cdd-103a-5c72-b528-a9023910da2f",
+        "nodes": [
+          {
+            "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "985d6845-1eb9-5df5-a582-54c06809e41a",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "31eabf78-e75f-55e0-9238-18518a43e204",
+        "nodes": [
+          {
+            "node_id": "985d6845-1eb9-5df5-a582-54c06809e41a",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "ed0c59df-8e4e-588a-9f13-46baf9aeb6d4",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "158b8a23-f542-528c-8f71-3a15d18447e0",
+        "nodes": [
+          {
+            "node_id": "985d6845-1eb9-5df5-a582-54c06809e41a",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "300c770f-04a0-5cae-b3d3-33e0819f8523",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6a97c906-5706-5d15-89a3-ad8163341ea4",
+        "nodes": [
+          {
+            "node_id": "985d6845-1eb9-5df5-a582-54c06809e41a",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "1a28f8f1-8df4-5101-be7a-2363077b8e88",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "1cce2da4-6e33-51a0-b58a-fbbcfb8fd143",
+        "nodes": [
+          {
+            "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+            "adapter_number": 6,
+            "port_number": 0
+          },
+          {
+            "node_id": "cf0ea4be-4a2a-5296-a356-540580d7fa8e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "b42e879b-4c5a-5d9c-bf23-4a9e9623ed30",
+        "nodes": [
+          {
+            "node_id": "cf0ea4be-4a2a-5296-a356-540580d7fa8e",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "60973972-bd1d-5762-9f40-57f630a59373",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "168c5677-7830-5bec-8fd1-c488897663c4",
+        "nodes": [
+          {
+            "node_id": "cf0ea4be-4a2a-5296-a356-540580d7fa8e",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "11bfc36f-58ea-5afd-a7a3-0985473cb272",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "41322e67-7f0d-5aeb-8b17-5e2086d14dde",
+        "nodes": [
+          {
+            "node_id": "9d4881e9-8504-5be7-b1bc-ae16493238b7",
+            "adapter_number": 7,
+            "port_number": 0
+          },
+          {
+            "node_id": "9a902c70-02b7-583d-b003-87d7ef504c6e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "78efb340-d159-5f5b-90e2-f859f561f621",
+        "nodes": [
+          {
+            "node_id": "9a902c70-02b7-583d-b003-87d7ef504c6e",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "fbda8de9-43b5-5474-a094-ef99683e8732",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "9d2c4fe1-ec05-5dcb-a1a9-47239e338597",
+        "nodes": [
+          {
+            "node_id": "9a902c70-02b7-583d-b003-87d7ef504c6e",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "a09d4150-1c38-56b2-afef-f783eeccec42",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "f9435469-e415-5139-8ffd-5d16642b4b6a",
+        "nodes": [
+          {
+            "node_id": "9a902c70-02b7-583d-b003-87d7ef504c6e",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "88c0bb7f-a5c4-5e71-b251-2926be6ba011",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      }
+    ],
+    "drawings": [
+      {
+        "drawing_id": "70b09483-1f23-5ae9-8fca-75f14e38bf24",
+        "x": -2950,
+        "y": -160,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Sales and operations</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 10, 60 | Phones 1 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "993aee9e-6cbf-5308-b9e6-281e7b726989",
+        "x": -1650,
+        "y": -160,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Finance</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 20, 56, 60 | Phones 1 | Printers 1 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "ccfad9d5-834f-5c9f-b73b-df0864b2a961",
+        "x": -2950,
+        "y": 490,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Accounting</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 21, 60 | Phones 1 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "a5eeaf89-0422-55dd-8a4b-ed98f7ec0852",
+        "x": -1650,
+        "y": 490,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Human resources</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 22, 56, 60 | Phones 1 | Printers 1 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "f9155a46-819d-5bb9-a42d-639e5471c499",
+        "x": -2950,
+        "y": 1140,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Executive office</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 23, 60 | Phones 1 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "8fa94d4c-d0c9-597b-901a-46525005bf01",
+        "x": -1650,
+        "y": 1140,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Customer service</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 24, 60 | Phones 1 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "8e87aede-753f-5342-8fc3-d52eee5dec2e",
+        "x": -2950,
+        "y": 1790,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Guests</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 30 | Phones 0 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "6b721ed0-26a8-5564-aa75-f7578fc99acf",
+        "x": -1650,
+        "y": 1790,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Internal servers</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 40 | Phones 0 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "f5e46027-f744-5f62-b12a-9b2d3675061a",
+        "x": -2950,
+        "y": 2440,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | CCTV and synthetic NVR</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 57 | Phones 0 | Printers 0 | Cameras 2</text></svg>"
+      },
+      {
+        "drawing_id": "c155ae56-503d-540a-ae64-359e46d2392a",
+        "x": -1650,
+        "y": 2440,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Telephony</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 60 | Phones 0 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "bc5f1e47-87b9-5cb6-ac9b-7c723dd21ac0",
+        "x": -2950,
+        "y": 3090,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Reception and clinical connectivity fixtures</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 65 | Phones 0 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "0a8028cf-8058-5187-9009-4e063c4580fe",
+        "x": -1650,
+        "y": 3090,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | Information technology</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 60, 99 | Phones 1 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "26350369-58b9-568f-93a8-68cca33fff06",
+        "x": -2300,
+        "y": -600,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"95\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"91\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">HQ | OFFICE EQUIPMENT</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">PHONES 7   PRINTERS 2   CAMERAS 2   NVR 1</text></svg>"
+      },
+      {
+        "drawing_id": "78ae5349-2c1d-51b4-a39d-3004ff334dfc",
+        "x": 1050,
+        "y": 640,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">BR1 | Sales and operations</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 10, 56, 60 | Phones 1 | Printers 1 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "6520754d-9db9-5661-9f67-a2cc8365b495",
+        "x": 2350,
+        "y": 640,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">BR1 | Customer service</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 24, 56, 60 | Phones 1 | Printers 1 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "6b2e7cc9-a459-50b5-8fb6-7d842e0137b9",
+        "x": 1050,
+        "y": 1290,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">BR1 | Guests</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 30 | Phones 0 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "98d532d9-2d6f-508e-b4c0-8376613810b5",
+        "x": 2350,
+        "y": 1290,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">BR1 | CCTV and synthetic NVR</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 57 | Phones 0 | Printers 0 | Cameras 2</text></svg>"
+      },
+      {
+        "drawing_id": "a9bcee85-a400-5cab-8f57-190f0fcdb1e9",
+        "x": 1050,
+        "y": 1940,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">BR1 | Telephony</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 60 | Phones 0 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "394f719f-8de5-581b-8d42-9ac9f4d501ac",
+        "x": 2350,
+        "y": 1940,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">BR1 | Reception and clinical connectivity fixtures</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 65 | Phones 0 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "fb2a247b-3fb5-5e33-91f2-c207e4610a21",
+        "x": 1050,
+        "y": 2590,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"640\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"636\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">BR1 | Information technology</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">VLANs 60, 99 | Phones 1 | Printers 0 | Cameras 0</text></svg>"
+      },
+      {
+        "drawing_id": "a4f11510-b502-5243-98af-49aae809267f",
+        "x": 1700,
+        "y": 200,
+        "z": -10,
+        "rotation": 0,
+        "locked": true,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"95\"><rect x=\"2\" y=\"2\" width=\"796\" height=\"91\" rx=\"20\" fill=\"#edf5fb\" fill-opacity=\"0.45\" stroke=\"#b8cadb\" stroke-width=\"2\"/><text x=\"18\" y=\"30\" fill=\"#253953\" font-family=\"sans-serif\" font-size=\"22\">BR1 | OFFICE EQUIPMENT</text><text x=\"18\" y=\"60\" fill=\"#075985\" font-family=\"sans-serif\" font-size=\"18\">PHONES 3   PRINTERS 2   CAMERAS 2   NVR 0</text></svg>"
+      }
+    ],
+    "computes": []
+  }
+}

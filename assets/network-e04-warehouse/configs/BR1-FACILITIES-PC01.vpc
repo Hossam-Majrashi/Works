@@ -1,0 +1,3 @@
+set pcname BR1-FACILITIES-PC01
+ip dhcp
+save

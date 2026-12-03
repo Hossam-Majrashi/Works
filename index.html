@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حسام حسن مجرشي | Hossam Hassan Majrashi — IT Support & Flutter Developer</title>
-<meta name="description" content="السيرة الذاتية ومعرض أعمال حسام حسن مجرشي — دعم فني وأنظمة، مطور تطبيقات Flutter و Electron، وبناء رومات أندرويد مخصصة.">
+<title>حسام حسن مجرشي | Hossam Hassan Majrashi — IT Support, Computer Networks &amp; Systems</title>
+<meta name="description" content="السيرة الذاتية ومعرض أعمال حسام حسن مجرشي — خريج دبلوم شبكات الحاسب بتقدير جيد جدًا، دعم فني وأنظمة، ترحيل بيانات ERP، وتطوير أدوات داخلية بمساعدة الذكاء الاصطناعي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="network-projects.css">
 </head>
 <body>
 
@@ -18,6 +19,7 @@
     <ul>
       <li><a href="#about" data-i18n="nav_about">عنّي</a></li>
       <li><a href="#experience" data-i18n="nav_exp">الخبرة</a></li>
+      <li><a href="#qualifications" data-i18n="nav_qualifications">المؤهلات</a></li>
       <li><a href="#projects" data-i18n="nav_projects">المشاريع</a></li>
       <li><a href="#tips" data-i18n="nav_tips">فوائد تقنية</a></li>
       <li><a href="#roms" data-i18n="nav_roms">رومات أندرويد</a></li>
@@ -90,7 +92,7 @@
 <header class="hero" id="about">
   <div class="wrap">
     <div class="basmala">بسم الله الرحمن الرحيم</div>
-    <div class="badge" data-i18n="badge" style="margin-top:30px">متاح لفرص العمل — IT Support &amp; Network</div>
+    <div class="badge" data-i18n="badge" style="margin-top:30px">متاح لفرص العمل — دعم فني وشبكات وأنظمة (خريج دبلوم شبكات الحاسب)</div>
     <h1><span data-i18n="name_ar">حسام حسن مجرشي</span><br><span class="grad en">Hossam Hassan Majrashi</span></h1>
 <div class="role" data-i18n="role">تخصص شبكات • مطور تطبيقات Flutter &amp; Electron • دعم فني وأنظمة</div>
     <p class="lead" data-i18n="lead">
@@ -101,14 +103,15 @@
     <div class="cta">
       <a class="btn btn-p" href="#projects" data-i18n="cta_projects">🚀 استعرض مشاريعي</a>
       <a class="btn btn-p" href="assets/cv.pdf" download="Hossam_Majrashi_CV.pdf" data-i18n="cta_cv" style="background:linear-gradient(135deg,var(--gold),#d9a520);box-shadow:0 8px 30px rgba(245,196,81,.35)">📄 تحميل السيرة الذاتية</a>
+      <a class="btn btn-o" href="#qualifications" data-i18n="cta_qualifications">🎓 المؤهلات والشهادات</a>
       <a class="btn btn-o" href="https://github.com/HossamMajrashi" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-o" href="https://www.linkedin.com/in/hossam-majrashi" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>+12</b><span data-i18n="stat1">مشاريع برمجية منشورة</span></div>
+      <div class="stat"><b>32</b><span data-i18n="stat1">مشاريع برمجية في المعرض</span></div>
       <div class="stat"><b>+715K</b><span data-i18n="stat2">سجل بيانات تمت معالجته</span></div>
-      <div class="stat"><b>5</b><span data-i18n="stat3">رومات أندرويد مبنية من المصدر</span></div>
-      <div class="stat"><b>6+</b><span data-i18n="stat4">أشهر خبرة ميدانية في الدعم والأنظمة</span></div>
+      <div class="stat"><b>6</b><span data-i18n="stat3">رومات أندرويد مبنية من المصدر</span></div>
+      <div class="stat"><b>46+</b><span data-i18n="stat_certs">شهادة ودورة تدريبية موثقة</span></div>
     </div>
   </div>
 </header>
@@ -117,8 +120,7 @@
 <section id="experience">
   <div class="wrap">
     <div class="sec-title reveal">
-      <small data-i18n="exp_small">الخبرة العملية</small>
-      <h2 data-i18n="exp_title">💼 العمل الحالي</h2>
+      <small data-i18n="exp_small">💼 الخبرة العملية</small>
     </div>
     <div class="exp-card reveal">
       <div class="exp-head">
@@ -131,16 +133,17 @@
           <div class="period" data-i18n="exp1_period">فبراير 2026 — 31 يوليو 2026</div>
         </div>
       </div>
-      <p data-i18n="exp1_intro" style="color:var(--muted);margin-top:14px">خلال فترة عملي في الشركة، طوّرت أنظمة برمجية كاملة تُستخدم يومياً من الفروع والموظفين: نظام إدارة بلاغات دعم فني، منصة توزيع برامج داخلية، وأداة معالجة وترحيل بيانات ضخمة — إلى جانب تصميم وتوثيق البنية التحتية للشبكة ومتابعة مهام الصيانة والعتاد.</p>
+      <p data-i18n="exp1_intro" style="color:var(--muted);margin-top:14px">خلال فترة عملي في الشركة، دعمت العمليات اليومية على أنظمة SAP وRetail Pro، وساهمت في نشر حل الدعم عن بُعد RustDesk عبر الفروع، وطوّرت أنظمة برمجية كاملة تُستخدم يومياً من الفروع والموظفين: نظام إدارة بلاغات دعم فني، منصة توزيع برامج داخلية، وأداة معالجة وترحيل بيانات ضخمة — إلى جانب تصميم وتوثيق البنية التحتية للشبكة ومتابعة مهام الصيانة والعتاد.</p>
       <ul>
+        <li data-i18n="exp1_li6">دعم العمليات اليومية على أنظمة <b>SAP</b> و<b>Retail Pro</b>، والمساهمة في ترحيل الفروع من قيود AnyDesk المجانية إلى حل <b>RustDesk</b> مفتوح المصدر لتسريع الدعم عن بُعد وتقليل التكاليف.</li>
         <li data-i18n="exp1_li1">تصميم وتطوير نظام <b>CaseDesk</b> لإدارة ومتابعة بلاغات الدعم الفني للفروع والموظفين — بمعمارية Offline-First وقاعدتي بيانات (Hive محلياً + سحابياً عبر PHP REST APIs).</li>
         <li data-i18n="exp1_li2">تطوير تطبيق <b>IT Software Center</b> لتوزيع البرامج المعتمدة داخل شبكة الشركة مع نظام كشف تحديثات تلقائي ومدير تحميل ذكي.</li>
         <li data-i18n="exp1_li3">بناء أداة <b>RatilConvert</b> التي عالجت ونقّت <b>+715,463 سجل عميل</b> من نظام Retail Pro وصدّرتها بتوافق 100% مع نظام Odoo ERP — قلّلت وقت الترحيل اليدوي بنسبة 95%.</li>
 <li data-i18n="exp1_li4">تصميم مخطط الشبكة الفيزيائية لمبنى الشركة باستخدام draw.io، متضمناً توزيع السيرفرات، وجدار الحماية (Firewall)، والـ Core Switch، وسويتشات الأقسام، مع توثيق بنية الشبكة وربط الأجهزة وفقاً لأقسام الشركة.</li>        <li data-i18n="exp1_li5">متابعة مهام الصيانة والعتاد، وتحليل مؤشرات الأداء (KPIs) عبر لوحات بيانية تفاعلية، وتوليد تقارير PDF/Excel عربية احترافية.</li>
       </ul>
       <div class="tags">
-        <span class="tag">Flutter / Dart</span><span class="tag">PHP REST API</span>
-        <span class="tag">Hive</span><span class="tag">Odoo ERP</span><span class="tag">Retail Pro</span>
+        <span class="tag">SAP &amp; Retail Pro</span><span class="tag">RustDesk</span><span class="tag">Flutter / Dart</span><span class="tag">PHP REST API</span>
+        <span class="tag">Hive</span><span class="tag">Odoo ERP</span>
         <span class="tag">Data Migration</span>
       </div>
     </div>
@@ -253,23 +256,238 @@
   </div>
 </section>
 
+<!-- ================= QUALIFICATIONS ================= -->
+<section id="qualifications" aria-labelledby="qualifications-title">
+  <div class="wrap">
+    <div class="sec-title reveal">
+      <small data-i18n="qual_small">المؤهلات والاعتمادات</small>
+      <h2 id="qualifications-title" data-i18n="qualifications_title">🎓 المؤهلات والشهادات والدورات</h2>
+      <p data-i18n="qualifications_intro">تأهيل أكاديمي متخصص في شبكات الحاسب مدعوم بشهادات ودورات معتمدة من جهات رائدة في الشبكات والأمن السيبراني والذكاء الاصطناعي وتحليل البيانات.</p>
+    </div>
+
+    <article class="qual-degree-card reveal">
+      <div class="qual-degree-top">
+        <div class="qual-degree-emblem" aria-hidden="true">🎓</div>
+        <div class="qual-degree-info">
+          <div class="qual-degree-kicker" data-i18n="qualification_kicker">المؤهل الأكاديمي الرئيسي</div>
+          <h3 data-i18n="qualification_degree">الدبلوم (الشهادة الجامعية المتوسطة) في شبكات الحاسب</h3>
+          <p data-i18n="qualification_degree_meta">معهد الأكاديمية الدولية العالي للتدريب · الرياض · تخرّج في سبتمبر 2026 (28 ربيع الأول 1448 هـ)</p>
+        </div>
+        <div class="qual-grade-badge" data-i18n="qualification_gpa_badge">التقدير: جيد جدًا</div>
+      </div>
+      <div class="qual-degree-tags">
+        <span class="qual-tag-pill" data-i18n="qualification_tvtc">اعتماد المؤسسة العامة للتدريب التقني والمهني (TVTC)</span>
+        <span class="qual-tag-pill" dir="ltr">SASCED 06120108</span>
+      </div>
+    </article>
+
+    <div class="qual-metrics reveal">
+      <div class="qual-metric"><b dir="ltr">46+</b><span data-i18n="qual_m1">دورة وبرنامج تدريبي موثّق</span></div>
+      <div class="qual-metric"><b data-i18n="qual_m2_val">جيد جدًا</b><span data-i18n="qual_m2">التقدير العام في الدبلوم</span></div>
+      <div class="qual-metric"><b dir="ltr">15</b><span data-i18n="qual_m3">دورة في مسار نظام لينكس (سطر)</span></div>
+      <div class="qual-metric"><b>Credly</b><span data-i18n="qual_m4">شارة رقمية موثقة من IBM</span></div>
+    </div>
+
+    <div class="qual-pillars">
+      <article class="cert-pillar pillar-net reveal">
+        <header class="cert-pillar-head">
+          <span class="cert-pillar-icon" aria-hidden="true">🌐</span>
+          <div>
+            <h3 data-i18n="qualification_networks">الشبكات والبنية التحتية</h3>
+            <p class="cert-pillar-sub" data-i18n="qual_net_sub">تأسيس عملي في التوجيه، أمن الشبكات، وبناء السيناريوهات</p>
+          </div>
+        </header>
+        <div class="cert-list">
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-tuwaiq" data-i18n="issuer_tuwaiq">أكاديمية طويق</span>
+              <span class="cert-meta-pill" data-i18n="qual_net_1_meta">30 ساعة · فبراير 2026</span>
+            </div>
+            <strong data-i18n="qualification_tuwaiq_net">دورة الشبكات — برنامج تدريبي</strong>
+          </div>
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-satr" data-i18n="issuer_satr">أكاديمية طويق — سطر</span>
+              <span class="cert-meta-pill" data-i18n="qual_net_2_meta">يوليو 2025</span>
+            </div>
+            <strong data-i18n="qualification_net_sec_card">أمن الشبكات 101 و 102</strong>
+          </div>
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-lab" data-i18n="issuer_lab">تطبيق عملي</span>
+              <span class="cert-meta-pill" dir="ltr">GNS3 · MikroTik · WireGuard</span>
+            </div>
+            <strong data-i18n="qualification_net_labs">تطبيقات ومختبرات الشبكات والتوجيه المفتوحة المصدر</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="cert-pillar pillar-sec reveal">
+        <header class="cert-pillar-head">
+          <span class="cert-pillar-icon" aria-hidden="true">🛡️</span>
+          <div>
+            <h3 data-i18n="qualification_security">الأمن السيبراني والاعتماد الرقمي</h3>
+            <p class="cert-pillar-sub" data-i18n="qual_sec_sub">شهادات وشارات موثقة في أساسيات الحماية والاختبار الأمني</p>
+          </div>
+        </header>
+        <div class="cert-list">
+          <div class="cert-item cert-item-featured">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-ibm">IBM SkillsBuild</span>
+              <span class="cert-meta-pill" data-i18n="qual_sec_1_meta">مايو 2025 · شارة رقمية</span>
+            </div>
+            <strong data-i18n="qualification_ibm">Cybersecurity Fundamentals with Capstone Project</strong>
+            <a class="cert-verify-btn" href="https://www.credly.com/badges/ae9e83aa-afec-424a-9b36-8c418d2ea58c" target="_blank" rel="noopener" data-i18n="qualification_verify_badge">التحقق من شارة IBM عبر Credly ↗</a>
+          </div>
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-tvtc" data-i18n="issuer_wasm_tvtc">وسم المعرفة · TVTC</span>
+              <span class="cert-meta-pill" data-i18n="qual_sec_2_meta">20 ساعة · مايو 2025</span>
+            </div>
+            <strong data-i18n="qualification_cyber_tvtc">أساسيات الأمن السيبراني والجرائم المعلوماتية</strong>
+          </div>
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-shield" data-i18n="issuer_shield">درع &amp; منشآت</span>
+              <span class="cert-meta-pill" dir="ltr">2022</span>
+            </div>
+            <strong data-i18n="qualification_pentest">مبادرة درع للأمن السيبراني (Penetration Testing) والأمن السيبراني (منشآت)</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="cert-pillar pillar-sys reveal">
+        <header class="cert-pillar-head">
+          <span class="cert-pillar-icon" aria-hidden="true">🐧</span>
+          <div>
+            <h3 data-i18n="qualification_systems">لينكس والذكاء الاصطناعي والبيانات</h3>
+            <p class="cert-pillar-sub" data-i18n="qual_sys_sub">إتقان سطر الأوامر، تحليلات الأعمال، وتطبيقات الذكاء الاصطناعي</p>
+          </div>
+        </header>
+        <div class="cert-list">
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-sdaia" data-i18n="issuer_sdaia">سدايا SDAIA</span>
+              <span class="cert-meta-pill" data-i18n="qual_sys_1_meta">سبتمبر 2025</span>
+            </div>
+            <strong data-i18n="qualification_ai">مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة</strong>
+          </div>
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-satr" data-i18n="issuer_satr_flex">طويق — سطر &amp; FlexCourses</span>
+              <span class="cert-meta-pill" data-i18n="qual_sys_2_meta">15 دورة · 2024–2025</span>
+            </div>
+            <strong data-i18n="qualification_linux">مسار نظام لينكس الكامل (CLI، Bash 101–105، الصلاحيات، الأجهزة)</strong>
+          </div>
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-tvtc" data-i18n="issuer_wasm_tvtc">وسم المعرفة · TVTC</span>
+              <span class="cert-meta-pill" data-i18n="qual_sys_3_meta">25 ساعة · مايو 2025</span>
+            </div>
+            <strong data-i18n="qualification_powerbi">تحليل البيانات باستخدام Power BI ومهارات الإكسل وتحليل البيانات</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="cert-pillar pillar-ops reveal">
+        <header class="cert-pillar-head">
+          <span class="cert-pillar-icon" aria-hidden="true">💼</span>
+          <div>
+            <h3 data-i18n="qualification_operations">العمليات المكتبية والجودة والتطوع</h3>
+            <p class="cert-pillar-sub" data-i18n="qual_ops_sub">إنتاجية المكتب، معايير الجودة، والمشاركة المجتمعية التقنية</p>
+          </div>
+        </header>
+        <div class="cert-list">
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-doroob" data-i18n="issuer_doroob">منصة دروب — هدف</span>
+              <span class="cert-meta-pill" dir="ltr">2025</span>
+            </div>
+            <strong data-i18n="qualification_doroob">برنامج جداول البيانات Excel والعروض التقديمية PowerPoint</strong>
+          </div>
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-tvtc" data-i18n="issuer_wasm_acad">وسم المعرفة &amp; المعهد</span>
+              <span class="cert-meta-pill" dir="ltr">2024–2025</span>
+            </div>
+            <strong data-i18n="qualification_admin">الجودة وتحليل الأداء، الاتصال الإداري، كتابة التقارير، خدمة العملاء بالذكاء الاصطناعي، OSHA</strong>
+          </div>
+          <div class="cert-item">
+            <div class="cert-item-row">
+              <span class="cert-issuer issuer-vol" data-i18n="issuer_vol">العطاء الرقمي &amp; إدراك</span>
+              <span class="cert-meta-pill" data-i18n="qual_ops_3_meta">3 ساعات تطوعية · 2020–2025</span>
+            </div>
+            <strong data-i18n="qualification_volunteer">العمل التطوعي التقني (مبادرة العطاء الرقمي) وICDL المهارات الأساسية</strong>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <details class="qual-archive reveal">
+      <summary class="qual-archive-summary">
+        <div class="qual-archive-sum-main">
+          <span class="qual-archive-sum-icon" aria-hidden="true">📋</span>
+          <div>
+            <strong data-i18n="qual_archive_summary">السجل الكامل للدورات والشهادات الموثّقة</strong>
+            <small data-i18n="qual_archive_sub">رحلة تعلم موثقة من 2020 إلى 2026 — تصفح جميع الدورات حسب المسار أو ابحث باسم الجهة والدورة</small>
+          </div>
+        </div>
+        <div class="qual-archive-sum-side">
+          <span class="qual-archive-count-pill" data-i18n="qual_archive_badge">46+ دورة وشهادة</span>
+          <span class="qual-archive-chevron" aria-hidden="true">▾</span>
+        </div>
+      </summary>
+      <div class="qual-archive-panel">
+        <div class="qual-archive-toolbar">
+          <div class="qual-archive-filters" role="tablist" aria-label="تصفية سجل الدورات">
+            <button type="button" class="qual-filter-btn active" data-qual-filter="all"><span class="qdot qdot-all"></span><span data-i18n="qual_f_all">الكل (47)</span></button>
+            <button type="button" class="qual-filter-btn" data-qual-filter="netsec"><span class="qdot qdot-net"></span><span data-i18n="qual_f_netsec">الشبكات والأمن (8)</span></button>
+            <button type="button" class="qual-filter-btn" data-qual-filter="linux"><span class="qdot qdot-lin"></span><span data-i18n="qual_f_linux">مسار لينكس (16)</span></button>
+            <button type="button" class="qual-filter-btn" data-qual-filter="dataai"><span class="qdot qdot-dat"></span><span data-i18n="qual_f_dataai">البيانات والذكاء الاصطناعي (7)</span></button>
+            <button type="button" class="qual-filter-btn" data-qual-filter="admin"><span class="qdot qdot-adm"></span><span data-i18n="qual_f_admin">الإدارة والتطوع (16)</span></button>
+          </div>
+          <label class="qual-search-wrap">
+            <span class="qual-search-ic" aria-hidden="true">🔍</span>
+            <input type="search" id="qualArchiveSearch" class="qual-search-input" placeholder="ابحث باسم الدورة أو الجهة..." aria-label="بحث في سجل الدورات">
+          </label>
+        </div>
+        <div class="qual-archive-grid" id="qualArchiveGrid"></div>
+        <div class="qual-archive-empty" id="qualArchiveEmpty" hidden data-i18n="qual_archive_empty">لا توجد دورات مطابقة لبحثك.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
 <!-- ================= PROJECTS ================= -->
 <section id="projects" style="background:rgba(255,255,255,.015)">
   <div class="wrap">
     <div class="sec-title reveal">
       <small data-i18n="proj_small">معرض الأعمال</small>
       <h2 data-i18n="proj_title">🛠️ المشاريع البرمجية</h2>
-      <p data-i18n="proj_desc">مشاريع حقيقية مكتملة ومنشورة على GitHub — من أنظمة إدارة للشركات إلى أدوات إنتاجية لسطح المكتب والجوال.</p>
+      <p data-i18n="proj_desc">مشاريع برمجية حقيقية — من أنظمة إدارة للشركات وأدوات إنتاجية مفتوحة المصدر إلى مشاريع مغلقة المصدر وتطوير مودات ألعاب.</p>
     </div>
+    <aside class="project-note ai-workflow-note reveal">
+      <strong data-i18n="ai_workflow_title">🤖 تطوير بمساعدة الذكاء الاصطناعي</strong>
+      <p data-i18n="ai_workflow_desc">أستخدم أدوات الذكاء الاصطناعي في تطوير جميع مشاريعي البرمجية. وسوم كل بطاقة تعرض التقنيات المستخدمة في المشروع نفسه؛ أما MCP وتكامل الذكاء الاصطناعي فتظهر فقط في المشاريع التي تتضمنها فعليًا.</p>
+    </aside>
+
+    <nav class="projects-jump-bar reveal" aria-label="أقسام المشاريع">
+      <a class="jump-pill jump-company" href="#company-projects" data-i18n="jump_company">🏢 مشاريع الشركة (3)</a>
+      <a class="jump-pill jump-enterprise" href="#enterprise-networks" data-i18n="jump_enterprise">🌐 شبكات الشركات (13)</a>
+      <a class="jump-pill jump-personal" href="#personal-projects" data-i18n="jump_personal">👤 مفتوحة المصدر (21)</a>
+      <a class="jump-pill jump-closed" href="#closed-source" data-i18n="jump_closed">🔒 مغلقة المصدر (5)</a>
+      <a class="jump-pill jump-mods" href="#game-mods" data-i18n="jump_mods">🎮 مودات ألعاب (1)</a>
+      <a class="jump-pill jump-contrib" href="#project-contributions" data-i18n="jump_contrib">🤝 مساهمات (2)</a>
+    </nav>
+
     <div class="grid">
 
-      <div class="subgroup reveal">
+      <div class="subgroup subgroup-company reveal" id="company-projects">
         <h3 data-i18n="grp_company">🏢 مشاريع شركة ركن المجرة التجارية</h3>
         <span class="cnt" data-i18n="grp_company_cnt">3 مشاريع</span>
-        <div class="line"></div>
       </div>
 
-      <div class="card reveal">
+      <div class="card reveal" id="project-casedesk">
         <div class="top">
           <div class="icon"><img src="assets/casedesk/icon.png" alt="CaseDesk icon"></div>
           <div><h3>CaseDesk</h3><div class="sub" data-i18n="casedesk_sub">نظام إدارة بلاغات الدعم الفني — Flutter Desktop</div></div>
@@ -281,10 +499,10 @@
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 6</div>
         </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Hive NoSQL</span><span class="tag">PHP REST API</span><span class="tag">fl_chart</span></div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Hive NoSQL</span><span class="tag" dir="ltr">MySQL / MariaDB</span><span class="tag" dir="ltr">PHP REST API</span><span class="tag" dir="ltr">Dio</span><span class="tag" dir="ltr">Offline-First Sync</span><span class="tag" dir="ltr">fl_chart</span><span class="tag" dir="ltr">PDF / Excel Reports</span></div>
       </div>
 
-      <div class="card reveal">
+      <div class="card reveal" id="project-ratil">
         <div class="top">
           <div class="icon"><img src="assets/ratilconvert/icon.png" alt="RatilConvert icon"></div>
           <div><h3>RatilConvert</h3><div class="sub" data-i18n="ratil_sub">ترحيل بيانات Retail Pro → Odoo ERP</div></div>
@@ -296,10 +514,10 @@
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 3</div>
         </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart Isolates</span><span class="tag">Excel Engine</span><span class="tag">Odoo ERP</span></div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Dart Isolates</span><span class="tag" dir="ltr">Excel Processing</span><span class="tag" dir="ltr">Data Cleansing</span><span class="tag" dir="ltr">ETL / Data Migration</span><span class="tag" dir="ltr">Retail Pro → Odoo ERP</span></div>
       </div>
 
-      <div class="card reveal">
+      <div class="card reveal" id="project-itsc">
         <div class="top">
           <div class="icon"><img src="assets/itsoftware/icon.png" alt="IT Software Center icon"></div>
           <div><h3>IT Software Center</h3><div class="sub" data-i18n="itsc_sub">منصة توزيع برامج داخلية للشركات</div></div>
@@ -311,16 +529,406 @@
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 2</div>
         </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Provider</span><span class="tag">Dio</span><span class="tag">REST API</span></div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Provider</span><span class="tag" dir="ltr">Dio Downloads</span><span class="tag" dir="ltr">PHP REST API</span><span class="tag" dir="ltr">MySQL</span><span class="tag" dir="ltr">SharedPreferences</span><span class="tag" dir="ltr">Material 3</span></div>
       </div>
 
-      <div class="subgroup reveal">
-        <h3 data-i18n="grp_personal">👤 مشاريع شخصية — منشورة على GitHub</h3>
-        <span class="cnt" data-i18n="grp_personal_cnt">9 مشاريع</span>
-        <div class="line"></div>
+
+
+      <!-- ENTERPRISE NETWORKS START (generated) -->
+      <div class="subgroup subgroup-enterprise" id="enterprise-networks" lang="ar" dir="rtl"><h3>🏢 شبكات الشركات — سيناريوهات عملية</h3><span class="cnt">13 مشروع شبكة</span></div>
+
+      <aside class="project-note ai-workflow-note network-ai-note reveal">
+        <strong data-i18n="enterprise_ai_title">🤖 تم إنشاء بعضها بمساعدة الذكاء الاصطناعي</strong>
+        <p data-i18n="enterprise_ai_desc">تم تصميم وإنشاء بعض سيناريوهات شبكات الشركات وملفات التهيئة التوضيحية التالية بمساعدة أدوات الذكاء الاصطناعي لمحاكاة بيئات عمل واقعية، وليست أعمالًا منفذة لعملاء فعليين؛ بينما أُعيد بناء مختبر الشبكة الجامعية (OSPF وVLANs) من تصميمي الشخصي.</p>
+      </aside>
+      <article class="card network-card enterprise-card" data-network-count="220" data-network-display-number="1" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-12" aria-labelledby="enterprise-title-12">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>1</div><div><h3 id="enterprise-title-12">مزود دعم تقني: مكتب خدمة وعميلان معزولان</h3><div class="sub">مزود خدمات تقنية وعميلان</div></div></div>
+        <p>خدمة العملاء تستقبل البلاغات؛ فريق IT يصل لمواقع العميلين عبر أنفاق منفصلة، ولا يستطيع عميل الوصول إلى الآخر.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 13 هواتف شبكة · 🖨️ 6 طابعات · 📹 6 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e12-msp/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — مزود دعم تقني: مكتب خدمة وعميلان معزولان" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e12-msp/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — مزود دعم تقني: مكتب خدمة وعميلان معزولان&quot;}]' width="8000" height="5200"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>220 جهازًا · 33 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> ثلاث خطط عناوين، فصل العملاء، بوابة HTTPS تجريبية عامة، وتسليم حسابات وأصول وتغيير لكل عميل. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e12-msp/commands-guide.txt" data-network-open="e12-msp">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e12-msp.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e12-msp/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e12-msp/README.md" data-network-document="implementation" data-project="e12-msp" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e12-msp/SOURCES.md" data-network-document="sources" data-project="e12-msp" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e12-msp/RUNBOOK.md" data-network-document="operations" data-project="e12-msp" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="199" data-network-display-number="2" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-11" aria-labelledby="enterprise-title-11">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>2</div><div><h3 id="enterprise-title-11">مكتب محاماة: ملفات قضايا وسرية الموارد البشرية</h3><div class="sub">شراكة محاماة ومكتب ملفات</div></div></div>
+        <p>فريق القضايا يستعمل الملفات المشتركة؛ الرواتب وملفات HR لها مشاركات مصادق عليها مستقلة، والاستقبال لا يدير الخوادم.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 10 هواتف شبكة · 🖨️ 4 طابعات · 📹 4 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e11-legal/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — مكتب محاماة: ملفات قضايا وسرية الموارد البشرية" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e11-legal/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — مكتب محاماة: ملفات قضايا وسرية الموارد البشرية&quot;}]' width="8000" height="5200"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>199 جهازًا · 24 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> فصل الشبكة لا يعوّض صلاحيات الملفات: اختبر رفض مستخدم المالية لمشاركة HR حتى عند وصول TCP/445. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e11-legal/commands-guide.txt" data-network-open="e11-legal">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e11-legal.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e11-legal/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e11-legal/README.md" data-network-document="implementation" data-project="e11-legal" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e11-legal/SOURCES.md" data-network-document="sources" data-project="e11-legal" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e11-legal/RUNBOOK.md" data-network-document="operations" data-project="e11-legal" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="188" data-network-display-number="3" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-10" aria-labelledby="enterprise-title-10">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>3</div><div><h3 id="enterprise-title-10">شركة إقليمية: مقر وفرعان وتسليم تشغيلي</h3><div class="sub">شركة مقاولات ومقر وفرعان</div></div></div>
+        <p>توحيد خطة العناوين وربط مقر وفرعين، مع خدمات مشتركة وسجلات مركزية، واستمرار DHCP المحلي عند سقوط النفق.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 13 هواتف شبكة · 🖨️ 6 طابعات · 📹 6 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e10-regional/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — شركة إقليمية: مقر وفرعان وتسليم تشغيلي" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e10-regional/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — شركة إقليمية: مقر وفرعان وتسليم تشغيلي&quot;}]' width="8000" height="5200"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>188 جهازًا · 34 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> أجهزة المواقع موصولة فعلًا مع حصر منافذ وسعات، اختبارات انقطاع VPN، إدارة تغيير وخطة تصدير واسترجاع وفجوات التوافر. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e10-regional/commands-guide.txt" data-network-open="e10-regional">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e10-regional.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e10-regional/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e10-regional/README.md" data-network-document="implementation" data-project="e10-regional" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e10-regional/SOURCES.md" data-network-document="sources" data-project="e10-regional" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e10-regional/RUNBOOK.md" data-network-document="operations" data-project="e10-regional" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="159" data-network-display-number="4" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-09" aria-labelledby="enterprise-title-9">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>4</div><div><h3 id="enterprise-title-9">شركة خدمات رقمية: DMZ ونشر آمن محدود</h3><div class="sub">تجارة إلكترونية وخدمة عملاء</div></div></div>
+        <p>خدمة ويب واحدة منشورة للعميل الخارجي، وخدمات الشركة تبقى داخلية؛ الاختراق المفترض للـDMZ لا يمنح الوصول للملفات.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 10 هواتف شبكة · 🖨️ 4 طابعات · 📹 4 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e09-dmz/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — شركة خدمات رقمية: DMZ ونشر آمن محدود" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e09-dmz/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — شركة خدمات رقمية: DMZ ونشر آمن محدود&quot;}]' width="5600" height="4000"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>159 جهازًا · 26 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> عميل خارجي داخل مزوّد المحاكاة، DNAT لـ443 فقط، Split DNS وTLS ذاتي التوقيع للتدريب. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e09-dmz/commands-guide.txt" data-network-open="e09-dmz">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e09-dmz.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e09-dmz/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e09-dmz/README.md" data-network-document="implementation" data-project="e09-dmz" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e09-dmz/SOURCES.md" data-network-document="sources" data-project="e09-dmz" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e09-dmz/RUNBOOK.md" data-network-document="operations" data-project="e09-dmz" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="143" data-network-display-number="5" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-08" aria-labelledby="enterprise-title-8">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>5</div><div><h3 id="enterprise-title-8">مصنع: فصل IT وOT وصيانة مضبوطة</h3><div class="sub">مصنع وإدارة وصيانة OT</div></div></div>
+        <p>قراءة بيانات تشغيل من منطقة OT عبر جامع محدد، مع منع مستخدمي المكتب والضيوف من TCP/502 وعدم منح OT خروجًا عامًا.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 10 هواتف شبكة · 🖨️ 4 طابعات · 📹 4 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e08-factory/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — مصنع: فصل IT وOT وصيانة مضبوطة" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e08-factory/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — مصنع: فصل IT وOT وصيانة مضبوطة&quot;}]' width="5600" height="4000"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>143 جهازًا · 27 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> خادم Modbus/TCP تجريبي للقراءة فقط، جامع قراءة فعلي، ومحطة صيانة مستقلة؛ لا ربط مباشر لشبكة المصنع بالإِنترنت. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span><span class="tag" dir="ltr" data-no-translate>IT / OT</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e08-factory/commands-guide.txt" data-network-open="e08-factory">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e08-factory.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e08-factory/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e08-factory/README.md" data-network-document="implementation" data-project="e08-factory" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e08-factory/SOURCES.md" data-network-document="sources" data-project="e08-factory" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e08-factory/RUNBOOK.md" data-network-document="operations" data-project="e08-factory" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="127" data-network-display-number="6" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-07" aria-labelledby="enterprise-title-7">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>6</div><div><h3 id="enterprise-title-7">مركز اتصال: فصل الصوت واختبار المكالمات</h3><div class="sub">مركز خدمة عملاء وفرق ومشرفين</div></div></div>
+        <p>موظفو الدعم يحتاجون التطبيق ومقاسم VoIP داخلية، دون نشر SIP للإِنترنت أو الخلط بين تسجيل الهاتف وحركة الصوت.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 10 هواتف شبكة · 🖨️ 4 طابعات · 📹 4 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e07-call-center/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — مركز اتصال: فصل الصوت واختبار المكالمات" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e07-call-center/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — مركز اتصال: فصل الصوت واختبار المكالمات&quot;}]' width="5600" height="4000"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>127 جهازًا · 25 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> Asterisk/PJSIP وعميل SIPp فعليان؛ فصل اختبارات SIP وRTP عن Ping، مع حسابات محلية غير منشورة. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e07-call-center/commands-guide.txt" data-network-open="e07-call-center">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e07-call-center.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e07-call-center/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e07-call-center/README.md" data-network-document="implementation" data-project="e07-call-center" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e07-call-center/SOURCES.md" data-network-document="sources" data-project="e07-call-center" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e07-call-center/RUNBOOK.md" data-network-document="operations" data-project="e07-call-center" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="106" data-network-display-number="7" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-06" aria-labelledby="enterprise-title-6">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>7</div><div><h3 id="enterprise-title-6">فندق صغير: الضيوف والتشغيل والإدارة</h3><div class="sub">فندق واستقبال وحجوزات وخدمات</div></div></div>
+        <p>النزلاء يحتاجون خروجًا تجريبيًا دون الوصول للاستقبال أو السجلات أو ملحقات المبنى؛ التشغيل منفصل عن الإدارة.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 7 هواتف شبكة · 🖨️ 2 طابعات · 📹 2 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e06-hotel/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — فندق صغير: الضيوف والتشغيل والإدارة" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e06-hotel/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — فندق صغير: الضيوف والتشغيل والإدارة&quot;}]' width="5600" height="4000"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>106 جهازًا · 18 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> عميل Linux داخل شبكة الضيوف لاختبار HTTP فعلي، مع ملف HotSpot اختياري منفصل عن سياسة العزل الأساسية. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e06-hotel/commands-guide.txt" data-network-open="e06-hotel">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e06-hotel.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e06-hotel/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e06-hotel/README.md" data-network-document="implementation" data-project="e06-hotel" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e06-hotel/SOURCES.md" data-network-document="sources" data-project="e06-hotel" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e06-hotel/RUNBOOK.md" data-network-document="operations" data-project="e06-hotel" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="99" data-network-display-number="8" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-05" aria-labelledby="enterprise-title-5">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>8</div><div><h3 id="enterprise-title-5">مجموعة عيادات: فصل الأجهزة والبيانات</h3><div class="sub">عيادات واستقبال ومختبر</div></div></div>
+        <p>الاستقبال والأجهزة الطبية والضيوف مناطق مختلفة؛ الوصول المسموح لخدمة HTTPS فقط مع إدارة تقنية محصورة.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 10 هواتف شبكة · 🖨️ 4 طابعات · 📹 4 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e05-clinics/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — مجموعة عيادات: فصل الأجهزة والبيانات" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e05-clinics/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — مجموعة عيادات: فصل الأجهزة والبيانات&quot;}]' width="5600" height="4000"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>99 جهازًا · 24 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> مصفوفة وصول بحسب الوظيفة، وحالات منع من شبكة الضيوف والأجهزة إلى الإدارة، وسجل تغيير قابل للمراجعة. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e05-clinics/commands-guide.txt" data-network-open="e05-clinics">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e05-clinics.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e05-clinics/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e05-clinics/README.md" data-network-document="implementation" data-project="e05-clinics" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e05-clinics/SOURCES.md" data-network-document="sources" data-project="e05-clinics" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e05-clinics/RUNBOOK.md" data-network-document="operations" data-project="e05-clinics" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="88" data-network-display-number="9" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-04" aria-labelledby="enterprise-title-4">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>9</div><div><h3 id="enterprise-title-4">شركة توزيع: مكتب ومخزن وشبكة جرد</h3><div class="sub">موزع جملة ومخزن وشحن</div></div></div>
+        <p>ماسحات جرد بالمخزن تحتاج خدمة المخزون فقط، مع ملفات للحسابات وتجميع سجلات الشبكة في المقر.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 10 هواتف شبكة · 🖨️ 5 طابعات · 📹 4 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e04-warehouse/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — شركة توزيع: مكتب ومخزن وشبكة جرد" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e04-warehouse/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — شركة توزيع: مكتب ومخزن وشبكة جرد&quot;}]' width="5600" height="4000"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>88 جهازًا · 25 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> مراقبة Linux فعلية بـPrometheus، Syslog مركزي، وفصل أجهزة الجرد وملحقات الموقع. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e04-warehouse/commands-guide.txt" data-network-open="e04-warehouse">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e04-warehouse.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e04-warehouse/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e04-warehouse/README.md" data-network-document="implementation" data-project="e04-warehouse" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e04-warehouse/SOURCES.md" data-network-document="sources" data-project="e04-warehouse" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e04-warehouse/RUNBOOK.md" data-network-document="operations" data-project="e04-warehouse" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="75" data-network-display-number="10" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-03" aria-labelledby="enterprise-title-3">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>10</div><div><h3 id="enterprise-title-3">متجر ومقر: عزل نقاط البيع وربط الفرع</h3><div class="sub">شركة تجزئة ومقر ومتجر</div></div></div>
+        <p>المبيعات في الفرع تصل إلى خدمة داخلية محددة عبر VPN، ولا تصل إلى الإدارة أو أجهزة الضيوف.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 10 هواتف شبكة · 🖨️ 4 طابعات · 📹 4 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e03-retail/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — متجر ومقر: عزل نقاط البيع وربط الفرع" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e03-retail/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — متجر ومقر: عزل نقاط البيع وربط الفرع&quot;}]' width="4000" height="3400"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>75 جهازًا · 23 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> شبكة POS منفصلة، DHCP محلي بكل موقع، ونفق WireGuard بمفاتيح ينشئها المشغّل محليًا. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>WireGuard</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e03-retail/commands-guide.txt" data-network-open="e03-retail">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e03-retail.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e03-retail/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e03-retail/README.md" data-network-document="implementation" data-project="e03-retail" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e03-retail/SOURCES.md" data-network-document="sources" data-project="e03-retail" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e03-retail/RUNBOOK.md" data-network-document="operations" data-project="e03-retail" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="59" data-network-display-number="11" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-02" aria-labelledby="enterprise-title-2">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>11</div><div><h3 id="enterprise-title-2">مبنى مكاتب: طوابق وأقسام منفصلة</h3><div class="sub">استوديو هندسي بثلاثة طوابق</div></div></div>
+        <p>مكاتب موزعة على الطوابق، مع فصل الإدارة والحسابات والضيوف والوصول إلى خدمة داخلية مشتركة.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 7 هواتف شبكة · 🖨️ 2 طابعات · 📹 3 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e02-multi-floor/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — مبنى مكاتب: طوابق وأقسام منفصلة" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e02-multi-floor/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — مبنى مكاتب: طوابق وأقسام منفصلة&quot;}]' width="4000" height="3400"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>59 جهازًا · 17 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> خدمة HTTPS فعلية ومحطة Linux للدعم؛ تخصيص منافذ Access وTrunk موثّق، مع مخطط توسعة للطوابق. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e02-multi-floor/commands-guide.txt" data-network-open="e02-multi-floor">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e02-multi-floor.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e02-multi-floor/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e02-multi-floor/README.md" data-network-document="implementation" data-project="e02-multi-floor" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e02-multi-floor/SOURCES.md" data-network-document="sources" data-project="e02-multi-floor" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e02-multi-floor/RUNBOOK.md" data-network-document="operations" data-project="e02-multi-floor" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="46" data-network-display-number="12" data-network-platform="gns3" data-network-kind="business" data-network-language lang="ar" dir="rtl" id="enterprise-01" aria-labelledby="enterprise-title-1">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>12</div><div><h3 id="enterprise-title-1">شركة خدمات: شبكة مكتب قابلة للتسليم</h3><div class="sub">استشارات مهنية</div></div></div>
+        <p>مكتب ناشئ يحتاج ملفات مشتركة، توزيع عناوين، إنترنت تجريبي، وشبكة ضيوف دون كشف إدارة الأجهزة.</p>
+        <div class="network-role-badges"><span class="tag">المالية</span><span class="tag">المحاسبة</span><span class="tag">الموارد البشرية</span><span class="tag">الإدارة التنفيذية</span><span class="tag">تقنية المعلومات</span><span class="tag">خدمة العملاء</span></div>
+        <p class="network-equipment-summary">☎️ 7 هواتف شبكة · 🖨️ 2 طابعات · 📹 2 كاميرات · 1 NVR</p>
+        <p class="sub">الهواتف والطابعات موزعة داخل المكاتب ومتّصلة بمنافذ فعلية؛ الكاميرات وNVR في شبكة CCTV منفصلة.</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e01-office/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — شركة خدمات: شبكة مكتب قابلة للتسليم" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e01-office/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — شركة خدمات: شبكة مكتب قابلة للتسليم&quot;}]' width="4000" height="3400"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>46 جهازًا · 16 Linux</span><span>إعدادات جاهزة · القبول التشغيلي غير مثبت</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> بنية كاملة من البداية: راوتر حدودي مستقل، Firewall، Core، Access وخادم DNS/NTP/SMB، لا سويتش وحاسوبان فقط. هواتف موزعة داخل أقسام المكتب وطابعتان على الأقل وكاميرات مداخل وممرات بكل موقع، مع NVR تجريبي في المقر.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>Firewall</span><span class="tag" dir="ltr" data-no-translate>Core / Access</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e01-office/commands-guide.txt" data-network-open="e01-office">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e01-office.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e01-office/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e01-office/README.md" data-network-document="implementation" data-project="e01-office" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e01-office/SOURCES.md" data-network-document="sources" data-project="e01-office" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e01-office/RUNBOOK.md" data-network-document="operations" data-project="e01-office" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <article class="card network-card enterprise-card" data-network-count="12" data-network-display-number="13" data-network-platform="gns3" data-network-kind="campus-ospf" data-network-language lang="ar" dir="rtl" id="enterprise-13" aria-labelledby="enterprise-title-13">
+        <div class="top"><div class="icon network-step" aria-hidden="true" data-no-translate>13</div><div><h3 id="enterprise-title-13">ربط مبنيين — VLANs وOSPF داخل GNS3</h3><div class="sub">إعادة تنفيذ شبكة المستخدم كاملة — MikroTik CHR وVPCS</div></div></div>
+        <p>راوتران وسويتشان وثمانية حواسيب داخل GNS3، بنفس توزيع الصورة: VLANs 10 و20 في المبنى A، و30 و40 في المبنى B، وOSPF بين الراوترين على 192.168.50.0/24.</p>
+        <div class="network-role-badges"><span class="tag">CCNA</span><span class="tag">HR</span></div>
+        <p class="network-equipment-summary">راوتران · سويتشان · ثمانية حواسيب · أربع VLANs</p>
+        <div class="card-slider network-gallery"><button type="button" class="card-slider-btn card-slider-prev" aria-label="الصورة السابقة" hidden>❯</button><img src="assets/network-e13-campus-ospf/shot1.png" alt="لقطة فعلية من GNS3 — أجهزة متوقفة — ربط مبنيين — VLANs وOSPF داخل GNS3" class="card-slider-img" loading="lazy" data-shots='[{&quot;src&quot;: &quot;assets/network-e13-campus-ospf/shot1.png&quot;, &quot;alt&quot;: &quot;لقطة فعلية من GNS3 — أجهزة متوقفة — ربط مبنيين — VLANs وOSPF داخل GNS3&quot;}]' width="2400" height="1800"><button type="button" class="card-slider-btn card-slider-next" aria-label="الصورة التالية" hidden>❮</button><div class="card-slider-counter" dir="ltr" hidden>1 / 1</div></div>
+        <p class="network-image-note">لقطة فعلية من GNS3 والأجهزة متوقفة؛ فتح المخطط لا يثبت نجاح الاختبارات. انقر للتكبير.</p>
+        <div class="network-meta"><span>12 جهازًا · 4 CHR / 8 VPCS</span><span>نجح 157 فحصًا أساسيًا · القبول الشامل غير مكتمل</span></div>
+        <p class="network-delta"><strong>المهارة العملية:</strong> تنفيذ فعلي داخل GNS3 بدل الاكتفاء بإرفاق ملف Packet Tracer، مع إعدادات RouterOS 7 المكافئة وخطة ربط واختبارات موثقة.</p>
+        <div class="tags"><span class="tag" dir="ltr" data-no-translate>GNS3</span><span class="tag" dir="ltr" data-no-translate>RouterOS 7</span><span class="tag" dir="ltr" data-no-translate>VPCS</span><span class="tag" dir="ltr" data-no-translate>802.1Q</span><span class="tag" dir="ltr" data-no-translate>VLSM</span><span class="tag" dir="ltr" data-no-translate>OSPFv2 Area 0</span></div>
+        <div class="network-actions"><a class="btn btn-p" href="assets/network-e13-campus-ospf/commands-guide.txt" data-network-open="e13-campus-ospf">التصميم والصلاحيات والأوامر</a><a class="btn btn-o" href="assets/enterprise-networks/e13-campus-ospf.zip" download>تحميل مشروع GNS3</a></div>
+        <div class="network-media-links"><a class="link" href="assets/network-e13-campus-ospf/shot1.png" target="_blank" rel="noopener">فتح الصورة الأصلية</a><a class="link" href="assets/network-e13-campus-ospf/README.md" data-network-document="implementation" data-project="e13-campus-ospf" target="_blank" rel="noopener">دليل التنفيذ</a><a class="link" href="assets/network-e13-campus-ospf/SOURCES.md" data-network-document="sources" data-project="e13-campus-ospf" target="_blank" rel="noopener">المراجع وقرارات التصميم</a><a class="link" href="assets/network-e13-campus-ospf/RUNBOOK.md" data-network-document="operations" data-project="e13-campus-ospf" target="_blank" rel="noopener">التشخيص والتسليم</a></div>
+      </article>
+      <!-- ENTERPRISE NETWORKS END -->
+
+
+
+
+
+
+
+
+
+
+
+
+      <div class="subgroup subgroup-personal reveal" id="personal-projects">
+        <h3 data-i18n="grp_personal">👤 مشاريع شخصية مفتوحة المصدر</h3>
+        <span class="cnt" data-i18n="grp_personal_cnt">21 مشروعاً</span>
       </div>
 
-      <div class="card reveal">
+      <!-- لوحة — Lawha -->
+      <div class="card reveal" id="project-lawha">
+        <div class="top">
+          <div class="icon" aria-hidden="true">🎨</div>
+          <div><h3>لوحة — Lawha</h3><div class="sub" data-i18n="lawha_sub">مصمم واجهات Flutter بصري مع تكامل الذكاء الاصطناعي</div></div>
+        </div>
+        <p data-i18n="lawha_desc">بيئة تصميم مرئية متعددة المنصات لبناء واجهات Flutter بالسحب والإفلات، مع لوحة تفاعلية وشجرة عناصر ومعاينة تكيفية، وتوليد مشاريع Flutter كاملة قابلة للتشغيل. تتكامل مع مساعدي الذكاء الاصطناعي عبر خادم MCP، وتدعم العربية والإنجليزية واتجاهي RTL/LTR.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق" hidden>❯</button>
+          <img src="assets/lawha/shot1.png" alt="لوحة — Lawha — screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/lawha/shot1.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي" hidden>❮</button>
+          <div class="card-slider-counter">1 / 1</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Visual UI Design</span><span class="tag" dir="ltr">Code Generation</span><span class="tag" dir="ltr">AST Transformation</span><span class="tag" dir="ltr">MCP Server</span><span class="tag" dir="ltr">Python Bridge</span><span class="tag" dir="ltr">Responsive UI</span><span class="tag" dir="ltr">JSON Schemas</span></div>
+        <span class="sub" data-i18n="open_source_label">مشروع مفتوح المصدر</span>
+      </div>
+
+      <!-- رتّب — Rattib Desktop -->
+      <div class="card reveal" id="project-rattib-desktop">
+        <div class="top">
+          <div class="icon" aria-hidden="true">⌨️</div>
+          <div><h3>رتّب — Rattib Desktop</h3><div class="sub" data-i18n="rattib-desktop_sub">إدارة أدوات سطر الأوامر بطرفية تفاعلية حقيقية</div></div>
+        </div>
+        <p data-i18n="rattib-desktop_desc">مدير مكتبي لأدوات سطر الأوامر مبني باستخدام Electron وReact وTypeScript، يجمع التثبيت والتشغيل والتحديث مع طرفية PTY تفاعلية عبر node-pty وxterm.js. يتضمن معالجة مقروءة للنصوص العربية، وعزلًا أمنيًا للواجهة وموافقة صريحة قبل التنفيذ، ويدعم Linux وmacOS وWindows وWSL.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق" hidden>❯</button>
+          <img src="assets/rattib-desktop/shot1.png" alt="رتّب — Rattib Desktop — screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/rattib-desktop/shot1.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي" hidden>❮</button>
+          <div class="card-slider-counter">1 / 1</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Electron</span><span class="tag" dir="ltr">React</span><span class="tag" dir="ltr">TypeScript</span><span class="tag" dir="ltr">Node.js</span><span class="tag" dir="ltr">node-pty</span><span class="tag" dir="ltr">xterm.js</span><span class="tag" dir="ltr">Secure IPC</span><span class="tag" dir="ltr">Renderer Sandboxing</span><span class="tag" dir="ltr">Arabic BiDi</span><span class="tag" dir="ltr">CI/CD</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/Rattib-Desktop" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 1. Mizan (ميزان) -->
+      <div class="card reveal" id="project-mizan">
+        <div class="top">
+          <div class="icon"><img src="assets/mizan/icon.png" alt="Mizan icon"></div>
+          <div><h3>ميزان — Mizan</h3><div class="sub" data-i18n="mizan_sub">مقارنة جودة الفيديو بكسل ببكسل وكشف الدقة الوهمية — Flutter</div></div>
+        </div>
+        <p data-i18n="mizan_desc">تطبيق هندسي مفتوح المصدر ومتعدد المنصات لمقارنة جودة الفيديو بكسل ببكسل رياضياً، وكشف الدقة الوهمية والرفع المصطنع (Upscaling Detection) والإطارات المكررة عبر فحص الإطارات الحقيقية بعد فك الترميز بخوارزميات معالجة الصور الرقمية، مع خصوصية تامة 100% دون اتصال بالإنترنت.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/mizan/shot1.png" alt="Mizan screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/mizan/shot1.png","assets/mizan/shot2.png","assets/mizan/shot3.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 3</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">FFmpeg / FFprobe</span><span class="tag" dir="ltr">Image Processing</span><span class="tag" dir="ltr">SSIM / PSNR</span><span class="tag" dir="ltr">Upscaling Detection</span><span class="tag" dir="ltr">Dart Isolates</span><span class="tag" dir="ltr">Binary Parsing</span><span class="tag" dir="ltr">GitHub Actions</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/mizan" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 2. Baddil (بدّل) -->
+      <div class="card reveal" id="project-baddil">
+        <div class="top">
+          <div class="icon"><img src="assets/baddil/icon.png" alt="Baddil icon"></div>
+          <div><h3>بدّل — Baddil</h3><div class="sub" data-i18n="baddil_sub">تعديل بصمة الملفات والـ Metadata محلياً — Flutter</div></div>
+        </div>
+        <p data-i18n="baddil_desc">أداة خصوصية وأمان متقدمة لمعالجة الصور والفيديوهات محلياً، تتيح تعديل بصمات الملفات (SHA-256 و MD5) وتطهير بيانات EXIF و XMP و C2PA دون أي فقدان للجودة أو إعادة ضغط عبر خوارزميات تحليل ثنائي صرفة ومعالجة متوازية (Dart Isolates).</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/baddil/shot1.png" alt="Baddil screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/baddil/shot1.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 1</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Binary Parsing</span><span class="tag" dir="ltr">SHA-256 / MD5</span><span class="tag" dir="ltr">EXIF / XMP / C2PA</span><span class="tag" dir="ltr">CRC-32</span><span class="tag" dir="ltr">Dart Isolates</span><span class="tag" dir="ltr">Web Workers</span><span class="tag" dir="ltr">Lossless Processing</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/baddil" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 3. Sirb (سِرب) -->
+      <div class="card reveal" id="project-sirb">
+        <div class="top">
+          <div class="icon"><img src="assets/sirb/icon.png" alt="Sirb icon"></div>
+          <div><h3>سِرب — Sirb</h3><div class="sub" data-i18n="sirb_sub">متصفح ويب مكتبي عالي الأداء — Flutter + Chromium (CEF)</div></div>
+        </div>
+        <p data-i18n="sirb_desc">متصفح ويب مكتبي يجمع بين واجهة Flutter الحديثة ومحرك Chromium (CEF / C++20)، مصمم لتصفح الفيديو وإدارة عشرات التبويبات بكفاءة عبر نظام إسبات ذكي (LRU) وتحكم مباشر بموارد النظام والمعالج (Dart FFI) وحجب متقدم للإعلانات.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/sirb/shot1.png" alt="Sirb screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/sirb/shot1.png","assets/sirb/shot2.png","assets/sirb/shot3.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 3</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Chromium CEF</span><span class="tag" dir="ltr">C++20</span><span class="tag" dir="ltr">Dart FFI</span><span class="tag" dir="ltr">SQLite / WAL</span><span class="tag" dir="ltr">LRU Tab Hibernation</span><span class="tag" dir="ltr">cgroups v2</span><span class="tag" dir="ltr">CMake</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/sirb" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 4. Atyaf (أطياف) -->
+      <div class="card reveal" id="project-atyaf">
+        <div class="top">
+          <div class="icon"><img src="assets/atyaf/icon.png" alt="Atyaf icon"></div>
+          <div><h3>أطياف — Atyaf</h3><div class="sub" data-i18n="atyaf_sub">مدير الحسابات والملفات الشخصية للتطبيقات على لينكس — Flutter Desktop</div></div>
+        </div>
+        <p data-i18n="atyaf_desc">تطبيق مكتبي لنظام لينكس لإدارة وتشغيل حسابات وملفات شخصية متعددة ومستقلة لأي برنامج، مع عزل كامل لمعايير XDG (التكوين والتخزين المؤقت)، ومشرف عمليات غير متزامن لتتبع دورة الحياة والمخرجات وتفادي تصادم PIDs، وتوليد اختصارات سطح المكتب (.desktop) واستيراد البرامج المحمولة مع حماية من Zip Slip.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/atyaf/shot1.png" alt="Atyaf screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/atyaf/shot1.png","assets/atyaf/shot2.png","assets/atyaf/shot3.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 3</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">SQLite / WAL</span><span class="tag" dir="ltr">XDG Isolation</span><span class="tag" dir="ltr">Process Supervision</span><span class="tag" dir="ltr">Python / GTK3</span><span class="tag" dir="ltr">POSIX Signals</span><span class="tag" dir="ltr">Safe Archive Import</span><span class="tag" dir="ltr">Atomic Rollback</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/atyaf" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 5. Ramzi (رمزي) -->
+      <div class="card reveal" id="project-ramzi">
+        <div class="top">
+          <div class="icon"><img src="assets/ramzi/icon.png" alt="Ramzi icon"></div>
+          <div><h3>رمزي — Ramzi</h3><div class="sub" data-i18n="ramzi_sub">محاكي ومصدّر أيقونات التطبيقات — Flutter Desktop & Web</div></div>
+        </div>
+        <p data-i18n="ramzi_desc">أداة إنتاجية احترافية لمعاينة أيقونات التطبيقات وتوليد أصولها لـ 11 منصة ومحرك ألعاب (iOS, Android, Windows, macOS, Linux, Godot, Unity, Unreal) محلياً وبضغطة زر، مع ضبط مستقل للحجم والموضع والخلفية لكل منصة ودعم كامل للعمل دون إنترنت.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/ramzi/shot1.png" alt="Ramzi screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/ramzi/shot1.png","assets/ramzi/shot2.png","assets/ramzi/shot3.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 3</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Provider</span><span class="tag" dir="ltr">Image Processing</span><span class="tag" dir="ltr">Icon Asset Generation</span><span class="tag" dir="ltr">ICO / ICNS</span><span class="tag" dir="ltr">Adaptive Icons</span><span class="tag" dir="ltr">Modular Exporters</span><span class="tag" dir="ltr">Offline-First</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/ramzi" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 6. Ameen (أمين) -->
+      <div class="card reveal" id="project-ameen">
+        <div class="top">
+          <div class="icon"><img src="assets/ameen/icon.png" alt="Ameen icon"></div>
+          <div><h3>أمين — Ameen</h3><div class="sub" data-i18n="ameen_sub">إدارة وتتبع أدوات الطرفية وبرمجيات (curl | sh) — Flutter Desktop</div></div>
+        </div>
+        <p data-i18n="ameen_desc">تطبيق مكتبي مفتوح المصدر لإدارة وتتبع الأدوات البرمجية المثبتة عبر نصوص التثبيت المباشرة (curl | sh)، يتضمن معالج فحص أمني مسبق للنصوص، وكشف الحزم المستقلة، وتتبع التحديثات التلقائية من السجلات الرسمية مع إمكانية الإلغاء الآمن والنظيف واسترجاع ملفات الصدفة (.bashrc / .zshrc) بدقة.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/ameen/shot1.png" alt="Ameen screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/ameen/shot1.png","assets/ameen/shot2.png","assets/ameen/shot3.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 3</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Riverpod</span><span class="tag" dir="ltr">Dart Process API</span><span class="tag" dir="ltr">Shell Script Auditing</span><span class="tag" dir="ltr">CLI Lifecycle</span><span class="tag" dir="ltr">PATH / Shell Profiles</span><span class="tag" dir="ltr">System Tray</span><span class="tag" dir="ltr">Linux Packaging</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/ameen" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 4. Hawwil (حوّل) -->
+      <div class="card reveal" id="project-hawwil">
+        <div class="top">
+          <div class="icon"><img src="assets/hawwil/icon.png" alt="Hawwil icon"></div>
+          <div><h3>حوّل — Hawwil</h3><div class="sub" data-i18n="hawwil_sub">محول الوسائط (MP3 ⇄ MP4) ومحرر أغلفة ID3 — Flutter + FFmpeg</div></div>
+        </div>
+        <p data-i18n="hawwil_desc">تطبيق مفتوح المصدر متعدد المنصات للتحويل ثنائي الاتجاه بين الصوت (MP3) والفيديو (MP4) بنقاء صوتي تام، مزود بمحرر مستقل لفحص وتعديل وسوم ID3 وصور الأغلفة المدمجة دون إعادة ترميز، مع طابور معالجة دُفعية غير متزامن ودعم كامل لتوزيعات لينكس.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/hawwil/shot1.png" alt="Hawwil screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/hawwil/shot1.png","assets/hawwil/shot2.png","assets/hawwil/shot3.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 3</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">FFmpeg</span><span class="tag" dir="ltr">TagLib C/C++</span><span class="tag" dir="ltr">ID3 / Cover Art</span><span class="tag" dir="ltr">Stream Copy</span><span class="tag" dir="ltr">Batch Processing</span><span class="tag" dir="ltr">Linux Packaging</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/hawwil" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 5. Mirsad (مرصاد) -->
+      <div class="card reveal" id="project-mirsad">
+        <div class="top">
+          <div class="icon"><img src="assets/mirsad/icon.png" alt="Mirsad icon"></div>
+          <div><h3>مرصاد — Mirsad</h3><div class="sub" data-i18n="mirsad_sub">فاحص أمان وتحليل الملفات عبر 7 محركات عالمية — Flutter</div></div>
+        </div>
+        <p data-i18n="mirsad_desc">تطبيق دفاعي سيبراني متقدم ومفتوح المصدر لفحص وتحليل أمان الملفات عبر 7 محركات استخبارات أمنية عالمية متوازية (VirusTotal, ANY.RUN, Hybrid Analysis وغيرها) مع حماية صارمة للخصوصية عبر فحص البصمة الرقمية (Hash-First) محلياً قبل أي رفع، ودعم 49 لغة وحزم تثبيت لينكس.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/mirsad/shot1.png" alt="Mirsad screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/mirsad/shot1.png","assets/mirsad/shot2.png","assets/mirsad/shot3.png","assets/mirsad/shot4.png","assets/mirsad/shot5.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 5</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Provider</span><span class="tag" dir="ltr">REST APIs</span><span class="tag" dir="ltr">Threat Intelligence</span><span class="tag" dir="ltr">SHA-256 / SHA-1 / MD5</span><span class="tag" dir="ltr">Async Concurrency</span><span class="tag" dir="ltr">Clean Architecture</span><span class="tag" dir="ltr">Privacy-First</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/mirsad" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 6. Laqtat (لقطات) -->
+      <div class="card reveal" id="project-laqtat">
+        <div class="top">
+          <div class="icon"><img src="assets/laqtat/icon.png" alt="Laqtat icon"></div>
+          <div><h3>لقطات — Laqtat</h3><div class="sub" data-i18n="laqtat_sub">استخراج شبكة إطارات الفيديو 4×2 بدون إنترنت — Flutter</div></div>
+        </div>
+        <p data-i18n="laqtat_desc">تطبيق حديث ومفتوح المصدر يعمل محلياً بالكامل (Offline-First) دون أي تتبع، يستخرج تلقائياً 8 لقطات مميزة موزعة زمنياً عبر مقطع الفيديو ويدمجها في شبكة صور 4×2 فائقة الجمال وبدقة عالية للتصدير والمشاركة، مع دعم أكثر من 20 صيغة وسحب وإفلات وحزم لكافة توزيعات لينكس.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/laqtat/shot1.png" alt="Laqtat screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/laqtat/shot1.png","assets/laqtat/shot2.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 2</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">FFmpeg</span><span class="tag" dir="ltr">ImageMagick</span><span class="tag" dir="ltr">Dart image</span><span class="tag" dir="ltr">Frame Extraction</span><span class="tag" dir="ltr">Image Compositing</span><span class="tag" dir="ltr">Offline-First</span><span class="tag" dir="ltr">Linux Packaging</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/Laqtat" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 7. Haris Al-Muhtawa (حارس المحتوى) -->
+      <div class="card reveal" id="project-haris">
         <div class="top">
           <div class="icon"><img src="assets/haris-al-muhtawa/icon.png" alt="حارس المحتوى icon"></div>
           <div><h3>حارس المحتوى — Haris Al-Muhtawa</h3><div class="sub" data-i18n="haris_sub">إضافة متصفح لتصفية محتوى يوتيوب — TypeScript + WXT</div></div>
@@ -332,75 +940,29 @@
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 4</div>
         </div>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">WXT Framework</span><span class="tag">Manifest V3</span><span class="tag">Local-First</span></div>
+        <div class="tags"><span class="tag" dir="ltr">TypeScript</span><span class="tag" dir="ltr">WXT / Vite</span><span class="tag" dir="ltr">WebExtensions API</span><span class="tag" dir="ltr">Manifest V3 / MV2</span><span class="tag" dir="ltr">MutationObserver</span><span class="tag" dir="ltr">Service Workers</span><span class="tag" dir="ltr">Local-First Storage</span><span class="tag" dir="ltr">i18n / RTL</span></div>
         <a class="link" href="https://github.com/Hossam-Majrashi/haris-al-muhtawa" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
       </div>
 
-      <div class="card reveal">
+      <!-- 8. Tabaqat Studio (طبقات ستوديو) -->
+      <div class="card reveal" id="project-tabaqat">
         <div class="top">
-          <div class="icon"><img src="assets/miqyas/icon.png" alt="Miqyas icon"></div>
-          <div><h3>مقياس — Miqyas</h3><div class="sub" data-i18n="miqyas_sub">استوديو الأيقونات والمنطقة الآمنة وقوالب المتاجر — Flutter</div></div>
+          <div class="icon"><img src="assets/tabaqat_studio/icon.png" alt="Tabaqat Studio icon"></div>
+          <div><h3>طبقات ستوديو — Tabaqat Studio</h3><div class="sub" data-i18n="tabaqat_sub">استوديو تصميم رسومات 2D وتوليد أصول ألعاب مع خادم MCP — Flutter</div></div>
         </div>
-        <p data-i18n="miqyas_desc">استوديو تفاعلي شامل لضبط وتوسيط أيقونات التطبيقات بدقة داخل المنطقة الآمنة لجميع المنصات، مع محاكي حي للأجهزة لمعاينة الأيقونة وسط بيئات الأنظمة، وتوليد لقطات ترويجية احترافية لقوالب المتاجر دفعة واحدة.</p>
+        <p data-i18n="tabaqat_desc">تطبيق ديسكتوب عالي الأداء لتصميم الرسومات وتوليد أصول الألعاب ثنائية الأبعاد بنظام الطبقات، يتميز بدمج خادم ذكاء اصطناعي محلي (MCP) يتيح للوكلاء البرمجيين التحكم بمساحة العمل وتوليد الطبقات والأشكال لحظياً، مع دعم مساحات حرة فائقة الدقة (حتى 10K) وتصدير احترافي وحزم توزيع لكافة توزيعات لينكس.</p>
         <div class="card-slider">
           <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
-          <img src="assets/miqyas/shot1.png" alt="Miqyas screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/miqyas/shot1.png","assets/miqyas/shot2.png","assets/miqyas/shot3.png"]'>
-          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
-          <div class="card-slider-counter">1 / 3</div>
-        </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Device Mockup</span><span class="tag">Safe-Zone</span><span class="tag">Store Templates</span></div>
-        <a class="link" href="https://github.com/Hossam-Majrashi/miqyas" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="top">
-          <div class="icon"><img src="assets/mufarrigh/icon.png" alt="Mufarrigh icon"></div>
-          <div><h3>مُفرِّغ — Mufarrigh</h3><div class="sub" data-i18n="mufarrigh_sub">استخراج شيتات السبرايت وإزالة الخلفيات — Flutter</div></div>
-        </div>
-        <p data-i18n="mufarrigh_desc">أداة متقدمة لمطوري الألعاب والمصممين لمعالجة وقص شيتات السبرايت وعزل الخلفيات بمحرك Pure-Dart كامل، مع خوارزميات BFS Flood-Fill ومعالجة الفجوات وتنعيم الحواف بواجهة ثلاثية مرنة وتصدير دفعي فوري.</p>
-        <div class="card-slider">
-          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
-          <img src="assets/mufarrigh/shot1.png" alt="Mufarrigh screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/mufarrigh/shot1.png","assets/mufarrigh/shot2.png","assets/mufarrigh/shot3.png"]'>
-          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
-          <div class="card-slider-counter">1 / 3</div>
-        </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart Vision</span><span class="tag">BFS Flood-Fill</span><span class="tag">Adaptive UI</span></div>
-        <a class="link" href="https://github.com/Hossam-Majrashi/mufarrigh" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="top">
-          <div class="icon"><img src="assets/twopartcutter/icon.png" alt="TwoPart Cutter icon"></div>
-          <div><h3>TwoPart Cutter</h3><div class="sub" data-i18n="tpc_sub">تقسيم الفيديو — Electron.js + FFmpeg</div></div>
-        </div>
-        <p data-i18n="tpc_desc">تطبيق سطح مكتب حديث لتقسيم مقاطع الفيديو الطويلة إلى أجزاء محددة بجودة أصلية كاملة 100% دون إعادة ترميز عبر Stream Copy، مع كشف تلقائي لتسريع كرت الشاشة (GPU) وواجهة زجاجية عصرية لثلاثة أنظمة تشغيل.</p>
-        <div class="card-slider">
-          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
-          <img src="assets/twopartcutter/shot1.png" alt="TwoPart Cutter screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/twopartcutter/shot1.png","assets/twopartcutter/shot2.png","assets/twopartcutter/shot3.png","assets/twopartcutter/shot4.png"]'>
+          <img src="assets/tabaqat_studio/shot1.png" alt="Tabaqat Studio screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/tabaqat_studio/shot1.png","assets/tabaqat_studio/shot2.png","assets/tabaqat_studio/shot3.png","assets/tabaqat_studio/shot4.png"]'>
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 4</div>
         </div>
-        <div class="tags"><span class="tag">Electron.js</span><span class="tag">FFmpeg</span><span class="tag">Stream Copy</span><span class="tag">Cross-Platform</span></div>
-        <a class="link" href="https://github.com/Hossam-Majrashi/TwoPartCutter" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Riverpod</span><span class="tag" dir="ltr">MCP Server</span><span class="tag" dir="ltr">HTTP / JSON-RPC</span><span class="tag" dir="ltr">CustomPainter</span><span class="tag" dir="ltr">GLSL / Impeller</span><span class="tag" dir="ltr">Layer Compositing</span><span class="tag" dir="ltr">Undo / Redo</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/tabaqat_studio" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
       </div>
 
-      <div class="card reveal">
-        <div class="top">
-          <div class="icon"><img src="assets/typeshadow/icon.png" alt="TypeShadow icon"></div>
-          <div><h3>TypeShadow</h3><div class="sub" data-i18n="ts_sub">مدرب سرعة كتابة — Electron.js</div></div>
-        </div>
-        <p data-i18n="ts_desc">مدرب احترافي لسرعة الكتابة على الكيبورد يدعم اللغات من اليمين لليسار بالكامل، مع تتبع دقيق لمعدل الكلمات في الدقيقة (WPM) ونسبة الخطأ، وتوقف إجباري لتصحيح المسار وبناء الذاكرة العضلية عبر الأنظمة.</p>
-        <div class="card-slider">
-          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
-          <img src="assets/typeshadow/shot1.png" alt="TypeShadow screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/typeshadow/shot1.png","assets/typeshadow/shot2.png","assets/typeshadow/shot3.png","assets/typeshadow/shot4.png"]'>
-          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
-          <div class="card-slider-counter">1 / 4</div>
-        </div>
-        <div class="tags"><span class="tag">Electron.js</span><span class="tag">JavaScript</span><span class="tag">RTL Support</span><span class="tag">WPM Analytics</span></div>
-        <a class="link" href="https://github.com/Hossam-Majrashi/typeshadow" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
-      </div>
-
-      <div class="card reveal">
+      <!-- 9. NextUI Launcher -->
+      <div class="card reveal" id="project-nui">
         <div class="top">
           <div class="icon"><img src="assets/nextui/icon.png" alt="NextUI Launcher icon"></div>
           <div><h3>NextUI Launcher</h3><div class="sub" data-i18n="nui_sub">واجهة أندرويد — Kotlin + Jetpack Compose</div></div>
@@ -412,43 +974,63 @@
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 3</div>
         </div>
-        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Room DB</span><span class="tag">MVVM</span></div>
+        <div class="tags"><span class="tag" dir="ltr">Kotlin</span><span class="tag" dir="ltr">Jetpack Compose</span><span class="tag" dir="ltr">Coroutines / Flow</span><span class="tag" dir="ltr">Room Database</span><span class="tag" dir="ltr">MVVM</span><span class="tag" dir="ltr">Material 3</span><span class="tag" dir="ltr">Icon Caching</span></div>
         <a class="link" href="https://github.com/Hossam-Majrashi/NextUILauncher" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
       </div>
 
-      <div class="card reveal">
+      <!-- 10. Mufarrigh (مُفرِّغ) -->
+      <div class="card reveal" id="project-mufarrigh">
         <div class="top">
-          <div class="icon"><img src="assets/ratibi30/icon.png" alt="Ratibi 30 icon"></div>
-          <div><h3>Ratibi 30 — راتبي</h3><div class="sub" data-i18n="r30_sub">إدارة الراتب والميزانية — Flutter</div></div>
+          <div class="icon"><img src="assets/mufarrigh/icon.png" alt="Mufarrigh icon"></div>
+          <div><h3>مُفرِّغ — Mufarrigh</h3><div class="sub" data-i18n="mufarrigh_sub">استخراج شيتات السبرايت وإزالة الخلفيات — Flutter</div></div>
         </div>
-        <p data-i18n="r30_desc">تطبيق مالي شخصي Offline-First لإدارة الدخل والميزانية الشهرية وفق قاعدة 50/30/20 الذكية، مع حساب ميزانية يومية مرنة، وتحديات ادخار، وقسم مخصص للصدقات وتقارير بيانية تفاعلية تدعم 6 منصات.</p>
+        <p data-i18n="mufarrigh_desc">أداة متقدمة لمطوري الألعاب والمصممين لمعالجة وقص شيتات السبرايت وعزل الخلفيات بمحرك Pure-Dart كامل، مع خوارزميات BFS Flood-Fill ومعالجة الفجوات وتنعيم الحواف بواجهة ثلاثية مرنة وتصدير دفعي فوري.</p>
         <div class="card-slider">
           <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
-          <img src="assets/ratibi30/shot1.png" alt="Ratibi 30 screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/ratibi30/shot1.png","assets/ratibi30/shot2.png","assets/ratibi30/shot3.png"]'>
+          <img src="assets/mufarrigh/shot1.png" alt="Mufarrigh screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/mufarrigh/shot1.png","assets/mufarrigh/shot2.png","assets/mufarrigh/shot3.png"]'>
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 3</div>
         </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">fl_chart</span><span class="tag">Offline-First</span></div>
-        <a class="link" href="https://github.com/Hossam-Majrashi/ratibi30" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Provider</span><span class="tag" dir="ltr">Image Processing</span><span class="tag" dir="ltr">BFS Flood-Fill</span><span class="tag" dir="ltr">Connected Components</span><span class="tag" dir="ltr">Morphological Operations</span><span class="tag" dir="ltr">Edge Feathering</span><span class="tag" dir="ltr">Batch Export</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/mufarrigh" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
       </div>
 
-      <div class="card reveal">
+      <!-- 11. Miqyas (مقياس) -->
+      <div class="card reveal" id="project-miqyas">
         <div class="top">
-          <div class="icon"><img src="assets/pomodoro/icon.png" alt="Pomodoro Timer icon"></div>
-          <div><h3>Pomodoro Timer</h3><div class="sub" data-i18n="pomo_sub">مؤقت بومودورو للإنتاجية — Flutter</div></div>
+          <div class="icon"><img src="assets/miqyas/icon.png" alt="Miqyas icon"></div>
+          <div><h3>مقياس — Miqyas</h3><div class="sub" data-i18n="miqyas_sub">استوديو الأيقونات والمنطقة الآمنة وقوالب المتاجر — Flutter</div></div>
         </div>
-        <p data-i18n="pomo_desc">أداة إنتاجية متقنة لإدارة جلسات العمل والتركيز وفق تقنية بومودورو العالمية، توفر أهدافاً مخصصة يومية وأسبوعية وتنبيهات صوتية واضحة مع سمات بصرية متعددة وحزم تشغيل لأنظمة لينكس وسطح المكتب.</p>
+        <p data-i18n="miqyas_desc">استوديو تفاعلي شامل لضبط وتوسيط أيقونات التطبيقات بدقة داخل المنطقة الآمنة لجميع المنصات، مع محاكي حي للأجهزة لمعاينة الأيقونة وسط بيئات الأنظمة، وتوليد لقطات ترويجية احترافية لقوالب المتاجر دفعة واحدة.</p>
         <div class="card-slider">
           <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
-          <img src="assets/pomodoro/shot1.png" alt="Pomodoro Timer screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/pomodoro/shot1.png","assets/pomodoro/shot2.png","assets/pomodoro/shot3.png"]'>
+          <img src="assets/miqyas/shot1.png" alt="Miqyas screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/miqyas/shot1.png","assets/miqyas/shot2.png","assets/miqyas/shot3.png"]'>
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 3</div>
         </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Flatpak</span><span class="tag">Audio Alerts</span><span class="tag">Cross-Platform</span></div>
-        <a class="link" href="https://github.com/Hossam-Majrashi/Pomodoro_Timer" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Device Mockups</span><span class="tag" dir="ltr">Safe-Zone Preview</span><span class="tag" dir="ltr">Icon Alignment</span><span class="tag" dir="ltr">Store Templates</span><span class="tag" dir="ltr">Batch Export</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/miqyas" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
       </div>
 
-      <div class="card reveal">
+      <!-- 12. TypeShadow -->
+      <div class="card reveal" id="project-ts">
+        <div class="top">
+          <div class="icon"><img src="assets/typeshadow/icon.png" alt="TypeShadow icon"></div>
+          <div><h3>TypeShadow</h3><div class="sub" data-i18n="ts_sub">مدرب سرعة كتابة — Electron.js</div></div>
+        </div>
+        <p data-i18n="ts_desc">مدرب احترافي لسرعة الكتابة على الكيبورد يدعم اللغات من اليمين لليسار بالكامل، مع تتبع دقيق لمعدل الكلمات في الدقيقة (WPM) ونسبة الخطأ، وتوقف إجباري لتصحيح المسار وبناء الذاكرة العضلية عبر الأنظمة.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/typeshadow/shot1.png" alt="TypeShadow screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/typeshadow/shot1.png","assets/typeshadow/shot2.png","assets/typeshadow/shot3.png","assets/typeshadow/shot4.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 4</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Electron</span><span class="tag" dir="ltr">JavaScript</span><span class="tag" dir="ltr">HTML5 / CSS3</span><span class="tag" dir="ltr">LocalStorage</span><span class="tag" dir="ltr">RTL / LTR</span><span class="tag" dir="ltr">WPM Analytics</span><span class="tag" dir="ltr">electron-builder</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/typeshadow" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 13. LoopMark -->
+      <div class="card reveal" id="project-lm">
         <div class="top">
           <div class="icon"><img src="assets/loopmark/icon.png" alt="LoopMark icon"></div>
           <div><h3>LoopMark</h3><div class="sub" data-i18n="lm_sub">توليد فيديوهات علامة مائية — Flutter + FFmpeg</div></div>
@@ -460,10 +1042,220 @@
           <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
           <div class="card-slider-counter">1 / 3</div>
         </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">FFmpeg</span><span class="tag">Canvas API</span><span class="tag">Video Engine</span></div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">FFmpeg</span><span class="tag" dir="ltr">Flutter Canvas</span><span class="tag" dir="ltr">Arabic Text Rendering</span><span class="tag" dir="ltr">Process API</span><span class="tag" dir="ltr">SharedPreferences</span></div>
         <a class="link" href="https://github.com/Hossam-Majrashi/LoopMark" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
       </div>
 
+      <!-- 14. Ratibi 30 -->
+      <div class="card reveal" id="project-r30">
+        <div class="top">
+          <div class="icon"><img src="assets/ratibi30/icon.png" alt="Ratibi 30 icon"></div>
+          <div><h3>Ratibi 30 — راتبي</h3><div class="sub" data-i18n="r30_sub">إدارة الراتب والميزانية — Flutter</div></div>
+        </div>
+        <p data-i18n="r30_desc">تطبيق مالي شخصي Offline-First لإدارة الدخل والميزانية الشهرية وفق قاعدة 50/30/20 الذكية، مع حساب ميزانية يومية مرنة، وتحديات ادخار، وقسم مخصص للصدقات وتقارير بيانية تفاعلية تدعم 6 منصات.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/ratibi30/shot1.png" alt="Ratibi 30 screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/ratibi30/shot1.png","assets/ratibi30/shot2.png","assets/ratibi30/shot3.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 3</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Riverpod</span><span class="tag" dir="ltr">SharedPreferences</span><span class="tag" dir="ltr">fl_chart</span><span class="tag" dir="ltr">Budget Analytics</span><span class="tag" dir="ltr">Offline-First</span><span class="tag" dir="ltr">intl / Localization</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/ratibi30" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 15. TwoPart Cutter -->
+      <div class="card reveal" id="project-tpc">
+        <div class="top">
+          <div class="icon"><img src="assets/twopartcutter/icon.png" alt="TwoPart Cutter icon"></div>
+          <div><h3>TwoPart Cutter</h3><div class="sub" data-i18n="tpc_sub">تقسيم الفيديو — Electron.js + FFmpeg</div></div>
+        </div>
+        <p data-i18n="tpc_desc">تطبيق سطح مكتب حديث لتقسيم مقاطع الفيديو الطويلة إلى أجزاء محددة بجودة أصلية كاملة 100% دون إعادة ترميز عبر Stream Copy، مع كشف تلقائي لتسريع كرت الشاشة (GPU) وواجهة زجاجية عصرية لثلاثة أنظمة تشغيل.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/twopartcutter/shot1.png" alt="TwoPart Cutter screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/twopartcutter/shot1.png","assets/twopartcutter/shot2.png","assets/twopartcutter/shot3.png","assets/twopartcutter/shot4.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 4</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Electron</span><span class="tag" dir="ltr">JavaScript</span><span class="tag" dir="ltr">FFmpeg / FFprobe</span><span class="tag" dir="ltr">fluent-ffmpeg</span><span class="tag" dir="ltr">Stream Copy</span><span class="tag" dir="ltr">GPU Detection</span><span class="tag" dir="ltr">electron-builder</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/TwoPartCutter" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- 16. Pomodoro Timer -->
+      <div class="card reveal" id="project-pomo">
+        <div class="top">
+          <div class="icon"><img src="assets/pomodoro/icon.png" alt="Pomodoro Timer icon"></div>
+          <div><h3>Pomodoro Timer</h3><div class="sub" data-i18n="pomo_sub">مؤقت بومودورو للإنتاجية — Flutter</div></div>
+        </div>
+        <p data-i18n="pomo_desc">أداة إنتاجية متقنة لإدارة جلسات العمل والتركيز وفق تقنية بومودورو العالمية، توفر أهدافاً مخصصة يومية وأسبوعية وتنبيهات صوتية واضحة مع سمات بصرية متعددة وحزم تشغيل لأنظمة لينكس وسطح المكتب.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/pomodoro/shot1.png" alt="Pomodoro Timer screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/pomodoro/shot1.png","assets/pomodoro/shot2.png","assets/pomodoro/shot3.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 3</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">audioplayers</span><span class="tag" dir="ltr">Focus Timers</span><span class="tag" dir="ltr">Goal Tracking</span><span class="tag" dir="ltr">Flatpak</span><span class="tag" dir="ltr">Linux Desktop Integration</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/Pomodoro_Timer" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <div class="subgroup subgroup-closed reveal" id="closed-source">
+        <h3 data-i18n="grp_closed">🔒 مشاريع مغلقة المصدر</h3>
+        <span class="cnt" data-i18n="grp_closed_cnt">5 مشاريع</span>
+      </div>
+      <p class="project-note reveal" data-i18n="closed_source_note">أعرض هنا نبذة تقنية ولقطات توضيحية فقط؛ أبقيت الشفرة المصدرية مغلقة خشية استخدامها فيما لا يرضي اللَّه، خصوصًا أدوات الهندسة العكسية وتحليل الذاكرة.</p>
+
+      <!-- hh-ch -->
+      <div class="card reveal" id="project-hhch">
+        <div class="top">
+          <div class="icon" aria-hidden="true">🧠</div>
+          <div><h3>hh-ch</h3><div class="sub" data-i18n="hhch_sub">تحليل الذاكرة والهندسة العكسية — Flutter + Rust</div></div>
+        </div>
+        <p data-i18n="hhch_desc">أداة مكتبية لتحليل الذاكرة تجمع واجهة Flutter وRiverpod بمحرك Rust عبر FFI، مع فحص متوازٍ للذاكرة وسلاسل المؤشرات ومصحح أخطاء ومراقبة حية. تبتكر نظام إثبات العنوان وإعادة اكتشافه بعد تغيّر الذاكرة، وتضم محرك Lua معزولًا وخادم MCP يحتوي على 21 أداة للتحليل والأتمتة.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/hhch/shot1.png" alt="hh-ch — screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/hhch/shot1.png","assets/hhch/shot2.png","assets/hhch/shot3.png","assets/hhch/shot4.png","assets/hhch/shot5.png","assets/hhch/shot6.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 6</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">Rust</span><span class="tag" dir="ltr">Riverpod</span><span class="tag" dir="ltr">FFI / flutter_rust_bridge</span><span class="tag" dir="ltr">Native OS APIs</span><span class="tag" dir="ltr">Memory / Pointer Scanning</span><span class="tag" dir="ltr">Debugging / Disassembly</span><span class="tag" dir="ltr">Address Proof</span><span class="tag" dir="ltr">Sandboxed Lua</span><span class="tag" dir="ltr">MCP Server</span></div>
+        <span class="sub" data-i18n="closed_source_label">مغلق المصدر — عرض توضيحي فقط</span>
+      </div>
+
+      <!-- صبر — SABR -->
+      <div class="card reveal" id="project-sabr">
+        <div class="top">
+          <div class="icon" aria-hidden="true">🔬</div>
+          <div><h3>صبر — SABR</h3><div class="sub" data-i18n="sabr_sub">بيئة تحليل ساكن محلية وآمنة — Rust + Tauri 2</div></div>
+        </div>
+        <p data-i18n="sabr_desc">منصة للتحليل الساكن للبرمجيات التنفيذية وحزم الألعاب، تجمع Rust وTauri 2 وReact وSQLite مع محركات مثل Ghidra وYARA-X وILSpy وAssetRipper. تحلل الملفات دون تشغيلها، مع عزل Bubblewrap وحدود موارد cgroups v2 وخادم MCP مدمج لفحص الشفرات بالذكاء الاصطناعي محليًا.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/sabr/shot1.png" alt="صبر — SABR — screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/sabr/shot1.png","assets/sabr/shot2.png","assets/sabr/shot3.png","assets/sabr/shot4.png","assets/sabr/shot5.png","assets/sabr/shot6.png","assets/sabr/shot7.png","assets/sabr/shot8.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 8</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Rust</span><span class="tag" dir="ltr">Tauri 2</span><span class="tag" dir="ltr">React / TypeScript</span><span class="tag" dir="ltr">SQLite</span><span class="tag" dir="ltr">Static Analysis</span><span class="tag" dir="ltr">Ghidra</span><span class="tag" dir="ltr">YARA-X</span><span class="tag" dir="ltr">ILSpy / AssetRipper</span><span class="tag" dir="ltr">Bubblewrap / cgroups v2</span><span class="tag" dir="ltr">MCP Server</span></div>
+        <span class="sub" data-i18n="closed_source_label">مغلق المصدر — عرض توضيحي فقط</span>
+      </div>
+
+      <!-- جسر الحزم — PKG Bridge -->
+      <div class="card reveal" id="project-pkg-bridge">
+        <div class="top">
+          <div class="icon" aria-hidden="true">📦</div>
+          <div><h3>جسر الحزم — PKG Bridge</h3><div class="sub" data-i18n="pkg-bridge_sub">فحص وإدارة حزم محاكي shadPS4 — Flutter + .NET</div></div>
+        </div>
+        <p data-i18n="pkg-bridge_desc">تطبيق مكتبي مستقل لفحص واستخراج وتثبيت حزم ألعاب PS4 وتحديثاتها وإضافاتها داخل محاكي shadPS4. يجمع Flutter بمحرك C# و.NET، ويتحقق من بيانات الحزم والمساحة والمسارات، ويرتب التثبيت حسب الاعتماديات مع تجهيز آمن وإمكانية التراجع عند الخطأ؛ يعمل محليًا دون تتبع.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/pkg-bridge/shot1.png" alt="جسر الحزم — PKG Bridge — screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/pkg-bridge/shot1.png","assets/pkg-bridge/shot2.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 2</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Flutter / Dart</span><span class="tag" dir="ltr">C# / .NET 10</span><span class="tag" dir="ltr">LibOrbisPkg</span><span class="tag" dir="ltr">PKG / PFS Parsing</span><span class="tag" dir="ltr">Dependency Scheduling</span><span class="tag" dir="ltr">Transactional Staging</span><span class="tag" dir="ltr">Atomic Rollback</span><span class="tag" dir="ltr">XDG Desktop Portal</span></div>
+        <span class="sub" data-i18n="closed_source_label">مغلق المصدر — عرض توضيحي فقط</span>
+      </div>
+
+      <!-- مدير تنزيل قنوات تيليجرام — Telegram Downloader -->
+      <div class="card reveal" id="project-telegram-downloader">
+        <div class="top">
+          <div class="icon" aria-hidden="true">📥</div>
+          <div><h3>مدير تنزيل قنوات تيليجرام — Telegram Downloader</h3><div class="sub" data-i18n="telegram-downloader_sub">أداة سطح مكتب وسطر أوامر لتنزيل وسائط تيليجرام — Rust + Tauri 2</div></div>
+        </div>
+        <p data-i18n="telegram-downloader_desc">تطبيق سطح مكتب بواجهة عربية وواجهة سطر أوامر مبني بلغة Rust وTauri 2 على نظام Linux، لفحص قنوات ومجموعات تيليجرام وتنزيل الوسائط بترتيب زمني عبر TDLib الرسمية. يدعم المعاينة المسبقة والتصفية بالهاشتاق واستئناف التنزيل عبر SQLite والتحقق ببصمة SHA-256، مع احترام صلاحيات حظر الحفظ وتطبيق سياسة CSP.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق" hidden>❯</button>
+          <img src="assets/telegram-downloader/shot1.png" alt="مدير تنزيل قنوات تيليجرام — Telegram Downloader — screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/telegram-downloader/shot1.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي" hidden>❮</button>
+          <div class="card-slider-counter">1 / 1</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Rust</span><span class="tag" dir="ltr">Tauri 2</span><span class="tag" dir="ltr">WebKitGTK</span><span class="tag" dir="ltr">HTML / CSS / JavaScript</span><span class="tag" dir="ltr">TDLib (libtdjson)</span><span class="tag" dir="ltr">SQLite (rusqlite)</span><span class="tag" dir="ltr">CLI (clap)</span><span class="tag" dir="ltr">SHA-256</span><span class="tag" dir="ltr">Content Protection / CSP</span><span class="tag" dir="ltr">cargo test / WebKitWebDriver</span></div>
+        <span class="sub" data-i18n="closed_source_label">مغلق المصدر — عرض توضيحي فقط</span>
+      </div>
+
+      <!-- أداة تنزيل التورنت بدون رفع — No-Upload Torrent Downloader -->
+      <div class="card reveal" id="project-torrent-downloader">
+        <div class="top">
+          <div class="icon" aria-hidden="true">🧲</div>
+          <div><h3>أداة تنزيل التورنت بدون رفع — No-Upload Torrent Downloader</h3><div class="sub" data-i18n="torrent-downloader_sub">أداة سطر أوامر لتنزيل التورنت دون مشاركة القطع — Python + libtorrent</div></div>
+        </div>
+        <p data-i18n="torrent-downloader_desc">أداة سطر أوامر بلغة Python على نظام Linux مبنية فوق libtorrent 2.x لتنزيل ملفات التورنت محليًا مع فرض سياسة منع رفع قطع المحتوى (total_payload_upload == 0) برمجيًا وإيقاف الجلسة فورًا عند أي خرق. تنظم التنزيلات حسب info-hash (v1/v2) مع قفل التشغيل الفردي عبر fcntl.flock، ودعم الاستئناف الآمن واختبارات loopback آلية.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق" hidden>❯</button>
+          <img src="assets/torrent-downloader/shot1.png" alt="أداة تنزيل التورنت بدون رفع — No-Upload Torrent Downloader — screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/torrent-downloader/shot1.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي" hidden>❮</button>
+          <div class="card-slider-counter">1 / 1</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Python 3</span><span class="tag" dir="ltr">libtorrent 2.x</span><span class="tag" dir="ltr">No Payload Upload Policy</span><span class="tag" dir="ltr">BEP 6 / Choker Tuning</span><span class="tag" dir="ltr">v1 / v2 info-hash</span><span class="tag" dir="ltr">fcntl.flock</span><span class="tag" dir="ltr">Bash</span><span class="tag" dir="ltr">Loopback unittest</span></div>
+        <span class="sub" data-i18n="closed_source_label">مغلق المصدر — عرض توضيحي فقط</span>
+      </div>
+
+      <div class="subgroup subgroup-mods reveal" id="game-mods">
+        <h3 data-i18n="grp_mods">🎮 تطوير مودات ألعاب</h3>
+        <span class="cnt" data-i18n="grp_mods_cnt">مشروع واحد</span>
+      </div>
+
+      <!-- Driver: San Francisco — Offline Mod -->
+      <div class="card reveal" id="project-driver-sf-offline-mod">
+        <div class="top">
+          <div class="icon" aria-hidden="true">🏎️</div>
+          <div><h3>Driver: San Francisco — Offline Mod</h3><div class="sub" data-i18n="driver-sf-offline-mod_sub">تطوير مود أصلي وأدوات أنظمة — C++17 + x86</div></div>
+        </div>
+        <p data-i18n="driver-sf-offline-mod_desc">مود أصلي للعبة Driver: San Francisco بواجهة تحكم داخل اللعبة عبر DirectX 9 وDear ImGui، ودعم تشكيل النصوص العربية باستخدام FriBidi. يجمع C++17 وتجميع x86 وLua للتحكم بفيزياء المركبات ومنطق المرور والشرطة، مع أدوات Python للأتمتة والنسخ الاحتياطي وبناء عابر للمنصات عبر Zig ودعم Proton/Wine.</p>
+        <div class="card-slider is-video">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <video class="card-slider-video" controls preload="none" playsinline poster="assets/driver-sf-offline-mod/shot1.png">
+            <source src="assets/driver-sf-offline-mod/video.mp4" type="video/mp4">
+            <span data-i18n="video_fallback">متصفحك لا يدعم تشغيل الفيديو.</span>
+          </video>
+          <img src="assets/driver-sf-offline-mod/shot1.png" alt="Driver: San Francisco — Offline Mod — screenshot 1" class="card-slider-img" style="display:none" loading="lazy" data-shots='[{"type":"video","src":"assets/driver-sf-offline-mod/video.mp4","thumb":"assets/driver-sf-offline-mod/shot1.png","alt":"Driver: San Francisco — Offline Mod — video"},"assets/driver-sf-offline-mod/shot1.png","assets/driver-sf-offline-mod/shot2.png","assets/driver-sf-offline-mod/shot3.png","assets/driver-sf-offline-mod/shot4.png","assets/driver-sf-offline-mod/shot5.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 6</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">C++17</span><span class="tag" dir="ltr">x86 Assembly</span><span class="tag" dir="ltr">DirectX 9 / Dear ImGui</span><span class="tag" dir="ltr">MinHook / DLL Proxy</span><span class="tag" dir="ltr">Lua 5.1</span><span class="tag" dir="ltr">Python</span><span class="tag" dir="ltr">GNU FriBidi</span><span class="tag" dir="ltr">Zig Cross-Compilation</span><span class="tag" dir="ltr">Proton / Wine</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/DriverSF-Offline-Mod" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- Subgroup: مساهمات في مشاريع -->
+      <div class="subgroup subgroup-contrib reveal" id="project-contributions">
+        <h3 data-i18n="grp_contrib">🤝 مساهمات في مشاريع</h3>
+        <span class="cnt" data-i18n="grp_contrib_cnt">مشروعان</span>
+      </div>
+
+      <p class="project-note contribution-note reveal" data-i18n="contrib_scope">أعرض هنا دوري وإضافاتي المحددة إلى مشاريع الآخرين؛ الوسوم تخص مساهمتي، لا جميع تقنيات المشروع الأصلي. ويُوضّح نوع المساهمة: تطوير نسخة متفرعة أو طلب دعم توزيعة.</p>
+
+      <!-- Contribution 1: zip-password-finder -->
+      <div class="card reveal" id="contribution-zip-password-finder">
+        <div class="top">
+          <div class="icon"><img src="assets/zip-password-finder/icon.png" alt="zip-password-finder icon"></div>
+          <div><h3>zip-password-finder</h3><div class="sub" data-i18n="zpf_sub">إضافاتي في نسخة متفرعة — محرك CPU + GPU وجدولة متزامنة</div></div>
+        </div>
+        <p data-i18n="zpf_desc">طوّرت نسختي المتفرعة من المشروع بإضافة محرك Rust يجمع خيوط CPU وكروت OpenCL بالتوازي، ونواة OpenCL C لفرز مرشحات كلمات مرور ZIP. أضفت جدولة Round-Robin لعدة أرشيفات ZIP/7z، وتحققًا ثنائي المراحل GPU ثم CPU، وتحويل العمل تلقائيًا إلى CPU عند تعطل GPU، مع اكتشاف أجهزة المعالجة وإخراج NDJSON.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/zip-password-finder/shot1.jpg" alt="zip-password-finder benchmark" class="card-slider-img" loading="lazy" data-shots='["assets/zip-password-finder/shot1.jpg"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 1</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Rust</span><span class="tag" dir="ltr">OpenCL C Kernels</span><span class="tag" dir="ltr">CPU + Multi-GPU</span><span class="tag" dir="ltr">Multithreading</span><span class="tag" dir="ltr">Round-Robin Scheduling</span><span class="tag" dir="ltr">SHA-1 / HMAC / ZipCrypto</span><span class="tag" dir="ltr">Two-Phase Verification</span><span class="tag" dir="ltr">GPU → CPU Failover</span><span class="tag" dir="ltr">NDJSON CLI</span></div>
+        <a class="link" href="https://github.com/Hossam-Majrashi/zip-password-finder" target="_blank" rel="noopener" data-i18n="view_my_fork">عرض نسختي المتفرعة على GitHub ←</a>
+        <a class="link" href="https://github.com/agourlay/zip-password-finder" target="_blank" rel="noopener" data-i18n="view_original_project">المشروع الأصلي على GitHub ←</a>
+      </div>
+
+      <!-- Contribution 2: WinPodX -->
+      <div class="card reveal" id="contribution-winpodx">
+        <div class="top">
+          <div class="icon"><img src="assets/winpodx/icon.png" alt="WinPodX icon"></div>
+          <div><h3>WinPodX</h3><div class="sub" data-i18n="winpodx_sub">مساهمتي — طلب توفير حزمة Arch Linux رقم #869</div></div>
+        </div>
+        <p data-i18n="winpodx_desc">ساهمت بطلب توفير حزمة إصدار لتوزيعة Arch Linux ضمن الطلب #869، بهدف تسهيل إتاحة WinPodX لمستخدمي التوزيعة. أشار سجل الإصدار v0.12.0 إلى حسابي تقديرًا لهذا الطلب؛ وهي مساهمة مجتمعية في دعم التوزيعة.</p>
+        <div class="card-slider">
+          <button type="button" class="card-slider-btn card-slider-prev" aria-label="السابق">❯</button>
+          <img src="assets/winpodx/shot1.png" alt="WinPodX screenshot 1" class="card-slider-img" loading="lazy" data-shots='["assets/winpodx/shot1.png"]'>
+          <button type="button" class="card-slider-btn card-slider-next" aria-label="التالي">❮</button>
+          <div class="card-slider-counter">1 / 1</div>
+        </div>
+        <div class="tags"><span class="tag" dir="ltr">Arch Linux</span><span class="tag" dir="ltr">Release Package Request</span><span class="tag" dir="ltr">#869</span><span class="tag" dir="ltr">Open-Source Feedback</span></div>
+        <a class="link" href="https://github.com/kernalix7/winpodx/releases#release-v0.12.0" target="_blank" rel="noopener" data-i18n="view_contribution_credit">عرض الإشارة إلى مساهمتي في سجل الإصدار ←</a>
+      </div>
     </div>
   </div>
 </section>
@@ -524,9 +1316,42 @@
           سكريبت Bash لأتمتة تثبيت أحدث نسخة مستقرة من Flutter SDK على أنظمة Arch Linux: يقوم بجلب الإصدار الأحدث تلقائياً من المصدر الرسمي، ضبط متغيرات البيئة لثلاث بيئات شل مختلفة (Bash و Zsh و Fish)، وتثبيت وضبط أحدث نسخة من OpenJDK كافتراضية عبر <code>archlinux-java</code> بضغطة واحدة.
         </p>
         <div class="tags">
-          <span class="tag">Arch Linux</span><span class="tag">Bash Script</span><span class="tag">Flutter SDK</span><span class="tag">OpenJDK</span><span class="tag">Automation</span>
+          <span class="tag">Arch Linux</span><span class="tag">Bash Script</span><span class="tag">Flutter SDK</span><span class="tag">Automation</span>
         </div>
         <a class="link" href="https://github.com/Hossam-Majrashi/flutter-linux-installer" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+      </div>
+
+      <!-- Tip 3: Shotcut MP3 to MP4 Conversion -->
+      <div class="tip-card reveal">
+        <div class="top">
+          <div class="icon" style="background:linear-gradient(135deg,rgba(79,140,255,.2),rgba(34,211,238,.15));">
+            <span style="font-size:1.6rem;">🎬</span>
+          </div>
+          <div>
+            <h3 data-i18n="tip3_title">تحويل ملف الصوت (MP3) إلى فيديو (MP4) بأعلى جودة للصورة والصوت عبر Shotcut</h3>
+            <div class="sub" data-i18n="tip3_badge" style="color:var(--acc2);font-weight:700;">دليل عملي وضبط إعدادات التصدير في Shotcut</div>
+          </div>
+        </div>
+        <p data-i18n="tip3_desc">
+          خطوات تحويل ملف صوتي <b>MP3</b> إلى فيديو <b>MP4</b> بأعلى جودة للصورة والصوت بدون تشويش أو فقدان الدقة عبر برنامج <b>Shotcut</b>:<br><br><b>1.</b> تأكد أن ملف الـ MP3 بدون غلاف مدمج مسبقاً، وجهّز الصورة المراد عرضها داخل الفيديو.<br><b>2.</b> احصل على أبعاد صورتك بدقة، واضبط أبعاد مشروع Shotcut (من <code>Settings → Video Mode</code>) لتطابق أبعاد صورتك تماماً (مثلاً: <code>780×990</code>).<br><b>3.</b> اسحب الصورة إلى المسار العلوي وشريط الصوت تحتها، ثم قم بمدّ الصورة على طول كامل المقطع الصوتي.<br><b>4.</b> اضغط على <b>Export</b> واختر صيغة <code>Slide Deck (H.264)</code> ثم اضغط على <code>Advanced</code>.<br><b>5.</b> في تبويب <b>Video</b>: تأكد أن الـ <code>Resolution</code> مطابق تماماً لأبعاد صورتك.<br><b>6.</b> في تبويب <b>Audio</b>: اضبط القنوات على <code>2 stereo</code> والـ Sample rate على <code>48000</code> والـ Bitrate على <code>192k</code>.<br><b>7.</b> لتسريع التصدير عبر كرت الشاشة، فعّل خيار <code>Use hardware encoder</code> واختر مشفر كرتك (مثل <code>h264_nvenc</code>).
+        </p>
+        <div class="tip-media">
+          <div class="media-box">
+            <span class="media-tag" data-i18n="tip3_img_tag">📸 لقطة شاشة إعدادات التصدير في Shotcut</span>
+            <div class="shots" style="grid-template-columns:1fr;">
+              <img src="assets/tips/shotcut-shot.png" alt="Shotcut Export Settings" loading="lazy" style="aspect-ratio:16/9;width:100%;">
+            </div>
+          </div>
+          <div class="media-box">
+            <span class="media-tag" data-i18n="tip3_vid_tag">🎬 فيديو توضيحي لخطوات التحويل والتصدير</span>
+            <div class="video-wrapper">
+              <video controls preload="metadata" playsinline poster="assets/tips/shotcut-shot.png">
+                <source src="assets/tips/shotcut-video.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+              </video>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -548,7 +1373,7 @@
           <h3>Xiaomi Mi 10T Pro <span class="en">(Apollo)</span></h3>
           <div class="dev-sub" data-i18n="dev1_sub">رومات مبنية من المصدر لهذا الجهاز</div>
         </div>
-        <span class="dev-cnt" data-i18n="dev1_cnt">2 روم</span>
+        <span class="dev-cnt" data-i18n="dev1_cnt">3 رومات</span>
       </div>
       <div class="grid">
         <div class="rom reveal">
@@ -568,6 +1393,15 @@
           <p data-i18n="rom2_desc">بناء AOSP أندرويد 16 من المصدر مع مميزات Infinity X، ضبط Kernel وDevice Tree، وإدارة Vendor Blobs وHAL.</p>
           <div class="tags"><span class="tag">AOSP</span><span class="tag">Android 16</span><span class="tag">Vendor Blobs</span></div>
           <a class="link" href="https://github.com/projectinfinity-x" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
+        </div>
+        <div class="rom reveal">
+          <div class="top">
+            <div class="icon"><img src="assets/roms/lineageos.avif" alt="LineageOS logo" loading="lazy"></div>
+            <div><h4>LineageOS 24</h4><div class="dev">Xiaomi Mi 10T Pro (Apollo)</div></div>
+          </div>
+          <p data-i18n="rom6_desc">بناء روم LineageOS 24 من المصدر لجهاز Xiaomi Mi 10T Pro (Apollo) — تجربة أندرويد مفتوحة المصدر نقية ومستقرة مع ضبط النواة وشجرة الجهاز ومكونات العتاد.</p>
+          <div class="tags"><span class="tag">LineageOS</span><span class="tag" data-i18n="rom5_tag2">مفتوح المصدر</span><span class="tag">Device Tree</span></div>
+          <a class="link" href="https://github.com/LineageOS" target="_blank" rel="noopener" data-i18n="view_github">عرض على GitHub ←</a>
         </div>
       </div>
     </div>
@@ -619,33 +1453,38 @@
 <section id="skills" style="background:rgba(255,255,255,.015)">
   <div class="wrap">
     <div class="sec-title reveal">
-      <small data-i18n="skills_small">القدرات التقنية</small>
+      <small data-i18n="skills_small">القدرات العملية</small>
       <h2 data-i18n="skills_title">⚡ المهارات</h2>
+      <p data-i18n="skills_intro">المهارات الأساسية التي أمارسها فعليًا في الدعم الفني والشبكات وأنظمة العمل وبناء الأدوات بمساعدة الذكاء الاصطناعي.</p>
     </div>
-    <div class="skills">
-      <div class="skill reveal">
-        <h4 data-i18n="sk1">تطوير التطبيقات</h4>
-        <div class="chips"><span class="chip">Flutter / Dart</span><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Electron.js</span><span class="chip">JavaScript / HTML / CSS</span></div>
+    <div class="skills skills-compact">
+      <div class="skill skill-ai reveal">
+        <h4><span class="skill-icon" aria-hidden="true">🤖</span><span data-i18n="skill_ai_title">التطوير بمساعدة الذكاء الاصطناعي</span></h4>
+        <p data-i18n="skill_ai_desc">أستخدم أدوات الذكاء الاصطناعي للمساعدة في بناء الأدوات والتطبيقات العملية، وحل المشكلات التقنية، وتسريع سير العمل.</p>
       </div>
       <div class="skill reveal">
-        <h4 data-i18n="sk2">قواعد البيانات والخلفية</h4>
-        <div class="chips"><span class="chip">MariaDB</span><span class="chip">PHP REST API</span><span class="chip">Hive (NoSQL)</span><span class="chip">Room DB</span><span class="chip">SQLite</span></div>
+        <h4><span class="skill-icon" aria-hidden="true">🌐</span><span data-i18n="skill_networks_title">الشبكات والدعم الفني والأنظمة</span></h4>
+        <p data-i18n="skill_networks_desc">خبرة ميدانية في دعم المستخدمين وحل الأعطال، وإدارة أنظمة Windows وLinux، وتصميم وتوثيق الشبكات.</p>
+        <div class="chips"><span class="chip" dir="ltr">IT Support (L1/L2)</span><span class="chip" dir="ltr">Windows &amp; Linux</span><span class="chip" dir="ltr">VLANs &amp; OSPF</span><span class="chip" dir="ltr">Subnetting &amp; DHCP</span><span class="chip" dir="ltr">MikroTik / GNS3</span><span class="chip" dir="ltr">RustDesk &amp; draw.io</span></div>
+        <div class="skill-examples"><span data-i18n="skills_examples">أمثلة:</span><a href="#experience">Almajarah</a><a href="#enterprise-13">OSPF &amp; VLAN Lab</a></div>
       </div>
       <div class="skill reveal">
-        <h4 data-i18n="sk3">الشبكات والأنظمة</h4>
-        <div class="chips"><span class="chip">VLANs / OSPF</span><span class="chip">Subnetting</span><span class="chip">Windows / Linux</span><span class="chip">IT Support</span></div>
+        <h4><span class="skill-icon" aria-hidden="true">🗄️</span><span data-i18n="skill_data_title">أنظمة العمل والبيانات والتقارير</span></h4>
+        <p data-i18n="skill_data_desc">دعم أنظمة الـ ERP اليومية، وتنقية وترحيل البيانات، وإعداد قواعد البيانات ولوحات المتابعة والتقارير.</p>
+        <div class="chips"><span class="chip" dir="ltr">SAP &amp; Retail Pro</span><span class="chip" dir="ltr">Odoo ERP Migration</span><span class="chip" dir="ltr">Excel &amp; Power BI</span><span class="chip" dir="ltr">SQLite / MySQL</span><span class="chip" dir="ltr">PHP REST APIs</span></div>
+        <div class="skill-examples"><span data-i18n="skills_examples">أمثلة:</span><a href="#project-ratil">RatilConvert</a><a href="#project-casedesk">CaseDesk</a><a href="#project-itsc">IT Software Center</a></div>
       </div>
       <div class="skill reveal">
-        <h4 data-i18n="sk4">أندرويد متقدم</h4>
-        <div class="chips"><span class="chip">AOSP Builds</span><span class="chip">Custom ROMs</span><span class="chip">Kernel / Device Tree</span><span class="chip">Vendor Blobs / HAL</span></div>
+        <h4><span class="skill-icon" aria-hidden="true">🖥️</span><span data-i18n="skill_apps_title">تطوير التطبيقات والأدوات</span></h4>
+        <p data-i18n="skill_apps_desc">تطوير تطبيقات سطح مكتب وأدوات إنتاجية وإضافات متصفح بمساعدة الذكاء الاصطناعي لحل احتياجات فعلية.</p>
+        <div class="chips"><span class="chip" dir="ltr">Flutter / Dart</span><span class="chip" dir="ltr">Electron / React</span><span class="chip" dir="ltr">TypeScript / JS</span><span class="chip" dir="ltr">Python / Bash</span><span class="chip" dir="ltr">Git / GitHub</span></div>
+        <div class="skill-examples"><span data-i18n="skills_examples">أمثلة:</span><a href="#project-rattib-desktop">Rattib Desktop</a><a href="#project-mizan">Mizan</a><a href="#project-haris">Haris Al-Muhtawa</a></div>
       </div>
       <div class="skill reveal">
-        <h4 data-i18n="sk5">البيانات والوسائط</h4>
-        <div class="chips"><span class="chip">FFmpeg</span><span class="chip">Excel / PDF Engines</span><span class="chip">Data Migration (ETL)</span><span class="chip">Odoo ERP</span><span class="chip">Retail Pro</span></div>
-      </div>
-      <div class="skill reveal">
-        <h4 data-i18n="sk6">أدوات ومنهجيات</h4>
-        <div class="chips"><span class="chip">Git / GitHub</span><span class="chip">Provider / Riverpod / MVVM</span><span class="chip">Offline-First</span><span class="chip">Flatpak / AppImage</span></div>
+        <h4><span class="skill-icon" aria-hidden="true">📱</span><span data-i18n="skill_android_title">أندرويد وبناء الرومات والوسائط</span></h4>
+        <p data-i18n="skill_android_desc">تطوير واجهات أندرويد، وبناء رومات مخصصة من المصدر، ومعالجة وتحويل ملفات الصوت والفيديو.</p>
+        <div class="chips"><span class="chip" dir="ltr">AOSP Custom ROMs</span><span class="chip" dir="ltr">Kotlin / Compose</span><span class="chip" dir="ltr">FFmpeg</span><span class="chip" dir="ltr">Linux Packaging</span><span class="chip" dir="ltr">Local-First / RTL</span></div>
+        <div class="skill-examples"><span data-i18n="skills_examples">أمثلة:</span><a href="#roms">Android ROMs</a><a href="#project-nui">NextUI Launcher</a><a href="#project-hawwil">Hawwil</a></div>
       </div>
     </div>
   </div>
@@ -686,7 +1525,7 @@
 
 <footer>
   <div class="wrap" data-i18n="footer">
-    صُمم وطُوّر بواسطة <b>حسام حسن مجرشي</b> © 2026 — جميع المشاريع متاحة على GitHub
+    صُمم وطُوّر بواسطة <b>حسام حسن مجرشي</b> © 2026 — معرض مشاريع مفتوحة ومغلقة المصدر ومودات ألعاب
   </div>
 </footer>
 
@@ -714,5 +1553,8 @@
 
 <script src="translations.js"></script>
 <script src="script.js"></script>
+<script src="enterprise-data.js"></script>
+<script src="network-i18n.js"></script>
+<script src="network-projects.js"></script>
 </body>
 </html>

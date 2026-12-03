@@ -1,0 +1,185 @@
+================================================================================
+                    مشروع: حوّل | HAWWIL
+       ملف تعريفي شامل للسيرة الذاتية (CV) ومعرض الأعمال الشخصي (Portfolio)
+================================================================================
+
+محتويات هذا الملف:
+--------------------------------------------------------------------------------
+1. نبذة سريعة وموجزة (Short One-Liners / Taglines) - عربي & إنجليزي
+2. صيغة السيرة الذاتية (CV / Resume Bullet Points) - عربي & إنجليزي
+3. وصف تفصيلي لمعرض الأعمال (Portfolio Project Card & Modal) - عربي & إنجليزي
+4. المكدس التقني والأدوات (Tech Stack & Technologies)
+5. أبرز التحديات الهندسية والحلول (Engineering Highlights & Architecture)
+6. روابط وبيانات المشروع (Project Metadata & Links)
+--------------------------------------------------------------------------------
+
+
+================================================================================
+1. نبذة سريعة وموجزة (Short Summaries / Taglines)
+================================================================================
+
+[باللغة العربية]
+- خيار 1 (سطر واحد كارت المعرض):
+  تطبيق مفتوح المصدر متعدد المنصات لمعالجة وتحويل الوسائط (MP3 ⇄ MP4) مع إدارة احترافية للأغلفة والوسوم الصوتية.
+
+- خيار 2 (سطرين مركزين):
+  حوّل (Hawwil) هو تطبيق احترافي مبني بتقنية Flutter لمعالجة الوسائط الصوتية والمرئية، يتيح التحويل ثنائي الاتجاه بين MP3 و MP4 بدقة عالية، مع محرر مستقل لوسوم ID3 والأغلفة المدمجة ودعم المعالجة الدُفعية (Batch Processing).
+
+[English]
+- Option 1 (Single-Line Card Tagline):
+  An open-source, cross-platform multimedia conversion tool (MP3 ⇄ MP4) with embedded cover art management and batch processing.
+
+- Option 2 (Detailed Tagline):
+  Hawwil is a high-performance cross-platform Flutter application for bi-directional MP3/MP4 conversion, standalone ID3 tag/artwork editing, and multi-threaded batch media processing powered by FFmpeg.
+
+
+================================================================================
+2. نقاط السيرة الذاتية (CV / Resume Bullet Points)
+================================================================================
+
+[باللغة العربية - نقاط إنجاز جاهزة للـ CV]
+• حوّل (Hawwil) | تطبيق إدارة وتحويل الوسائط المتعددة (Flutter / Dart / FFmpeg)
+  - طوّرت تطبيقاً متعدد المنصات (Desktop, Mobile, Web) لإجراء تحويل ثنائي الاتجاه عالي الكفاءة بين ملفات الصوت (MP3) والفيديو (MP4).
+  - صممت ونفّذت محرك معالجة متقدم يدمج محرك FFmpeg ومكتبة TagLib لاستخراج وتضمين أغلفة الألبومات والوسوم الوصفية (ID3 APIC tags) بدون فقدان الجودة.
+  - بنيت نظام طابور معالجة دُفعية (Batch Queue) يتيح معالجة ملفات متعددة بالتوازي مع تتبع لحظي لنسبة الإنجاز وإمكانية الإلغاء وإعادة المحاولة.
+  - وفّرت محرراً مستقلاً لفحص وتعديل وتحديث وسوم وأغلفة ملفات MP3 مباشرة دون الحاجة لإعادة ترميز الملف (No Re-encoding).
+  - بنيت خط إنتاج أتمتة برمجية (Packaging Pipeline) لنظام لينكس يولد تلقائياً حزم تثبيت لمختلف التوزيعات (Deb, RPM, Arch Linux, AppImage, Flatpak).
+  - بنيت واجهة مستخدم متجاوبة تدعم التبديل السلس بين اللغتين العربية (RTL) والإنجليزية (LTR) مع نمطي المظهر الداكن والفاتح.
+
+[English - Action-Driven & ATS-Friendly CV Bullet Points]
+• Hawwil | Cross-Platform Multimedia Converter & Metadata Editor (Flutter / Dart / FFmpeg)
+  - Engineered a cross-platform desktop and mobile application (Linux, Windows, macOS, Android) for high-fidelity bi-directional audio/video conversion (MP3 ⇄ MP4).
+  - Integrated FFmpeg engine and TagLib C/C++ bindings to extract, generate, and embed high-resolution cover art (ID3 APIC tags) and audio metadata with zero quality loss.
+  - Implemented an asynchronous batch conversion queue featuring real-time per-file/overall progress calculation, graceful cancellation, and error retry handlers.
+  - Built a standalone MP3 metadata and cover art editor enabling users to inspect, replace, or strip embedded artwork directly without re-encoding audio tracks.
+  - Created automated Linux packaging and distribution bash scripts compiling production-ready bundles for Deb, RPM, Arch Linux (PKGBUILD), Flatpak, and AppImage.
+  - Designed a responsive, bilingual (Arabic RTL / English LTR) UI adhering to clean architecture with theme switching (Dark/Light).
+
+
+================================================================================
+3. وصف تفصيلي لمعرض الأعمال (Portfolio Project Section)
+================================================================================
+
+[باللغة العربية - مناسب لصفحة المشروع في موقعك الشخصي]
+
+عنوان المشروع: حوّل (Hawwil) — محول الوسائط وإدارة الأغلفة الصوتية
+
+نبذة عن المشروع:
+"حوّل" هو تطبيق مفتوح المصدر مصمم خصيصاً لسد الفجوة في أدوات معالجة الصوت والفيديو لسطح المكتب والأجهزة المحمولة. يجمع التطبيق بين قوة وسرعة محرك FFmpeg وسلاسة واجهات Flutter الحديثة، ليقدم تجربة مستخدم أنيقة وسريعة في تحويل ملفات MP3 إلى فيديوهات MP4 مدمجة بغلاف عالي الجودة، أو استخراج الصوت النقي من مقاطع الفيديو مع الحفاظ التام على البيانات الوصفية (Metadata).
+
+المميزات الرئيسية:
+1. تحويل ثنائي الاتجاه فائق السرعة (MP3 ⇄ MP4):
+   - تحويل الملف الصوتي MP3 إلى فيديو MP4 بصوت عالي النقاء وغلاف مدمج.
+   - استخراج الصوت MP3 من أي فيديو MP4 مع حفظ بيانات الوسوم والأغلفة تلقائياً.
+2. إدارة الأغلفة والوسوم الوصفية (Cover Art & ID3 Tags):
+   - استخراج الأغلفة المدمجة تلقائياً من الملفات الصوتية.
+   - ميزة استخراج إطار محدد من الفيديو (Frame Extraction) لاستخدامه كغلاف للصوت.
+   - محرر مستقل لملفات MP3 لتعديل بيانات الفنان والألبوم وتغيير أو إزالة الغلاف دون تحويل الملف.
+3. معالجة الدفعات وطابور التحويل (Batch Processing):
+   - دعم السحب والإفلات وقوائم التحويل المتعددة.
+   - مراقبة لحظية لنسبة تقدم كل ملف وللإنجاز الكلي مع معالجة الأخطاء.
+4. إعدادات تحويل احترافية:
+   - تحكم كامل بمعدل البت الصوتي (128k إلى 320k kbps).
+   - تحكم بدقة الفيديو الناتج (720p, 1080p, 1440p, 4K) ومعدل الإطارات (FPS).
+5. دعم كامل للغتين والمظهر:
+   - واجهة مستخدم تدعم اللغة العربية والإنجليزية بدقة واتجاهات صحيحة (RTL/LTR).
+   - نمط داكن مريح للعين ونمط فاتح أنيق.
+6. حزم جاهزة لجميع توزيعات لينكس:
+   - سكريبت أتمتة كامل يولد حزم: Deb, RPM, Arch Linux, AppImage, Flatpak, Tar.gz.
+
+---
+
+[English - Suitable for Portfolio Project Card & Case Study Modal]
+
+Project Title: Hawwil (حوّل) — Open-Source Media Converter & ID3 Cover Art Studio
+
+Overview:
+Hawwil is a modern, responsive cross-platform media processing tool built with Flutter and Dart. Designed to solve common media manipulation hurdles, it provides an intuitive, friction-free interface over FFmpeg and TagLib, giving creators and everyday users the power to convert audio/video files, embed custom album artwork, manage ID3 metadata, and process large file batches simultaneously.
+
+Core Features:
+1. Bi-Directional High-Fidelity Conversion:
+   - MP3 to MP4 video with custom or embedded album art and crisp audio.
+   - Video to MP3 extraction preserving original metadata and cover artwork.
+2. Artwork & Metadata Management:
+   - Automatic extraction of embedded ID3 APIC frames.
+   - Video frame scrubbing to extract precise video frames as cover thumbnails.
+   - Standalone MP3 tag/artwork editor that modifies tags in-place without re-encoding audio.
+3. Asynchronous Batch Queue:
+   - Drag-and-drop batch addition.
+   - Real-time progress trackers per-file and globally with cancel/retry mechanisms.
+4. Granular Output Customization:
+   - Audio bitrate tuning (128kbps to 320kbps).
+   - Video resolution scaling up to 4K UHD and configurable frame rates (FPS).
+   - Configurable custom output directories.
+5. Multilingual & Adaptive UI:
+   - Native RTL (Arabic) and LTR (English) localization.
+   - Polished Dark and Light themes adapted for Desktop, Mobile, and Web layouts.
+6. Universal Packaging for Linux:
+   - Dedicated build scripts for automated packaging across Deb, RPM, Arch Linux, Flatpak, and AppImage.
+
+
+================================================================================
+4. المكدس التقني والمهارات (Tech Stack & Skills)
+================================================================================
+
+- لغة البرمجة وإطار العمل (Framework & Language):
+  • Flutter SDK
+  • Dart (Null Safety, Async/Await, Streams)
+
+- معالجة الوسائط المتعددة (Multimedia & Native Engines):
+  • FFmpeg / FFprobe (CLI Process execution on Desktop / ffmpeg_kit_flutter_new on Mobile)
+  • TagLib / ID3 Parser (flutter_taglib for audio metadata & APIC picture frames)
+
+- معمارية التطبيق وإدارة الحالة (Architecture & State):
+  • Clean Controller/Service Architecture
+  • Asynchronous Stream & Future based queue management
+  • Responsive Multi-Platform Sync (Desktop, Mobile, Web)
+
+- واجهة المستخدم والتجربة (UI/UX & Localization):
+  • Material Design with custom bespoke theming (Dark / Light)
+  • Bi-directional layout (Arabic RTL / English LTR)
+  • Drag & Drop, File Picker, Media Preview
+
+- الأتمتة وهندسة الإصدار (DevOps & Packaging):
+  • Bash Scripting (`build_linux.sh`, `flatpak_linux.sh`)
+  • Linux Distribution Formats: Deb (APT), RPM (DNF/Zypper), Arch (.pkg.tar.zst), AppImage, Flatpak
+
+
+================================================================================
+5. أبرز التحديات الهندسية والحلول (Engineering Highlights & Problem Solving)
+================================================================================
+
+1. دمج محرك FFmpeg عبر منصات متعددة (Cross-Platform FFmpeg Integration):
+   - التحدي: تشغيل عمليات FFmpeg بكفاءة على أنظمة سطح المكتب (Linux, Windows, macOS) دون إثقال الذاكرة، مع تشغيله على الهواتف (Android) عبر مكتبات مخصصة.
+   - الحل: إنشاء واجهة تجريد موحدة (Service Abstraction Layer) تتواصل عبر `Process.start` على أنظمة سطح المكتب للتعامل المباشر مع مدخلات ومخرجات النظام، واستخدام `ffmpeg_kit_flutter_new` على الهواتف.
+
+2. معالجة وتعديل الأغلفة دون إعادة الترميز (In-Place ID3 Tag Editing):
+   - التحدي: تعديل صورة الغلاف المدمجة داخل ملف MP3 غالباً ما يتطلب إعادة ترميز الصوت بالكامل مما يستهلك وقتاً ويقلل الجودة.
+   - الحل: استخدام مكتبة TagLib لفحص وإعادة كتابة ترويسات ID3 v2.3/v2.4 وكتل الصور المدمجة (APIC frames) مباشرة في أجزاء من الثانية دون لمس البايتات الصوتية.
+
+3. معالجة الدفعات دون حظر واجهة المستخدم (Non-Blocking Batch Processing Queue):
+   - التحدي: الحفاظ على سلاسة واجهة المستخدم (60/120 FPS) أثناء معالجة مقاطع فيديو ثقيلة وملفات متعددة في الخلفية.
+   - الحل: إدارة رتل التحويل باستخدام Streams وتحديث نسب الإنجاز بشكل تفاعلي بالاعتماد على مخرجات تقدم FFmpeg المجدولة في الخلفية.
+
+4. الحزم المتعددة لمنظومة لينكس (Multi-Distro Linux Packaging):
+   - التحدي: توفير التطبيق لمستخدمي لينكس عبر مختلف مديري الحزم دون إجبار المستخدم على البناء اليدوي.
+   - الحل: كتابة سكريبت أتمتة متكامل (Bash Automation) يقوم بفحص الاعتماديات، وتجميع الكود الثنائي، وتوليد ملفات `.desktop` والأيقونات والحزم بصيغ: Deb, RPM, PKGBUILD, Flatpak, AppImage.
+
+
+================================================================================
+6. بيانات وروابط المشروع (Project Metadata & Links)
+================================================================================
+
+- اسم المشروع: حوّل (Hawwil)
+- المطور: حسام مجرشي (Hossam Majrashi)
+- معرف التطبيق: com.h.hawwil
+- رابط المستودع على GitHub:
+  https://github.com/Hossam-Majrashi/hawwil
+- الترخيص: MIT License (مفتوح المصدر)
+- المنصات المدعومة: Linux, Windows, macOS, Android, iOS, Web
+
+================================================================================
+نصيحة للاستخدام:
+- يمكنك نسخ قسم (2) مباشرة وإلصاقه في ملف الـ CV الخاص بك (سواء باللغة العربية أو الإنجليزية).
+- يمكنك نسخ قسم (1) و (3) و (4) لوضعه في كروت وصفحة المشاريع في موقع معرض أعمالك (Portfolio).
+================================================================================

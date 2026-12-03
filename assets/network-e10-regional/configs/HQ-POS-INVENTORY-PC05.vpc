@@ -1,0 +1,3 @@
+set pcname HQ-POS-INVENTORY-PC05
+ip dhcp
+save

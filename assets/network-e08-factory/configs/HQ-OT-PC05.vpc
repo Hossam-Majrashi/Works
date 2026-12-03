@@ -1,0 +1,3 @@
+set pcname HQ-OT-PC05
+ip dhcp
+save

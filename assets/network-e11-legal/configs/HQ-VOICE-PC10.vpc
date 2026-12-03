@@ -1,0 +1,3 @@
+set pcname HQ-VOICE-PC10
+ip dhcp
+save
