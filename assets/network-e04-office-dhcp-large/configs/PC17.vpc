@@ -1,0 +1,3 @@
+set pcname PC17
+ip dhcp
+save

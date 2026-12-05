@@ -1,0 +1,964 @@
+{
+  "project_id": "caa0a263-7ed6-5ada-9d58-f0e140db5a07",
+  "name": "e04-office-dhcp-large-gns3",
+  "type": "topology",
+  "revision": 9,
+  "version": "2.2.61",
+  "auto_start": false,
+  "auto_close": true,
+  "auto_open": false,
+  "scene_width": 1450,
+  "scene_height": 1200,
+  "zoom": 85,
+  "show_interface_labels": true,
+  "topology": {
+    "nodes": [
+      {
+        "node_id": "f69e58d1-516c-5735-96bf-1d33e38b9492",
+        "name": "DHCP-Server",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -280,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "DHCP-Server",
+          "x": -32,
+          "y": -30,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:45:5c:ea:2f:3c",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply configs/<name>.rsc once through Console."
+        }
+      },
+      {
+        "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+        "name": "SW1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -60,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "SW1",
+          "x": -32,
+          "y": -30,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 26,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:fe:52:a8:2d:f3",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply configs/<name>.rsc once through Console."
+        }
+      },
+      {
+        "node_id": "3cf66f4b-eb35-51ec-9816-d5e6af5a150c",
+        "name": "Server1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 340,
+        "y": -280,
+        "z": 1,
+        "symbol": ":/symbols/server.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "Server1\n192.168.1.10/24",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname Server1\nip 192.168.1.10/24 192.168.1.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "0f9b4461-4d76-53a6-bad9-11df6904e266",
+        "name": "PC1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -480,
+        "y": 160,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC1\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC1\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "3b1e3f66-853e-5e77-abe9-6103f5e956e3",
+        "name": "PC2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -320,
+        "y": 160,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC2\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC2\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "26eb7f73-68e4-5c09-bd9a-cd40eecb74dd",
+        "name": "PC3",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -160,
+        "y": 160,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC3\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC3\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "2e974b04-ff47-5886-83ef-4ac347bba008",
+        "name": "PC4",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": 160,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC4\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC4\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "8e0219c0-51dc-5654-9e69-108541a1e069",
+        "name": "PC5",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 160,
+        "y": 160,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC5\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC5\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "d7853782-ff13-5198-a3fb-b87708d34755",
+        "name": "PC6",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 320,
+        "y": 160,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC6\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC6\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "688fd8be-af74-5be7-921a-34fdab07297a",
+        "name": "PC7",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 480,
+        "y": 160,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC7\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC7\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "4b08605c-6602-5e6f-87cd-f21c94174d2b",
+        "name": "PC8",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -480,
+        "y": 305,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC8\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC8\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "b261a313-5abb-5e8a-8f6a-bf2f7660f41b",
+        "name": "PC9",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -320,
+        "y": 305,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC9\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC9\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "f7f6be4f-f9d6-5683-a7dc-c344b86a1c6e",
+        "name": "PC10",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -160,
+        "y": 305,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC10\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC10\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "78a88634-5555-5c26-b1c9-e11d89a61995",
+        "name": "PC11",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": 305,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC11\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC11\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "20a9c666-4c36-55e6-95d4-6451bde96e71",
+        "name": "PC12",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 160,
+        "y": 305,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC12\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC12\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "b347ccf8-743c-59da-a433-ff4c54aa241f",
+        "name": "PC13",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 320,
+        "y": 305,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC13\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC13\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "81997f05-30fe-5cdd-b288-a8a5032c9798",
+        "name": "PC14",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 480,
+        "y": 305,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC14\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC14\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "a2e652c1-bb50-5a68-8d4e-0728a2c765ac",
+        "name": "PC15",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -480,
+        "y": 450,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC15\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC15\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "8debf5ba-f2ab-582c-8c91-e5676fe203ab",
+        "name": "PC16",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -320,
+        "y": 450,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC16\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC16\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "3cc2c754-b1b1-5d0f-8b76-d5fd553ee241",
+        "name": "PC17",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -160,
+        "y": 450,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC17\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC17\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "0eefa31d-aa41-5fa2-83c0-fb4db0c62dfd",
+        "name": "PC18",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": 450,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC18\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC18\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "67e16bb2-58c6-5f5c-a668-fa16919d6edf",
+        "name": "PC19",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 160,
+        "y": 450,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC19\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC19\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "578f2dce-d85d-57ff-9b7b-6d6ced573592",
+        "name": "PC20",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 320,
+        "y": 450,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC20\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC20\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "c5f3a608-bde3-5d0c-afdf-6e9533e974f5",
+        "name": "PC21",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 480,
+        "y": 450,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC21\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC21\nip dhcp\nsave\n"
+        }
+      }
+    ],
+    "links": [
+      {
+        "link_id": "f75cbfa8-9f72-57f7-9c4e-4fe6d3f0e220",
+        "nodes": [
+          {
+            "node_id": "f69e58d1-516c-5735-96bf-1d33e38b9492",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 24,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "2bdf5fc9-47c0-5903-875e-083d86416afa",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "3cf66f4b-eb35-51ec-9816-d5e6af5a150c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "586cf5e1-ce42-56c3-aae2-d0d2ba48415e",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "0f9b4461-4d76-53a6-bad9-11df6904e266",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "63d8a56c-909d-57b8-8539-624bcb3b35a5",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "3b1e3f66-853e-5e77-abe9-6103f5e956e3",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "98abf2f2-5166-57d2-872b-39b6594d613b",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "26eb7f73-68e4-5c09-bd9a-cd40eecb74dd",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ded5acbe-e665-516e-8bf4-2f74f3171767",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "2e974b04-ff47-5886-83ef-4ac347bba008",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "bcf2f3ea-fa33-5d5d-86f0-7295b6de1ce5",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "8e0219c0-51dc-5654-9e69-108541a1e069",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "9e5c3cca-5f86-5502-b0a8-3759f5d07f9f",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 6,
+            "port_number": 0
+          },
+          {
+            "node_id": "d7853782-ff13-5198-a3fb-b87708d34755",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "5fe53071-db4d-5b87-ae77-115927b35422",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 7,
+            "port_number": 0
+          },
+          {
+            "node_id": "688fd8be-af74-5be7-921a-34fdab07297a",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "719fa91e-7561-56fd-b6d5-4263901db5d8",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 8,
+            "port_number": 0
+          },
+          {
+            "node_id": "4b08605c-6602-5e6f-87cd-f21c94174d2b",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "7ecec176-08f7-58c0-9ff6-e3f871d4bf41",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 9,
+            "port_number": 0
+          },
+          {
+            "node_id": "b261a313-5abb-5e8a-8f6a-bf2f7660f41b",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "13964057-a910-522a-8e76-be71420b63d1",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 10,
+            "port_number": 0
+          },
+          {
+            "node_id": "f7f6be4f-f9d6-5683-a7dc-c344b86a1c6e",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "15e4dc82-b4d0-5b25-b8f9-704ade5e93a0",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 11,
+            "port_number": 0
+          },
+          {
+            "node_id": "78a88634-5555-5c26-b1c9-e11d89a61995",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "98272e9e-05d9-5d7d-99a5-fc11b3605479",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 12,
+            "port_number": 0
+          },
+          {
+            "node_id": "20a9c666-4c36-55e6-95d4-6451bde96e71",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "78af5d15-6350-5cdf-a602-259ce36735a1",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 13,
+            "port_number": 0
+          },
+          {
+            "node_id": "b347ccf8-743c-59da-a433-ff4c54aa241f",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "f9ce499d-2429-5838-b4c2-0a284c9afd1d",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 14,
+            "port_number": 0
+          },
+          {
+            "node_id": "81997f05-30fe-5cdd-b288-a8a5032c9798",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "945489af-14ae-5f22-a25b-0b20e1dd0b25",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 15,
+            "port_number": 0
+          },
+          {
+            "node_id": "a2e652c1-bb50-5a68-8d4e-0728a2c765ac",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "419a6ed9-f5fc-51b3-ac97-c5fc54007b83",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 16,
+            "port_number": 0
+          },
+          {
+            "node_id": "8debf5ba-f2ab-582c-8c91-e5676fe203ab",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "3cba9b3f-6f3a-51a6-8836-5deda74e1fab",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 17,
+            "port_number": 0
+          },
+          {
+            "node_id": "3cc2c754-b1b1-5d0f-8b76-d5fd553ee241",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "082d51e8-c949-5dde-86f0-cc818e3d3790",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 18,
+            "port_number": 0
+          },
+          {
+            "node_id": "0eefa31d-aa41-5fa2-83c0-fb4db0c62dfd",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "5c6a52e8-504a-5d42-97b5-25ef773db294",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 19,
+            "port_number": 0
+          },
+          {
+            "node_id": "67e16bb2-58c6-5f5c-a668-fa16919d6edf",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ce72a5bb-181b-5ba1-b600-6e783819c749",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 20,
+            "port_number": 0
+          },
+          {
+            "node_id": "578f2dce-d85d-57ff-9b7b-6d6ced573592",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ca625293-9282-51ee-9d27-0cce542404e6",
+        "nodes": [
+          {
+            "node_id": "992ae9ca-a7bf-5c17-b3ee-46b5be47a402",
+            "adapter_number": 21,
+            "port_number": 0
+          },
+          {
+            "node_id": "c5f3a608-bde3-5d0c-afdf-6e9533e974f5",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      }
+    ],
+    "drawings": [
+      {
+        "drawing_id": "da3cd83a-c974-572b-aab3-36e0dfe20d10",
+        "x": -560,
+        "y": -400,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1120\" height=\"80\"><text x=\"560\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"#17233d\">04 | Expanded Office LAN — Central Router DHCP (24 Nodes)</text><text x=\"560\" y=\"62\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#334155\">DHCP-Server 192.168.1.1/24 | Pool OFFICE_PC .11-.254 | 21 PCs + Server1 (.10)</text></svg>"
+      },
+      {
+        "drawing_id": "2e12ff93-be50-5654-b54c-289574cc6324",
+        "x": -560,
+        "y": 85,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1120\" height=\"460\"><rect x=\"0\" y=\"0\" width=\"1120\" height=\"460\" rx=\"18\" fill=\"#dbeafe\" fill-opacity=\"0.45\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"20\" y=\"28\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e293b\">Office Floor 192.168.1.0/24 — 21 Workstations (DHCP)</text></svg>"
+      }
+    ],
+    "computes": []
+  }
+}

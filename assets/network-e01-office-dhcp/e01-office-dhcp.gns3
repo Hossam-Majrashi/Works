@@ -1,0 +1,394 @@
+{
+  "project_id": "147d79bb-9463-5d88-a53c-8c29915a892a",
+  "name": "e01-office-dhcp-gns3",
+  "type": "topology",
+  "revision": 9,
+  "version": "2.2.61",
+  "auto_start": false,
+  "auto_close": true,
+  "auto_open": false,
+  "scene_width": 1400,
+  "scene_height": 1000,
+  "zoom": 85,
+  "show_interface_labels": true,
+  "topology": {
+    "nodes": [
+      {
+        "node_id": "bc6577ef-890f-5b46-98c1-7da1169c84a4",
+        "name": "R1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -240,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "R1",
+          "x": -32,
+          "y": -30,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:51:56:65:c6:fe",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply configs/<name>.rsc once through Console."
+        }
+      },
+      {
+        "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+        "name": "SW1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -20,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "SW1",
+          "x": -32,
+          "y": -30,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 26,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:4b:fe:12:35:b9",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply configs/<name>.rsc once through Console."
+        }
+      },
+      {
+        "node_id": "4bc00d21-7559-5ab2-9599-f9b00ee4b44a",
+        "name": "PC1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -390,
+        "y": 220,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC1\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC1\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "0cc48c5d-84df-5990-aa9a-96432b9b00aa",
+        "name": "PC2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -260,
+        "y": 220,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC2\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC2\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "708ce4eb-f9c0-5876-9ad3-f3e177a5eb1c",
+        "name": "PC3",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -130,
+        "y": 220,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC3\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC3\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "79b94f89-c227-57e6-a29f-0fe09c7f024d",
+        "name": "PC4",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": 220,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC4\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC4\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "0d0f31ce-a13e-5420-81ea-9d0d900996e8",
+        "name": "PC5",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 130,
+        "y": 220,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC5\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC5\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "eb6fcabc-6411-5a70-a75f-1ff7198d5e8c",
+        "name": "PC6",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 260,
+        "y": 220,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC6\nDHCP",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC6\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "869d925f-774b-59e1-bd47-48732e8017af",
+        "name": "Printer1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 390,
+        "y": 220,
+        "z": 1,
+        "symbol": ":/symbols/affinity/circle/blue/printer.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "Printer1\n192.168.1.5/24",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname Printer1\nip 192.168.1.5/24 192.168.1.1\nsave\n"
+        }
+      }
+    ],
+    "links": [
+      {
+        "link_id": "c01b242f-7034-5689-b03f-4b97f5ff1db6",
+        "nodes": [
+          {
+            "node_id": "bc6577ef-890f-5b46-98c1-7da1169c84a4",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+            "adapter_number": 24,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "b5def1a9-78b2-5c2e-bddb-6a5f964f215f",
+        "nodes": [
+          {
+            "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "4bc00d21-7559-5ab2-9599-f9b00ee4b44a",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "7fe77adb-bb87-5755-9b00-ed1d43a2cb41",
+        "nodes": [
+          {
+            "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "0cc48c5d-84df-5990-aa9a-96432b9b00aa",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "3ec11815-8b1d-5281-a7fc-2bce6d5d88c7",
+        "nodes": [
+          {
+            "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "708ce4eb-f9c0-5876-9ad3-f3e177a5eb1c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "c311e05c-c0ad-54e4-acf6-29def0fd3635",
+        "nodes": [
+          {
+            "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "79b94f89-c227-57e6-a29f-0fe09c7f024d",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "027b64f7-2da5-5336-ab23-7570893e86ad",
+        "nodes": [
+          {
+            "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "0d0f31ce-a13e-5420-81ea-9d0d900996e8",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "66a0935d-7e72-563d-8914-ac5fe091081a",
+        "nodes": [
+          {
+            "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "eb6fcabc-6411-5a70-a75f-1ff7198d5e8c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "59c1abcd-8d54-5a4b-93f8-2a70168b4728",
+        "nodes": [
+          {
+            "node_id": "c60a861c-7a86-5c94-a46d-f1c8b78440c0",
+            "adapter_number": 6,
+            "port_number": 0
+          },
+          {
+            "node_id": "869d925f-774b-59e1-bd47-48732e8017af",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      }
+    ],
+    "drawings": [
+      {
+        "drawing_id": "968e97c9-5e02-5cdd-842d-e4485a39d6bd",
+        "x": -520,
+        "y": -370,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1040\" height=\"80\"><text x=\"520\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"#17233d\">01 | Office LAN — Router DHCP &amp; Static Printer</text><text x=\"520\" y=\"62\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#334155\">192.168.1.0/24 | Pool .11-.254 | Excluded .1-.10 (Printer .5)</text></svg>"
+      },
+      {
+        "drawing_id": "19e4c11b-87ba-5216-a726-4a3ebbfcbc93",
+        "x": -470,
+        "y": 110,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"220\"><rect x=\"0\" y=\"0\" width=\"960\" height=\"220\" rx=\"18\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"20\" y=\"28\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e293b\">Office LAN 192.168.1.0/24 (6 DHCP PCs + Static Printer 192.168.1.5)</text></svg>"
+      }
+    ],
+    "computes": []
+  }
+}

@@ -1,0 +1,3 @@
+set pcname Phone1
+ip dhcp
+save

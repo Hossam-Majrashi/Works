@@ -1,0 +1,9 @@
+device,interface,address,vlan
+R1,ether1,192.168.1.1/24,
+PC1,eth0,DHCP (192.168.1.11-254),
+PC2,eth0,DHCP (192.168.1.11-254),
+PC3,eth0,DHCP (192.168.1.11-254),
+PC4,eth0,DHCP (192.168.1.11-254),
+PC5,eth0,DHCP (192.168.1.11-254),
+PC6,eth0,DHCP (192.168.1.11-254),
+Printer1,eth0,192.168.1.5/24,

@@ -1,0 +1,108 @@
+{
+  "passed": false,
+  "basicChecksPassed": true,
+  "checks": [
+    {
+      "task": "RouterOS config R1",
+      "passed": true,
+      "output": "drop dst-address=192.168.30.0/24 \r\n      in-interface=vlan10 \r\n\r\n 8    chain=forward action=accept in-interface-list=LAN out-interface-list=LAN \r\n\r\n 9    chain=forward action=drop \r\n\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "RouterOS config SW1",
+      "passed": true,
+      "output": "tagged=ether7,ether8,ether9 \r\n\r\n 3 D ;;; added by pvid\r\n     bridge=br-lab vlan-ids=1 tagged=\"\" untagged=br-lab mvrp-forbidden=\"\" \r\n     current-tagged=\"\" current-untagged=br-lab \r\n\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "VPCS DHCP HR-PC1",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : HR-PC1[1]\r\nIP/MASK     : 192.168.10.254/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : \r\nDHCP SERVER : 192.168.10.1\r\nDHCP LEASE  : 28800, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 10076\r\nRHOST:PORT  : 127.0.0.1:10077\r\nMTU         : 1500\r\n\r\n\rHR-PC1> "
+    },
+    {
+      "task": "VPCS DHCP HR-PC2",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : HR-PC2[1]\r\nIP/MASK     : 192.168.10.253/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : \r\nDHCP SERVER : 192.168.10.1\r\nDHCP LEASE  : 28798, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 10078\r\nRHOST:PORT  : 127.0.0.1:10079\r\nMTU         : 1500\r\n\r\n\rHR-PC2> "
+    },
+    {
+      "task": "VPCS DHCP HR-PC3",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : HR-PC3[1]\r\nIP/MASK     : 192.168.10.252/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : \r\nDHCP SERVER : 192.168.10.1\r\nDHCP LEASE  : 28797, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:02\r\nLPORT       : 10080\r\nRHOST:PORT  : 127.0.0.1:10081\r\nMTU         : 1500\r\n\r\n\rHR-PC3> "
+    },
+    {
+      "task": "VPCS DHCP SALES-PC1",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : SALES-PC1[1]\r\nIP/MASK     : 192.168.20.254/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : \r\nDHCP SERVER : 192.168.20.1\r\nDHCP LEASE  : 28794, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:03\r\nLPORT       : 10082\r\nRHOST:PORT  : 127.0.0.1:10083\r\nMTU         : 1500\r\n\r\n\rSALES-PC1> "
+    },
+    {
+      "task": "VPCS DHCP SALES-PC2",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : SALES-PC2[1]\r\nIP/MASK     : 192.168.20.253/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : \r\nDHCP SERVER : 192.168.20.1\r\nDHCP LEASE  : 28792, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:04\r\nLPORT       : 10084\r\nRHOST:PORT  : 127.0.0.1:10085\r\nMTU         : 1500\r\n\r\n\rSALES-PC2> "
+    },
+    {
+      "task": "VPCS DHCP SALES-PC3",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : SALES-PC3[1]\r\nIP/MASK     : 192.168.20.252/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : \r\nDHCP SERVER : 192.168.20.1\r\nDHCP LEASE  : 28790, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:05\r\nLPORT       : 10086\r\nRHOST:PORT  : 127.0.0.1:10087\r\nMTU         : 1500\r\n\r\n\rSALES-PC3> "
+    },
+    {
+      "task": "VPCS DHCP IT-PC1",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : IT-PC1[1]\r\nIP/MASK     : 192.168.30.254/24\r\nGATEWAY     : 192.168.30.1\r\nDNS         : \r\nDHCP SERVER : 192.168.30.1\r\nDHCP LEASE  : 28788, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:06\r\nLPORT       : 10088\r\nRHOST:PORT  : 127.0.0.1:10089\r\nMTU         : 1500\r\n\r\n\rIT-PC1> "
+    },
+    {
+      "task": "VPCS DHCP IT-PC2",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : IT-PC2[1]\r\nIP/MASK     : 192.168.30.253/24\r\nGATEWAY     : 192.168.30.1\r\nDNS         : \r\nDHCP SERVER : 192.168.30.1\r\nDHCP LEASE  : 28787, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:07\r\nLPORT       : 10090\r\nRHOST:PORT  : 127.0.0.1:10091\r\nMTU         : 1500\r\n\r\n\rIT-PC2> "
+    },
+    {
+      "task": "VPCS DHCP IT-PC3",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : IT-PC3[1]\r\nIP/MASK     : 192.168.30.252/24\r\nGATEWAY     : 192.168.30.1\r\nDNS         : \r\nDHCP SERVER : 192.168.30.1\r\nDHCP LEASE  : 28785, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:08\r\nLPORT       : 10092\r\nRHOST:PORT  : 127.0.0.1:10093\r\nMTU         : 1500\r\n\r\n\rIT-PC3> "
+    },
+    {
+      "task": "DHCP pools assigned per VLAN",
+      "passed": true,
+      "output": "192.168.10.254 192.168.20.254 192.168.30.254"
+    },
+    {
+      "task": "HR -> SALES allowed",
+      "passed": true,
+      "output": "ping 192.168.20.254 -c 3\r\n\r\n84 bytes from 192.168.20.254 icmp_seq=1 ttl=63 time=1.114 ms\r\n84 bytes from 192.168.20.254 icmp_seq=2 ttl=63 time=0.925 ms\r\n84 bytes from 192.168.20.254 icmp_seq=3 ttl=63 time=1.017 ms\r\n\r\n\rHR-PC1> "
+    },
+    {
+      "task": "HR -> IT blocked by ACL",
+      "passed": true,
+      "output": "ping 192.168.30.254 -c 3\r\n\r\n192.168.30.254 icmp_seq=1 timeout\r\n192.168.30.254 icmp_seq=2 timeout\r\n192.168.30.254 icmp_seq=3 timeout\r\n\r\n\rHR-PC1> "
+    },
+    {
+      "task": "IT -> HR allowed",
+      "passed": true,
+      "output": "ping 192.168.10.254 -c 3\r\n\r\n84 bytes from 192.168.10.254 icmp_seq=1 ttl=63 time=0.841 ms\r\n84 bytes from 192.168.10.254 icmp_seq=2 ttl=63 time=0.775 ms\r\n84 bytes from 192.168.10.254 icmp_seq=3 ttl=63 time=0.893 ms\r\n\r\n\rIT-PC1> "
+    },
+    {
+      "task": "IT -> SALES allowed",
+      "passed": true,
+      "output": "ping 192.168.20.254 -c 3\r\n\r\n84 bytes from 192.168.20.254 icmp_seq=1 ttl=63 time=0.781 ms\r\n84 bytes from 192.168.20.254 icmp_seq=2 ttl=63 time=0.802 ms\r\n84 bytes from 192.168.20.254 icmp_seq=3 ttl=63 time=0.736 ms\r\n\r\n\rIT-PC1> "
+    },
+    {
+      "task": "Reopen login R1",
+      "passed": true,
+      "output": "    OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:26:43 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "Reopen login SW1",
+      "passed": true,
+      "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:26:47 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "Reopen HR -> IT still blocked",
+      "passed": true,
+      "output": "ping 192.168.30.251 -c 3\r\n\r\n192.168.30.251 icmp_seq=1 timeout\r\n192.168.30.251 icmp_seq=2 timeout\r\n192.168.30.251 icmp_seq=3 timeout\r\n\r\n\rHR-PC1> "
+    },
+    {
+      "task": "Reopen IT -> HR works",
+      "passed": true,
+      "output": "ping 192.168.10.251 -c 3\r\n\r\n84 bytes from 192.168.10.251 icmp_seq=1 ttl=63 time=0.521 ms\r\n84 bytes from 192.168.10.251 icmp_seq=2 ttl=63 time=0.539 ms\r\n84 bytes from 192.168.10.251 icmp_seq=3 ttl=63 time=0.768 ms\r\n\r\n\rIT-PC1> "
+    }
+  ],
+  "sourceSha256": "bdb9018df62dbb7ae6ae8353b813268246a953326fe7edae998eb1fdce522b7a",
+  "scope": "GNS3 2.2.61 + RouterOS 7.20.4 + VPCS basic functional & reopen verification for e06-business-secure-acl; not production/security certification."
+}

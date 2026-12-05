@@ -1,0 +1,3 @@
+set pcname SALES-PC3
+ip dhcp
+save

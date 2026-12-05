@@ -143,21 +143,37 @@
     current = project;
     previousFocus = link;
     const campus = project.labType === 'campus-ospf';
-    get('network-dialog-platform').textContent = campus ? 'محاكاة GNS3 · RouterOS 7 / VPCS' : 'محاكاة شبكات · RouterOS 7 / Linux / VPCS';
+    const ptMigrated = project.labType === 'pt-gns3';
+    const userLab = campus || ptMigrated;
+    get('network-dialog-platform').textContent = userLab ? 'محاكاة GNS3 · RouterOS 7 / VPCS' : 'محاكاة شبكات · RouterOS 7 / Linux / VPCS';
     get('network-dialog-warning').textContent = 'هذه إعدادات بداية لمختبر معزول على أجهزة CHR نظيفة؛ لا تُطبّقها على شبكة فعلية. عرّف LabPassword بكلمة مرور تختارها قبل التطبيق. لا تضع كلمات المرور أو مفاتيح VPN الخاصة في الموقع. الإعدادات لا تُطبّق تلقائيًا عند فتح GNS3. سجل الاختبارات الأساسية لا يمثل اختبار قبول شاملًا أو اعتمادًا أمنيًا.';
     get('network-dialog-download').textContent = 'تحميل مشروع GNS3';
-    get('network-business-summary').textContent = campus ? 'التصميم والمراجع وحدود المختبر' : 'احتياج الشركة والصلاحيات والمراجع وحدود المحاكاة';
-    get('network-policy-title').textContent = campus ? 'التوجيه بين الشبكات — كل VLANs مسموح لها العبور' : 'سياسة الحركة الموجّهة — Forward: السماح والمنع';
+    get('network-business-summary').textContent = userLab ? 'التصميم والمراجع وحدود المختبر' : 'احتياج الشركة والصلاحيات والمراجع وحدود المحاكاة';
+    get('network-policy-title').textContent = campus
+      ? 'التوجيه بين الشبكات — كل VLANs مسموح لها العبور'
+      : ptMigrated
+        ? (project.hasAcl ? 'سياسة الحركة الموجّهة — Forward: السماح والمنع' : project.hasRouter ? 'التوجيه والاتصال بين الشبكات' : 'عزل الطبقة الثانية — Layer 2 VLANs')
+        : 'سياسة الحركة الموجّهة — Forward: السماح والمنع';
     get('network-policy-note').textContent = campus
       ? 'الاتصال بين VLANs مسموح عند اكتمال المسارات؛ لا توجد قواعد forward تمنع الأقسام. حماية input تخص الراوتر نفسه فقط. فصل VLANs وحده ليس عزلًا أمنيًا بين الأقسام.'
-      : 'الردود established/related تُقبل أولًا. ترتيب القواعد التنفيذي في ملفات الأجهزة؛ قواعد input وDHCP/DNS إلى الراوتر منفصلة. VLAN وحدها لا تمنع اتصال الأجهزة داخلها.';
-    get('network-address-caption').textContent = campus ? 'العناوين الثابتة والواجهات — بوابات الحواسيب في دليل التنفيذ' : 'العناوين والواجهات — عناوين DHCP تُقرأ بعد التشغيل';
-    get('network-command-intro').textContent = campus
+      : ptMigrated
+        ? (project.hasAcl
+          ? 'الردود established/related تُقبل أولًا، ثم تُمنع حركة HR إلى IT مع السماح لبقية الأقسام ووصول IT الكامل.'
+          : project.hasRouter
+            ? 'الاتصال بين الشبكات أو الأقسام مسموح عند اكتمال التوجيه؛ حماية input تخص أجهزة الراوتر فقط.'
+            : 'السويتش يعمل في الطبقة الثانية فقط (ip-forward=no)؛ الأجهزة داخل كل VLAN تتواصل، بينما VLANs المختلفة معزولة.')
+        : 'الردود established/related تُقبل أولًا. ترتيب القواعد التنفيذي في ملفات الأجهزة؛ قواعد input وDHCP/DNS إلى الراوتر منفصلة. VLAN وحدها لا تمنع اتصال الأجهزة داخلها.';
+    get('network-address-caption').textContent = (campus || (ptMigrated && !project.hasDhcp)) ? 'العناوين الثابتة والواجهات — بوابات الحواسيب في دليل التنفيذ' : 'العناوين والواجهات — عناوين DHCP تُقرأ بعد التشغيل';
+    get('network-command-intro').textContent = userLab
       ? 'شرح إعدادات RouterOS 7 وVPCS الفعلية لهذا المشروع داخل GNS3. المطالبات للقراءة فقط؛ انسخ إعدادات الجهاز النظيفة من ملفه RSC أو VPC. لا تستخدم أوامر Cisco داخل CHR.'
       : 'دليل مرتب حسب الجهاز والوظيفة، بصياغة RouterOS وVPCS وLinux حسب نوع الجهاز. المطالبات مثل [admin@HQ-SW1] > للقراءة فقط ولا تُنسخ إلى الطرفية. إعدادات التطبيق النظيفة منفصلة أدناه.';
     get('network-raw-intro').textContent = campus
       ? 'ابدأ بالسويتشين والراوترين وعرّف LabPassword، ثم طبّق ملف كل جهاز مرة واحدة على جهاز نظيف. الحواسيب بعناوين ثابتة ولا يوجد DHCP. لا تعِد تطبيق الملفات على النسخة الخاصة المعدة والمختبرة.'
-      : 'ابدأ بالسويتشات والراوترات، ثم اطلب DHCP على VPCS. طبّق ملف الجهاز الصحيح فقط؛ ملفات vpn-peers تأتي بعد تبادل المفاتيح العامة. الأوامر الإضافية في المرجع العام ليست جزءًا من إعدادات التطبيق.';
+      : ptMigrated
+        ? (project.hasDhcp
+          ? 'ابدأ بأجهزة CHR وعرّف LabPassword، ثم طبّق ملف كل جهاز مرة واحدة على جهاز نظيف، ثم شغّل VPCS لطلب DHCP أو نفّذ ip dhcp وsave.'
+          : 'ابدأ بأجهزة CHR وعرّف LabPassword، ثم طبّق ملف كل جهاز مرة واحدة على جهاز نظيف. الحواسيب بعناوين ثابتة ولا يوجد DHCP.')
+        : 'ابدأ بالسويتشات والراوترات، ثم اطلب DHCP على VPCS. طبّق ملف الجهاز الصحيح فقط؛ ملفات vpn-peers تأتي بعد تبادل المفاتيح العامة. الأوامر الإضافية في المرجع العام ليست جزءًا من إعدادات التطبيق.';
     // Visible CV rank is separate from the original source/workspace number.
     const displayNumber = Number(link.closest('.network-card')?.dataset.networkDisplayNumber) || project.number;
     const rank = document.createElement('span');

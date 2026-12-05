@@ -1,0 +1,2469 @@
+{
+  "id": "e08-ospf-two-branches",
+  "number": 8,
+  "platform": "gns3",
+  "labType": "pt-gns3",
+  "enterprise": true,
+  "count": 20,
+  "title": "شبكة فرعين بـ OSPF وخوادم DHCP وطابعات وهواتف",
+  "en": "Two-Branch OSPF with Dedicated DHCP Servers, Printers & Phones",
+  "businessAr": "مشروع Packet Tracer منقول إلى GNS3 — شبكة فرعين متكاملة بـ OSPF وخادمي DHCP",
+  "description": "راوتران (R1 بـ Router-ID 1.1.1.1 وR2 بـ 2.2.2.2) مرتبطان عبر 10.0.0.0/30 بـ OSPF Area 0، مع سويتشين (192.168.10.3 و192.168.20.3) وخادمي DHCP مستقلين (192.168.10.2 و192.168.20.2) وعشرة حواسيب وطابعتين وهاتفين.",
+  "delta": "نقل مشروع OSPF الكامل إلى GNS3 مع تشغيل خادمي DHCP مستقلين فعليين وإصلاح وصلة الربط بين الراوترين لتطابق عناوين 10.0.0.0/30.",
+  "skills": [
+    "GNS3",
+    "RouterOS 7",
+    "VPCS",
+    "OSPFv2 Area 0",
+    "Dedicated DHCP"
+  ],
+  "hasDhcp": true,
+  "hasAcl": false,
+  "hasRouter": true,
+  "assetPath": "assets/network-e08-ospf-two-branches",
+  "downloadPath": "assets/enterprise-networks/e08-ospf-two-branches.zip",
+  "imageName": "shot1.png",
+  "imageWidth": 2400,
+  "imageHeight": 1800,
+  "equipment": {
+    "phones": 0,
+    "printers": 0,
+    "cameras": 0,
+    "nvr": 0
+  },
+  "linuxCount": 0,
+  "ramGiB": 1.5,
+  "chrCount": 6,
+  "vpcsCount": 14,
+  "layout": "e08-ospf-two-branches",
+  "limits": "محاكاة IPv4 معزولة منقولة من تصميمي في Packet Tracer إلى GNS3 (RouterOS 7 / VPCS). لا اتصال بالإنترنت الحقيقي. اختبرها على نسخة خاصة بعد تشغيل CHR وتطبيق الإعدادات.",
+  "commandNotes": [
+    "هذا مشروع GNS3 حقيقي بأجهزة وروابط فعلية، أُعيد بناؤه من مشروعي الأصلي في Packet Tracer (OSPF/1.pkt + OSPF - 2/1.pkt + OSPF-test.txt).",
+    "الأجهزة الشبكية تعمل بـ MikroTik CHR (RouterOS 7.20.4) والحواسيب بـ VPCS دون استخدام أي صور أو أوامر Cisco في التشغيل.",
+    "أوامر التشغيل النظيفة مفصولة في configs/؛ عرّف LabPassword محليًا قبل لصق ملفات .rsc عبر Serial Console.",
+    "محاكاة IPv4 معزولة منقولة من تصميمي في Packet Tracer إلى GNS3 (RouterOS 7 / VPCS). لا اتصال بالإنترنت الحقيقي. اختبرها على نسخة خاصة بعد تشغيل CHR وتطبيق الإعدادات.",
+    "هذا دليل قراءة وشرح، وليس سكربتًا للصق. انسخ إعدادات الجهاز من ملفه .rsc أو .vpc فقط.",
+    "في RouterOS تكون المطالبة مثل [admin@HQ-SW1] >. لا توجد أوضاع enable أو configure terminal؛ المسارات الكاملة تبدأ بـ /.",
+    "F1 للمساعدة وTab للإكمال. أسطر الأمثلة العامة مرجع اختياري، وليست إعدادات إضافية واجبة للمشروع.",
+    "RouterOS يحفظ تغييرات الإعدادات تلقائيًا. /export تصدير نصي وليس بديلًا عن حفظ مجلد GNS3 والأقراص.",
+    "إعادة التشغيل تقطع الاتصال. لا تنفذها أثناء التطبيق أو قبل حفظ نسخة عمل خارج الجهاز.",
+    "اختر كلمة مرور محلية قوية. تصنيفات Type 7 وType 5 ليست إعدادات RouterOS؛ لا نستخدم كلمات المرور القصيرة الواردة في المثال.",
+    "على سويتش Bridge توضع إدارة IP على الـ Bridge أو واجهة VLAN المناسبة، لا على منفذ عضو في الـ Bridge. المنفذ الموجّه في RouterOS يمكن أن يحمل IP.",
+    "الرموز YOUR_* و<...> قيم تستبدلها بنفسك، وليست أوامر صالحة للتطبيق كما هي."
+  ],
+  "commandReference": [
+    {
+      "title": "Basic & Show Commands — الأساسيات والفحص",
+      "description": "أوامر قراءة لا تغيّر إعدادات المختبر.",
+      "commands": [
+        {
+          "command": "/system identity print",
+          "explanation": "عرض اسم الجهاز والتأكد أنك في الجهاز المطلوب."
+        },
+        {
+          "command": "/system resource print",
+          "explanation": "عرض إصدار RouterOS والذاكرة والمعالج."
+        },
+        {
+          "command": "/interface print without-paging",
+          "explanation": "عرض الواجهات وحالة التشغيل دون توقف الصفحات."
+        }
+      ]
+    },
+    {
+      "title": "Clock & Time — الساعة والمنطقة الزمنية",
+      "description": "الساعة لا تثبت تاريخ إنجاز المشروع؛ لا نضع تاريخًا مصطنعًا.",
+      "commands": [
+        {
+          "command": "/system clock print",
+          "explanation": "عرض الوقت والمنطقة الزمنية الحالية."
+        },
+        {
+          "command": "/system clock set time-zone-name=Asia/Riyadh",
+          "explanation": "مثال اختياري لتغيير المنطقة الزمنية إلى الرياض، وليس ضبط التاريخ نفسه."
+        }
+      ]
+    },
+    {
+      "title": "Save, Export & Reboot — الحفظ والتصدير وإعادة التشغيل",
+      "description": "مرجع اختياري؛ أوامر التصدير والنسخ قد تُنشئ ملفات، وإعادة التشغيل تسبب انقطاعًا.",
+      "commands": [
+        {
+          "command": "/export",
+          "explanation": "عرض تصدير نصي للإعدادات؛ احفظه محليًا ولا تنشر الأسرار."
+        },
+        {
+          "command": "/export file=network-config",
+          "explanation": "إنشاء network-config.rsc داخل الجهاز. انسخه خارج الجهاز؛ الأسرار لا تُصدّر افتراضيًا."
+        },
+        {
+          "command": "/system reboot",
+          "explanation": "أمر اختياري يطلب تأكيد إعادة التشغيل؛ لا يُنفّذ ضمن إعدادات المشروع."
+        }
+      ]
+    }
+  ],
+  "commandGuides": [
+    {
+      "name": "R1",
+      "target": "R1",
+      "kind": "router",
+      "prompt": "[admin@R1] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=R1",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"",
+              "explanation": "إظهار رسالة تحذير عند الدخول؛ ليست آلية للتحكم بالصلاحيات."
+            }
+          ]
+        },
+        {
+          "title": "Layer 2 Scope — نطاق السويتش",
+          "description": "تعطيل توجيه IPv4 على سويتش التحويل؛ التوجيه والسياسة على Firewall.",
+          "commands": [
+            {
+              "command": "/ip settings set ip-forward=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address add address=192.168.10.1/24 interface=ether1",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            },
+            {
+              "command": "/ip address add address=10.0.0.1/30 interface=ether2",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            }
+          ]
+        },
+        {
+          "title": "OSPFv2 — التوجيه الديناميكي",
+          "description": "عملية OSPF والمنطقة وقوالب الواجهات؛ الجيرة على وصلة الراوترين فقط، وشبكات الأقسام تُعلن بواجهات سلبية.",
+          "commands": [
+            {
+              "command": "/routing ospf instance add name=ospf-v2 version=2 router-id=1.1.1.1",
+              "explanation": "إنشاء عملية OSPFv2 وتحديد Router ID فريد؛ الاسم محلي وليس رقم عملية Cisco."
+            },
+            {
+              "command": "/routing ospf area add name=backbone instance=ospf-v2 area-id=0.0.0.0",
+              "explanation": "إنشاء المنطقة الأساسية Area 0 وربطها بعملية OSPF المحددة."
+            },
+            {
+              "command": "/routing ospf interface-template add area=backbone interfaces=ether2 networks=10.0.0.0/30 type=broadcast",
+              "explanation": "إشراك وصلة الراوترين في OSPF Area 0 بنوع Ethernet broadcast وتوقيتاته الافتراضية؛ يجب تطابق المنطقة والشبكة على الطرفين."
+            },
+            {
+              "command": "/routing ospf interface-template add area=backbone interfaces=ether1 networks=192.168.10.0/24 passive",
+              "explanation": "إعلان شبكة VLAN في Area 0 دون إرسال Hello أو تكوين جيرة مع الحواسيب؛ passive لا يمنع توجيه بيانات المستخدمين."
+            }
+          ]
+        },
+        {
+          "title": "Firewall & Access — الجدار الناري والصلاحيات",
+          "description": "ترتيب قواعد السماح والمنع مهم. بعض اختبارات Ping يجب أن تفشل لإثبات العزل.",
+          "commands": [
+            {
+              "command": "/ip firewall filter add chain=input connection-state=established,related action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input connection-state=invalid action=drop",
+              "explanation": "المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input in-interface=ether2 src-address=10.0.0.2 protocol=ospf action=accept comment=\"OSPF peer\"",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input protocol=icmp src-address=192.168.0.0/16 action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input protocol=icmp src-address=10.0.0.0/30 action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input action=drop",
+              "explanation": "المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            }
+          ]
+        },
+        {
+          "title": "OSPFv2 — التوجيه الديناميكي",
+          "description": "عملية OSPF والمنطقة وقوالب الواجهات؛ الجيرة على وصلة الراوترين فقط، وشبكات الأقسام تُعلن بواجهات سلبية.",
+          "commands": [
+            {
+              "command": "/routing ospf neighbor print detail without-paging",
+              "explanation": "عرض الجيران وحالة التقارب؛ Full يثبت قيام الجيرة، لكنه وحده لا يثبت اتصال الحواسيب."
+            }
+          ]
+        },
+        {
+          "title": "Routing — التوجيه",
+          "description": "ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.",
+          "commands": [
+            {
+              "command": "/ip route print detail without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "R2",
+      "target": "R2",
+      "kind": "router",
+      "prompt": "[admin@R2] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=R2",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"",
+              "explanation": "إظهار رسالة تحذير عند الدخول؛ ليست آلية للتحكم بالصلاحيات."
+            }
+          ]
+        },
+        {
+          "title": "Layer 2 Scope — نطاق السويتش",
+          "description": "تعطيل توجيه IPv4 على سويتش التحويل؛ التوجيه والسياسة على Firewall.",
+          "commands": [
+            {
+              "command": "/ip settings set ip-forward=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address add address=192.168.20.1/24 interface=ether1",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            },
+            {
+              "command": "/ip address add address=10.0.0.2/30 interface=ether2",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            }
+          ]
+        },
+        {
+          "title": "OSPFv2 — التوجيه الديناميكي",
+          "description": "عملية OSPF والمنطقة وقوالب الواجهات؛ الجيرة على وصلة الراوترين فقط، وشبكات الأقسام تُعلن بواجهات سلبية.",
+          "commands": [
+            {
+              "command": "/routing ospf instance add name=ospf-v2 version=2 router-id=2.2.2.2",
+              "explanation": "إنشاء عملية OSPFv2 وتحديد Router ID فريد؛ الاسم محلي وليس رقم عملية Cisco."
+            },
+            {
+              "command": "/routing ospf area add name=backbone instance=ospf-v2 area-id=0.0.0.0",
+              "explanation": "إنشاء المنطقة الأساسية Area 0 وربطها بعملية OSPF المحددة."
+            },
+            {
+              "command": "/routing ospf interface-template add area=backbone interfaces=ether2 networks=10.0.0.0/30 type=broadcast",
+              "explanation": "إشراك وصلة الراوترين في OSPF Area 0 بنوع Ethernet broadcast وتوقيتاته الافتراضية؛ يجب تطابق المنطقة والشبكة على الطرفين."
+            },
+            {
+              "command": "/routing ospf interface-template add area=backbone interfaces=ether1 networks=192.168.20.0/24 passive",
+              "explanation": "إعلان شبكة VLAN في Area 0 دون إرسال Hello أو تكوين جيرة مع الحواسيب؛ passive لا يمنع توجيه بيانات المستخدمين."
+            }
+          ]
+        },
+        {
+          "title": "Firewall & Access — الجدار الناري والصلاحيات",
+          "description": "ترتيب قواعد السماح والمنع مهم. بعض اختبارات Ping يجب أن تفشل لإثبات العزل.",
+          "commands": [
+            {
+              "command": "/ip firewall filter add chain=input connection-state=established,related action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input connection-state=invalid action=drop",
+              "explanation": "المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input in-interface=ether2 src-address=10.0.0.1 protocol=ospf action=accept comment=\"OSPF peer\"",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input protocol=icmp src-address=192.168.0.0/16 action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input protocol=icmp src-address=10.0.0.0/30 action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input action=drop",
+              "explanation": "المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            }
+          ]
+        },
+        {
+          "title": "OSPFv2 — التوجيه الديناميكي",
+          "description": "عملية OSPF والمنطقة وقوالب الواجهات؛ الجيرة على وصلة الراوترين فقط، وشبكات الأقسام تُعلن بواجهات سلبية.",
+          "commands": [
+            {
+              "command": "/routing ospf neighbor print detail without-paging",
+              "explanation": "عرض الجيران وحالة التقارب؛ Full يثبت قيام الجيرة، لكنه وحده لا يثبت اتصال الحواسيب."
+            }
+          ]
+        },
+        {
+          "title": "Routing — التوجيه",
+          "description": "ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.",
+          "commands": [
+            {
+              "command": "/ip route print detail without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SW1",
+      "target": "SW1",
+      "kind": "switch",
+      "prompt": "[admin@SW1] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=SW1",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"",
+              "explanation": "إظهار رسالة تحذير عند الدخول؛ ليست آلية للتحكم بالصلاحيات."
+            }
+          ]
+        },
+        {
+          "title": "Layer 2 Scope — نطاق السويتش",
+          "description": "تعطيل توجيه IPv4 على سويتش التحويل؛ التوجيه والسياسة على Firewall.",
+          "commands": [
+            {
+              "command": "/ip settings set ip-forward=no",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "Switch, Bridge & Ports — السويتش والمنافذ",
+          "description": "ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.",
+          "commands": [
+            {
+              "command": "/interface bridge add name=br-lab protocol-mode=rstp vlan-filtering=no",
+              "explanation": "إنشاء Bridge للسويتش البرمجي؛ RSTP يحمي من حلقات الطبقة الثانية ضمن إمكانات المختبر."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether1 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether2 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether3 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether4 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether5 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether6 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether7 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether8 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether25 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address add address=192.168.10.3/24 interface=br-lab",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            }
+          ]
+        },
+        {
+          "title": "Routing — التوجيه",
+          "description": "ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.",
+          "commands": [
+            {
+              "command": "/ip route add dst-address=0.0.0.0/0 gateway=192.168.10.1",
+              "explanation": "إضافة مسار الوجهة عبر البوابة أو النفق المحدد؛ وجود مسار العودة شرط لنجاح الاتصال."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/interface ethernet set ether9 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether10 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether11 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether12 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether13 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether14 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether15 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether16 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether17 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether18 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether19 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether20 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether21 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether22 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether23 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether24 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether26 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "Switch, Bridge & Ports — السويتش والمنافذ",
+          "description": "ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.",
+          "commands": [
+            {
+              "command": "/interface bridge port print detail without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SW2",
+      "target": "SW2",
+      "kind": "switch",
+      "prompt": "[admin@SW2] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=SW2",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"",
+              "explanation": "إظهار رسالة تحذير عند الدخول؛ ليست آلية للتحكم بالصلاحيات."
+            }
+          ]
+        },
+        {
+          "title": "Layer 2 Scope — نطاق السويتش",
+          "description": "تعطيل توجيه IPv4 على سويتش التحويل؛ التوجيه والسياسة على Firewall.",
+          "commands": [
+            {
+              "command": "/ip settings set ip-forward=no",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "Switch, Bridge & Ports — السويتش والمنافذ",
+          "description": "ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.",
+          "commands": [
+            {
+              "command": "/interface bridge add name=br-lab protocol-mode=rstp vlan-filtering=no",
+              "explanation": "إنشاء Bridge للسويتش البرمجي؛ RSTP يحمي من حلقات الطبقة الثانية ضمن إمكانات المختبر."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether1 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether2 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether3 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether4 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether5 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether6 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether7 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether8 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether25 edge=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address add address=192.168.20.3/24 interface=br-lab",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            }
+          ]
+        },
+        {
+          "title": "Routing — التوجيه",
+          "description": "ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.",
+          "commands": [
+            {
+              "command": "/ip route add dst-address=0.0.0.0/0 gateway=192.168.20.1",
+              "explanation": "إضافة مسار الوجهة عبر البوابة أو النفق المحدد؛ وجود مسار العودة شرط لنجاح الاتصال."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/interface ethernet set ether9 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether10 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether11 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether12 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether13 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether14 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether15 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether16 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether17 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether18 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether19 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether20 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether21 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether22 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether23 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether24 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether26 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "Switch, Bridge & Ports — السويتش والمنافذ",
+          "description": "ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.",
+          "commands": [
+            {
+              "command": "/interface bridge port print detail without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DHCP-SRV1",
+      "target": "DHCP-SRV1",
+      "kind": "router",
+      "prompt": "[admin@DHCP-SRV1] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=DHCP-SRV1",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"",
+              "explanation": "إظهار رسالة تحذير عند الدخول؛ ليست آلية للتحكم بالصلاحيات."
+            }
+          ]
+        },
+        {
+          "title": "Layer 2 Scope — نطاق السويتش",
+          "description": "تعطيل توجيه IPv4 على سويتش التحويل؛ التوجيه والسياسة على Firewall.",
+          "commands": [
+            {
+              "command": "/ip settings set ip-forward=no",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address add address=192.168.10.2/24 interface=ether1",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            }
+          ]
+        },
+        {
+          "title": "Routing — التوجيه",
+          "description": "ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.",
+          "commands": [
+            {
+              "command": "/ip route add dst-address=0.0.0.0/0 gateway=192.168.10.1",
+              "explanation": "إضافة مسار الوجهة عبر البوابة أو النفق المحدد؛ وجود مسار العودة شرط لنجاح الاتصال."
+            }
+          ]
+        },
+        {
+          "title": "DHCP — توزيع العناوين",
+          "description": "تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.",
+          "commands": [
+            {
+              "command": "/ip pool add name=NET1 ranges=192.168.10.20-192.168.10.69",
+              "explanation": "إنشاء مجال العناوين الذي يوزعه DHCP، منفصلًا عن العناوين الثابتة للبوابة والسويتشات."
+            },
+            {
+              "command": "/ip dhcp-server add name=dhcp1 interface=ether1 address-pool=NET1 lease-time=8h disabled=no",
+              "explanation": "تشغيل DHCP على واجهة القسم وربطه بمجال العناوين ومدة التأجير."
+            },
+            {
+              "command": "/ip dhcp-server network add address=192.168.10.0/24 gateway=192.168.10.1 dns-server=192.168.10.1",
+              "explanation": "إرسال القناع والبوابة وDNS لعملاء هذا المجال عبر DHCP."
+            }
+          ]
+        },
+        {
+          "title": "Firewall & Access — الجدار الناري والصلاحيات",
+          "description": "ترتيب قواعد السماح والمنع مهم. بعض اختبارات Ping يجب أن تفشل لإثبات العزل.",
+          "commands": [
+            {
+              "command": "/ip firewall filter add chain=input connection-state=established,related action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input connection-state=invalid action=drop",
+              "explanation": "المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input in-interface=ether1 protocol=udp dst-port=67 action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input protocol=icmp action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input action=drop",
+              "explanation": "المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            }
+          ]
+        },
+        {
+          "title": "DHCP — توزيع العناوين",
+          "description": "تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.",
+          "commands": [
+            {
+              "command": "/ip dhcp-server lease print without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DHCP-SRV2",
+      "target": "DHCP-SRV2",
+      "kind": "router",
+      "prompt": "[admin@DHCP-SRV2] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=DHCP-SRV2",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"",
+              "explanation": "إظهار رسالة تحذير عند الدخول؛ ليست آلية للتحكم بالصلاحيات."
+            }
+          ]
+        },
+        {
+          "title": "Layer 2 Scope — نطاق السويتش",
+          "description": "تعطيل توجيه IPv4 على سويتش التحويل؛ التوجيه والسياسة على Firewall.",
+          "commands": [
+            {
+              "command": "/ip settings set ip-forward=no",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "IP Addressing — العناوين",
+          "description": "ضبط العنوان والقناع على الواجهة المناسبة أو فحصهما.",
+          "commands": [
+            {
+              "command": "/ip address add address=192.168.20.2/24 interface=ether1",
+              "explanation": "إسناد عنوان IP وقناعه للواجهة المذكورة؛ يجب ألا يتكرر العنوان على جهاز آخر."
+            }
+          ]
+        },
+        {
+          "title": "Routing — التوجيه",
+          "description": "ضبط البوابة ومسارات الشبكات؛ تحقق من مسار العودة أيضًا.",
+          "commands": [
+            {
+              "command": "/ip route add dst-address=0.0.0.0/0 gateway=192.168.20.1",
+              "explanation": "إضافة مسار الوجهة عبر البوابة أو النفق المحدد؛ وجود مسار العودة شرط لنجاح الاتصال."
+            }
+          ]
+        },
+        {
+          "title": "DHCP — توزيع العناوين",
+          "description": "تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.",
+          "commands": [
+            {
+              "command": "/ip pool add name=NET2 ranges=192.168.20.20-192.168.20.69",
+              "explanation": "إنشاء مجال العناوين الذي يوزعه DHCP، منفصلًا عن العناوين الثابتة للبوابة والسويتشات."
+            },
+            {
+              "command": "/ip dhcp-server add name=dhcp2 interface=ether1 address-pool=NET2 lease-time=8h disabled=no",
+              "explanation": "تشغيل DHCP على واجهة القسم وربطه بمجال العناوين ومدة التأجير."
+            },
+            {
+              "command": "/ip dhcp-server network add address=192.168.20.0/24 gateway=192.168.20.1 dns-server=192.168.20.1",
+              "explanation": "إرسال القناع والبوابة وDNS لعملاء هذا المجال عبر DHCP."
+            }
+          ]
+        },
+        {
+          "title": "Firewall & Access — الجدار الناري والصلاحيات",
+          "description": "ترتيب قواعد السماح والمنع مهم. بعض اختبارات Ping يجب أن تفشل لإثبات العزل.",
+          "commands": [
+            {
+              "command": "/ip firewall filter add chain=input connection-state=established,related action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input connection-state=invalid action=drop",
+              "explanation": "المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input in-interface=ether1 protocol=udp dst-port=67 action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input protocol=icmp action=accept",
+              "explanation": "السماح للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            },
+            {
+              "command": "/ip firewall filter add chain=input action=drop",
+              "explanation": "المنع للحزم المطابقة لشروط السطر في الوصول إلى الراوتر نفسه. تُفحص القواعد بالترتيب؛ established,related يسمح بردود الاتصالات المقبولة."
+            }
+          ]
+        },
+        {
+          "title": "DHCP — توزيع العناوين",
+          "description": "تحديد مجال التوزيع والبوابة وخادم DHCP للأقسام الموجودة.",
+          "commands": [
+            {
+              "command": "/ip dhcp-server lease print without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC1",
+      "target": "PC1",
+      "kind": "pc",
+      "prompt": "PC1>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC1",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC2",
+      "target": "PC2",
+      "kind": "pc",
+      "prompt": "PC2>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC2",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC3",
+      "target": "PC3",
+      "kind": "pc",
+      "prompt": "PC3>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC3",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC4",
+      "target": "PC4",
+      "kind": "pc",
+      "prompt": "PC4>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC4",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC5",
+      "target": "PC5",
+      "kind": "pc",
+      "prompt": "PC5>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC5",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Printer1",
+      "target": "Printer1",
+      "kind": "pc",
+      "prompt": "Printer1>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname Printer1",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip 192.168.10.10/24 192.168.10.1",
+              "explanation": "ضبط عنوان VPCS وقناعه يدويًا وفق خطة هذا المشروع."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phone1",
+      "target": "Phone1",
+      "kind": "pc",
+      "prompt": "Phone1>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname Phone1",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC6",
+      "target": "PC6",
+      "kind": "pc",
+      "prompt": "PC6>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC6",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC7",
+      "target": "PC7",
+      "kind": "pc",
+      "prompt": "PC7>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC7",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC8",
+      "target": "PC8",
+      "kind": "pc",
+      "prompt": "PC8>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC8",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC9",
+      "target": "PC9",
+      "kind": "pc",
+      "prompt": "PC9>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC9",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC10",
+      "target": "PC10",
+      "kind": "pc",
+      "prompt": "PC10>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC10",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Printer2",
+      "target": "Printer2",
+      "kind": "pc",
+      "prompt": "Printer2>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname Printer2",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip 192.168.20.10/24 192.168.20.1",
+              "explanation": "ضبط عنوان VPCS وقناعه يدويًا وفق خطة هذا المشروع."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phone2",
+      "target": "Phone2",
+      "kind": "pc",
+      "prompt": "Phone2>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname Phone2",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip dhcp",
+              "explanation": "طلب عنوان تلقائي؛ نفّذه بعد جاهزية الراوتر وخادم DHCP."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceSha256": "1ca94e591a9c60db5cb06326d689cbc4bb947c2fd94435451ab6d59a6b4c48a1",
+  "devices": [
+    {
+      "name": "R1",
+      "kind": "router",
+      "file": "configs/R1.rsc",
+      "role": "router"
+    },
+    {
+      "name": "R2",
+      "kind": "router",
+      "file": "configs/R2.rsc",
+      "role": "router"
+    },
+    {
+      "name": "SW1",
+      "kind": "switch",
+      "file": "configs/SW1.rsc",
+      "role": "switch"
+    },
+    {
+      "name": "SW2",
+      "kind": "switch",
+      "file": "configs/SW2.rsc",
+      "role": "switch"
+    },
+    {
+      "name": "DHCP-SRV1",
+      "kind": "router",
+      "file": "configs/DHCP-SRV1.rsc",
+      "role": "dhcp-server"
+    },
+    {
+      "name": "DHCP-SRV2",
+      "kind": "router",
+      "file": "configs/DHCP-SRV2.rsc",
+      "role": "dhcp-server"
+    },
+    {
+      "name": "PC1",
+      "kind": "pc",
+      "file": "configs/PC1.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC2",
+      "kind": "pc",
+      "file": "configs/PC2.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC3",
+      "kind": "pc",
+      "file": "configs/PC3.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC4",
+      "kind": "pc",
+      "file": "configs/PC4.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC5",
+      "kind": "pc",
+      "file": "configs/PC5.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "Printer1",
+      "kind": "pc",
+      "file": "configs/Printer1.vpc",
+      "role": "printer"
+    },
+    {
+      "name": "Phone1",
+      "kind": "pc",
+      "file": "configs/Phone1.vpc",
+      "role": "phone"
+    },
+    {
+      "name": "PC6",
+      "kind": "pc",
+      "file": "configs/PC6.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC7",
+      "kind": "pc",
+      "file": "configs/PC7.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC8",
+      "kind": "pc",
+      "file": "configs/PC8.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC9",
+      "kind": "pc",
+      "file": "configs/PC9.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC10",
+      "kind": "pc",
+      "file": "configs/PC10.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "Printer2",
+      "kind": "pc",
+      "file": "configs/Printer2.vpc",
+      "role": "printer"
+    },
+    {
+      "name": "Phone2",
+      "kind": "pc",
+      "file": "configs/Phone2.vpc",
+      "role": "phone"
+    }
+  ],
+  "configs": [
+    {
+      "name": "R1",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=R1\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"\n/ip settings set ip-forward=yes\n/ip address add address=192.168.10.1/24 interface=ether1\n/ip address add address=10.0.0.1/30 interface=ether2\n/routing ospf instance add name=ospf-v2 version=2 router-id=1.1.1.1\n/routing ospf area add name=backbone instance=ospf-v2 area-id=0.0.0.0\n/routing ospf interface-template add area=backbone interfaces=ether2 networks=10.0.0.0/30 type=broadcast\n/routing ospf interface-template add area=backbone interfaces=ether1 networks=192.168.10.0/24 passive\n/ip firewall filter add chain=input connection-state=established,related action=accept\n/ip firewall filter add chain=input connection-state=invalid action=drop\n/ip firewall filter add chain=input in-interface=ether2 src-address=10.0.0.2 protocol=ospf action=accept comment=\"OSPF peer\"\n/ip firewall filter add chain=input protocol=icmp src-address=192.168.0.0/16 action=accept\n/ip firewall filter add chain=input protocol=icmp src-address=10.0.0.0/30 action=accept\n/ip firewall filter add chain=input action=drop\n/routing ospf neighbor print detail without-paging\n/ip route print detail without-paging\n"
+    },
+    {
+      "name": "R2",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=R2\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"\n/ip settings set ip-forward=yes\n/ip address add address=192.168.20.1/24 interface=ether1\n/ip address add address=10.0.0.2/30 interface=ether2\n/routing ospf instance add name=ospf-v2 version=2 router-id=2.2.2.2\n/routing ospf area add name=backbone instance=ospf-v2 area-id=0.0.0.0\n/routing ospf interface-template add area=backbone interfaces=ether2 networks=10.0.0.0/30 type=broadcast\n/routing ospf interface-template add area=backbone interfaces=ether1 networks=192.168.20.0/24 passive\n/ip firewall filter add chain=input connection-state=established,related action=accept\n/ip firewall filter add chain=input connection-state=invalid action=drop\n/ip firewall filter add chain=input in-interface=ether2 src-address=10.0.0.1 protocol=ospf action=accept comment=\"OSPF peer\"\n/ip firewall filter add chain=input protocol=icmp src-address=192.168.0.0/16 action=accept\n/ip firewall filter add chain=input protocol=icmp src-address=10.0.0.0/30 action=accept\n/ip firewall filter add chain=input action=drop\n/routing ospf neighbor print detail without-paging\n/ip route print detail without-paging\n"
+    },
+    {
+      "name": "SW1",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=SW1\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"\n/ip settings set ip-forward=no\n/interface bridge add name=br-lab protocol-mode=rstp vlan-filtering=no\n/interface bridge port add bridge=br-lab interface=ether1 edge=yes\n/interface bridge port add bridge=br-lab interface=ether2 edge=yes\n/interface bridge port add bridge=br-lab interface=ether3 edge=yes\n/interface bridge port add bridge=br-lab interface=ether4 edge=yes\n/interface bridge port add bridge=br-lab interface=ether5 edge=yes\n/interface bridge port add bridge=br-lab interface=ether6 edge=yes\n/interface bridge port add bridge=br-lab interface=ether7 edge=yes\n/interface bridge port add bridge=br-lab interface=ether8 edge=yes\n/interface bridge port add bridge=br-lab interface=ether25 edge=yes\n/ip address add address=192.168.10.3/24 interface=br-lab\n/ip route add dst-address=0.0.0.0/0 gateway=192.168.10.1\n/interface ethernet set ether9 disabled=yes\n/interface ethernet set ether10 disabled=yes\n/interface ethernet set ether11 disabled=yes\n/interface ethernet set ether12 disabled=yes\n/interface ethernet set ether13 disabled=yes\n/interface ethernet set ether14 disabled=yes\n/interface ethernet set ether15 disabled=yes\n/interface ethernet set ether16 disabled=yes\n/interface ethernet set ether17 disabled=yes\n/interface ethernet set ether18 disabled=yes\n/interface ethernet set ether19 disabled=yes\n/interface ethernet set ether20 disabled=yes\n/interface ethernet set ether21 disabled=yes\n/interface ethernet set ether22 disabled=yes\n/interface ethernet set ether23 disabled=yes\n/interface ethernet set ether24 disabled=yes\n/interface ethernet set ether26 disabled=yes\n/interface bridge port print detail without-paging\n"
+    },
+    {
+      "name": "SW2",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=SW2\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"\n/ip settings set ip-forward=no\n/interface bridge add name=br-lab protocol-mode=rstp vlan-filtering=no\n/interface bridge port add bridge=br-lab interface=ether1 edge=yes\n/interface bridge port add bridge=br-lab interface=ether2 edge=yes\n/interface bridge port add bridge=br-lab interface=ether3 edge=yes\n/interface bridge port add bridge=br-lab interface=ether4 edge=yes\n/interface bridge port add bridge=br-lab interface=ether5 edge=yes\n/interface bridge port add bridge=br-lab interface=ether6 edge=yes\n/interface bridge port add bridge=br-lab interface=ether7 edge=yes\n/interface bridge port add bridge=br-lab interface=ether8 edge=yes\n/interface bridge port add bridge=br-lab interface=ether25 edge=yes\n/ip address add address=192.168.20.3/24 interface=br-lab\n/ip route add dst-address=0.0.0.0/0 gateway=192.168.20.1\n/interface ethernet set ether9 disabled=yes\n/interface ethernet set ether10 disabled=yes\n/interface ethernet set ether11 disabled=yes\n/interface ethernet set ether12 disabled=yes\n/interface ethernet set ether13 disabled=yes\n/interface ethernet set ether14 disabled=yes\n/interface ethernet set ether15 disabled=yes\n/interface ethernet set ether16 disabled=yes\n/interface ethernet set ether17 disabled=yes\n/interface ethernet set ether18 disabled=yes\n/interface ethernet set ether19 disabled=yes\n/interface ethernet set ether20 disabled=yes\n/interface ethernet set ether21 disabled=yes\n/interface ethernet set ether22 disabled=yes\n/interface ethernet set ether23 disabled=yes\n/interface ethernet set ether24 disabled=yes\n/interface ethernet set ether26 disabled=yes\n/interface bridge port print detail without-paging\n"
+    },
+    {
+      "name": "DHCP-SRV1",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=DHCP-SRV1\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"\n/ip settings set ip-forward=no\n/ip address add address=192.168.10.2/24 interface=ether1\n/ip route add dst-address=0.0.0.0/0 gateway=192.168.10.1\n/ip pool add name=NET1 ranges=192.168.10.20-192.168.10.69\n/ip dhcp-server add name=dhcp1 interface=ether1 address-pool=NET1 lease-time=8h disabled=no\n/ip dhcp-server network add address=192.168.10.0/24 gateway=192.168.10.1 dns-server=192.168.10.1\n/ip firewall filter add chain=input connection-state=established,related action=accept\n/ip firewall filter add chain=input connection-state=invalid action=drop\n/ip firewall filter add chain=input in-interface=ether1 protocol=udp dst-port=67 action=accept\n/ip firewall filter add chain=input protocol=icmp action=accept\n/ip firewall filter add chain=input action=drop\n/ip dhcp-server lease print without-paging\n"
+    },
+    {
+      "name": "DHCP-SRV2",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=DHCP-SRV2\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"\n/ip settings set ip-forward=no\n/ip address add address=192.168.20.2/24 interface=ether1\n/ip route add dst-address=0.0.0.0/0 gateway=192.168.20.1\n/ip pool add name=NET2 ranges=192.168.20.20-192.168.20.69\n/ip dhcp-server add name=dhcp2 interface=ether1 address-pool=NET2 lease-time=8h disabled=no\n/ip dhcp-server network add address=192.168.20.0/24 gateway=192.168.20.1 dns-server=192.168.20.1\n/ip firewall filter add chain=input connection-state=established,related action=accept\n/ip firewall filter add chain=input connection-state=invalid action=drop\n/ip firewall filter add chain=input in-interface=ether1 protocol=udp dst-port=67 action=accept\n/ip firewall filter add chain=input protocol=icmp action=accept\n/ip firewall filter add chain=input action=drop\n/ip dhcp-server lease print without-paging\n"
+    },
+    {
+      "name": "PC1",
+      "commands": "set pcname PC1\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC2",
+      "commands": "set pcname PC2\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC3",
+      "commands": "set pcname PC3\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC4",
+      "commands": "set pcname PC4\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC5",
+      "commands": "set pcname PC5\nip dhcp\nsave\n"
+    },
+    {
+      "name": "Printer1",
+      "commands": "set pcname Printer1\nip 192.168.10.10/24 192.168.10.1\nsave\n"
+    },
+    {
+      "name": "Phone1",
+      "commands": "set pcname Phone1\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC6",
+      "commands": "set pcname PC6\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC7",
+      "commands": "set pcname PC7\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC8",
+      "commands": "set pcname PC8\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC9",
+      "commands": "set pcname PC9\nip dhcp\nsave\n"
+    },
+    {
+      "name": "PC10",
+      "commands": "set pcname PC10\nip dhcp\nsave\n"
+    },
+    {
+      "name": "Printer2",
+      "commands": "set pcname Printer2\nip 192.168.20.10/24 192.168.20.1\nsave\n"
+    },
+    {
+      "name": "Phone2",
+      "commands": "set pcname Phone2\nip dhcp\nsave\n"
+    }
+  ],
+  "verification": {
+    "passed": false,
+    "basicChecksPassed": true,
+    "checks": [
+      {
+        "task": "RouterOS config R1",
+        "passed": true,
+        "output": " DAc   dst-address=192.168.10.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.10.1%ether1 \r\n\r\n\r\r\r[admin@R1] > "
+      },
+      {
+        "task": "RouterOS config R2",
+        "passed": true,
+        "output": " DAc   dst-address=192.168.20.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.20.1%ether1 \r\n\r\n\r\r\r[admin@R2] > "
+      },
+      {
+        "task": "RouterOS config SW1",
+        "passed": true,
+        "output": "stacking=no \r\n       bpdu-guard=no trusted=no mvrp-registrar-state=normal \r\n       mvrp-applicant-state=normal-participant \r\n       multicast-router=temporary-query fast-leave=no \r\n\r\n\r\r\r[admin@SW1] > "
+      },
+      {
+        "task": "RouterOS config SW2",
+        "passed": true,
+        "output": "stacking=no \r\n       bpdu-guard=no trusted=no mvrp-registrar-state=normal \r\n       mvrp-applicant-state=normal-participant \r\n       multicast-router=temporary-query fast-leave=no \r\n\r\n\r\r\r[admin@SW2] > "
+      },
+      {
+        "task": "RouterOS config DHCP-SRV1",
+        "passed": true,
+        "output": "t protocol=icmp action=acc\r\nept\r\n\r\r\r\r[admin@DHCP-SRV1] > /ip firewall filter add chain=input action=drop\r\n\r\r\r\r[admin@DHCP-SRV1] > /ip dhcp-server lease print without-paging\r\n\r\r\n\r\r\r[admin@DHCP-SRV1] > "
+      },
+      {
+        "task": "RouterOS config DHCP-SRV2",
+        "passed": true,
+        "output": "t protocol=icmp action=acc\r\nept\r\n\r\r\r\r[admin@DHCP-SRV2] > /ip firewall filter add chain=input action=drop\r\n\r\r\r\r[admin@DHCP-SRV2] > /ip dhcp-server lease print without-paging\r\n\r\r\n\r\r\r[admin@DHCP-SRV2] > "
+      },
+      {
+        "task": "VPCS DHCP PC1",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC1[1]\r\nIP/MASK     : 192.168.10.69/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28799, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 10154\r\nRHOST:PORT  : 127.0.0.1:10155\r\nMTU         : 1500\r\n\r\n\rPC1> "
+      },
+      {
+        "task": "VPCS DHCP PC2",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC2[1]\r\nIP/MASK     : 192.168.10.68/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28797, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 10156\r\nRHOST:PORT  : 127.0.0.1:10157\r\nMTU         : 1500\r\n\r\n\rPC2> "
+      },
+      {
+        "task": "VPCS DHCP PC3",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC3[1]\r\nIP/MASK     : 192.168.10.67/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28795, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:02\r\nLPORT       : 10158\r\nRHOST:PORT  : 127.0.0.1:10159\r\nMTU         : 1500\r\n\r\n\rPC3> "
+      },
+      {
+        "task": "VPCS DHCP PC4",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC4[1]\r\nIP/MASK     : 192.168.10.66/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28793, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:03\r\nLPORT       : 10160\r\nRHOST:PORT  : 127.0.0.1:10161\r\nMTU         : 1500\r\n\r\n\rPC4> "
+      },
+      {
+        "task": "VPCS DHCP PC5",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC5[1]\r\nIP/MASK     : 192.168.10.65/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28792, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:04\r\nLPORT       : 10162\r\nRHOST:PORT  : 127.0.0.1:10163\r\nMTU         : 1500\r\n\r\n\rPC5> "
+      },
+      {
+        "task": "VPCS static IP Printer1",
+        "passed": true,
+        "output": "192.168.10.10"
+      },
+      {
+        "task": "VPCS DHCP Phone1",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : Phone1[1]\r\nIP/MASK     : 192.168.10.64/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28789, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:06\r\nLPORT       : 10166\r\nRHOST:PORT  : 127.0.0.1:10167\r\nMTU         : 1500\r\n\r\n\rPhone1> "
+      },
+      {
+        "task": "VPCS DHCP PC6",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC6[1]\r\nIP/MASK     : 192.168.20.69/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28787, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:07\r\nLPORT       : 10168\r\nRHOST:PORT  : 127.0.0.1:10169\r\nMTU         : 1500\r\n\r\n\rPC6> "
+      },
+      {
+        "task": "VPCS DHCP PC7",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC7[1]\r\nIP/MASK     : 192.168.20.68/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28786, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:08\r\nLPORT       : 10170\r\nRHOST:PORT  : 127.0.0.1:10171\r\nMTU         : 1500\r\n\r\n\rPC7> "
+      },
+      {
+        "task": "VPCS DHCP PC8",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC8[1]\r\nIP/MASK     : 192.168.20.67/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28784, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:09\r\nLPORT       : 10172\r\nRHOST:PORT  : 127.0.0.1:10173\r\nMTU         : 1500\r\n\r\n\rPC8> "
+      },
+      {
+        "task": "VPCS DHCP PC9",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC9[1]\r\nIP/MASK     : 192.168.20.66/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28782, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:0a\r\nLPORT       : 10174\r\nRHOST:PORT  : 127.0.0.1:10175\r\nMTU         : 1500\r\n\r\n\rPC9> "
+      },
+      {
+        "task": "VPCS DHCP PC10",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : PC10[1]\r\nIP/MASK     : 192.168.20.65/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28780, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:0b\r\nLPORT       : 10176\r\nRHOST:PORT  : 127.0.0.1:10177\r\nMTU         : 1500\r\n\r\n\rPC10> "
+      },
+      {
+        "task": "VPCS static IP Printer2",
+        "passed": true,
+        "output": "192.168.20.10"
+      },
+      {
+        "task": "VPCS DHCP Phone2",
+        "passed": true,
+        "output": "show ip\r\n\r\nNAME        : Phone2[1]\r\nIP/MASK     : 192.168.20.64/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28778, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:0d\r\nLPORT       : 10180\r\nRHOST:PORT  : 127.0.0.1:10181\r\nMTU         : 1500\r\n\r\n\rPhone2> "
+      },
+      {
+        "task": "R1 OSPF Full & 192.168.20.0/24",
+        "passed": true,
+        "output": "table=main gateway=ether2 \r\n         immediate-gw=ether2 distance=0 scope=10 target-scope=5 \r\n         local-address=10.0.0.1%ether2 \r\n\r\n   DAc   dst-address=192.168.10.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.10.1%ether1 \r\n\r\n   DAo   dst-address=192.168.20.0/24 routing-table=main gateway=10.0.0.2%ether2\r\n         immediate-gw=10.0.0.2%ether2 distance=110 scope=20 target-scope=10 \r\n\r\n\r\r\r[admin@R1] > "
+      },
+      {
+        "task": "R2 OSPF Full & 192.168.10.0/24",
+        "passed": true,
+        "output": "table=main gateway=ether2 \r\n         immediate-gw=ether2 distance=0 scope=10 target-scope=5 \r\n         local-address=10.0.0.2%ether2 \r\n\r\n   DAo   dst-address=192.168.10.0/24 routing-table=main gateway=10.0.0.1%ether2\r\n         immediate-gw=10.0.0.1%ether2 distance=110 scope=20 target-scope=10 \r\n\r\n   DAc   dst-address=192.168.20.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.20.1%ether1 \r\n\r\n\r\r\r[admin@R2] > "
+      },
+      {
+        "task": "DHCP-SRV1/2 assigned .20+ IPs",
+        "passed": true,
+        "output": "192.168.20.69 192.168.20.64"
+      },
+      {
+        "task": "Branch1 PC1 -> Branch2 PC6",
+        "passed": true,
+        "output": "ping 192.168.20.69 -c 3\r\n\r\n84 bytes from 192.168.20.69 icmp_seq=1 ttl=62 time=1.737 ms\r\n84 bytes from 192.168.20.69 icmp_seq=2 ttl=62 time=1.141 ms\r\n84 bytes from 192.168.20.69 icmp_seq=3 ttl=62 time=1.245 ms\r\n\r\n\rPC1> "
+      },
+      {
+        "task": "Branch1 PC1 -> Printer2",
+        "passed": true,
+        "output": "ping 192.168.20.10 -c 3\r\n\r\n84 bytes from 192.168.20.10 icmp_seq=1 ttl=62 time=1.541 ms\r\n84 bytes from 192.168.20.10 icmp_seq=2 ttl=62 time=8.064 ms\r\n84 bytes from 192.168.20.10 icmp_seq=3 ttl=62 time=1.369 ms\r\n\r\n\rPC1> "
+      },
+      {
+        "task": "Branch1 PC1 -> SW2 (192.168.20.3)",
+        "passed": true,
+        "output": "ping 192.168.20.3 -c 3\r\n\r\n84 bytes from 192.168.20.3 icmp_seq=1 ttl=62 time=0.951 ms\r\n84 bytes from 192.168.20.3 icmp_seq=2 ttl=62 time=0.721 ms\r\n84 bytes from 192.168.20.3 icmp_seq=3 ttl=62 time=0.742 ms\r\n\r\n\rPC1> "
+      },
+      {
+        "task": "Phone1 -> Phone2",
+        "passed": true,
+        "output": "ping 192.168.20.64 -c 3\r\n\r\n84 bytes from 192.168.20.64 icmp_seq=1 ttl=62 time=1.692 ms\r\n84 bytes from 192.168.20.64 icmp_seq=2 ttl=62 time=1.082 ms\r\n84 bytes from 192.168.20.64 icmp_seq=3 ttl=62 time=1.268 ms\r\n\r\n\rPhone1> "
+      },
+      {
+        "task": "Reopen login R1",
+        "passed": true,
+        "output": "    OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:31 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@R1] > "
+      },
+      {
+        "task": "Reopen login R2",
+        "passed": true,
+        "output": "    OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:35 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@R2] > "
+      },
+      {
+        "task": "Reopen login SW1",
+        "passed": true,
+        "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:39 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW1] > "
+      },
+      {
+        "task": "Reopen login SW2",
+        "passed": true,
+        "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:42 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW2] > "
+      },
+      {
+        "task": "Reopen login DHCP-SRV1",
+        "passed": true,
+        "output": "OOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:46 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@DHCP-SRV1] > "
+      },
+      {
+        "task": "Reopen login DHCP-SRV2",
+        "passed": true,
+        "output": "OOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:50 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@DHCP-SRV2] > "
+      },
+      {
+        "task": "Reopen PC1 -> Printer2",
+        "passed": true,
+        "output": "ping 192.168.20.10 -c 3\r\n\r\n84 bytes from 192.168.20.10 icmp_seq=1 ttl=62 time=3.453 ms\r\n84 bytes from 192.168.20.10 icmp_seq=2 ttl=62 time=0.904 ms\r\n84 bytes from 192.168.20.10 icmp_seq=3 ttl=62 time=0.851 ms\r\n\r\n\rPC1> "
+      }
+    ],
+    "sourceSha256": "1ca94e591a9c60db5cb06326d689cbc4bb947c2fd94435451ab6d59a6b4c48a1",
+    "scope": "GNS3 2.2.61 + RouterOS 7.20.4 + VPCS basic functional & reopen verification for e08-ospf-two-branches; not production/security certification."
+  },
+  "addresses": [
+    {
+      "device": "R1",
+      "interface": "ether1",
+      "address": "192.168.10.1/24",
+      "vlan": null
+    },
+    {
+      "device": "R1",
+      "interface": "ether2",
+      "address": "10.0.0.1/30",
+      "vlan": null
+    },
+    {
+      "device": "R2",
+      "interface": "ether1",
+      "address": "192.168.20.1/24",
+      "vlan": null
+    },
+    {
+      "device": "R2",
+      "interface": "ether2",
+      "address": "10.0.0.2/30",
+      "vlan": null
+    },
+    {
+      "device": "SW1",
+      "interface": "br-lab",
+      "address": "192.168.10.3/24",
+      "vlan": null
+    },
+    {
+      "device": "SW2",
+      "interface": "br-lab",
+      "address": "192.168.20.3/24",
+      "vlan": null
+    },
+    {
+      "device": "DHCP-SRV1",
+      "interface": "ether1",
+      "address": "192.168.10.2/24",
+      "vlan": null
+    },
+    {
+      "device": "DHCP-SRV2",
+      "interface": "ether1",
+      "address": "192.168.20.2/24",
+      "vlan": null
+    },
+    {
+      "device": "PC1",
+      "interface": "eth0",
+      "address": "DHCP (192.168.10.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC2",
+      "interface": "eth0",
+      "address": "DHCP (192.168.10.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC3",
+      "interface": "eth0",
+      "address": "DHCP (192.168.10.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC4",
+      "interface": "eth0",
+      "address": "DHCP (192.168.10.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC5",
+      "interface": "eth0",
+      "address": "DHCP (192.168.10.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "Printer1",
+      "interface": "eth0",
+      "address": "192.168.10.10/24",
+      "vlan": null
+    },
+    {
+      "device": "Phone1",
+      "interface": "eth0",
+      "address": "DHCP (192.168.10.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC6",
+      "interface": "eth0",
+      "address": "DHCP (192.168.20.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC7",
+      "interface": "eth0",
+      "address": "DHCP (192.168.20.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC8",
+      "interface": "eth0",
+      "address": "DHCP (192.168.20.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC9",
+      "interface": "eth0",
+      "address": "DHCP (192.168.20.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "PC10",
+      "interface": "eth0",
+      "address": "DHCP (192.168.20.20-69)",
+      "vlan": null
+    },
+    {
+      "device": "Printer2",
+      "interface": "eth0",
+      "address": "192.168.20.10/24",
+      "vlan": null
+    },
+    {
+      "device": "Phone2",
+      "interface": "eth0",
+      "address": "DHCP (192.168.20.20-69)",
+      "vlan": null
+    }
+  ],
+  "wiring": [
+    "R1 ether2 <-> R2 ether2 | OSPF Area 0 transit 10.0.0.0/30",
+    "R1 ether1 <-> SW1 ether25 | Branch 1 LAN 192.168.10.1/24",
+    "R2 ether1 <-> SW2 ether25 | Branch 2 LAN 192.168.20.1/24",
+    "SW1 ether7 <-> DHCP-SRV1 ether1 | Branch 1 DHCP Server",
+    "SW2 ether7 <-> DHCP-SRV2 ether1 | Branch 2 DHCP Server",
+    "SW1 ether1 <-> PC1 eth0 | Branch 1 DHCP client",
+    "SW1 ether2 <-> PC2 eth0 | Branch 1 DHCP client",
+    "SW1 ether3 <-> PC3 eth0 | Branch 1 DHCP client",
+    "SW1 ether4 <-> PC4 eth0 | Branch 1 DHCP client",
+    "SW1 ether5 <-> PC5 eth0 | Branch 1 DHCP client",
+    "SW1 ether6 <-> Printer1 eth0 | Static Printer 1",
+    "SW1 ether8 <-> Phone1 eth0 | Branch 1 IP Phone",
+    "SW2 ether1 <-> PC6 eth0 | Branch 2 DHCP client",
+    "SW2 ether2 <-> PC7 eth0 | Branch 2 DHCP client",
+    "SW2 ether3 <-> PC8 eth0 | Branch 2 DHCP client",
+    "SW2 ether4 <-> PC9 eth0 | Branch 2 DHCP client",
+    "SW2 ether5 <-> PC10 eth0 | Branch 2 DHCP client",
+    "SW2 ether6 <-> Printer2 eth0 | Static Printer 2",
+    "SW2 ether8 <-> Phone2 eth0 | Branch 2 IP Phone"
+  ],
+  "tests": [
+    {
+      "task": "جيرة OSPF Full وتبادل مساري الفرعين",
+      "command": "/routing ospf neighbor print detail without-paging\n/ip route print detail without-paging",
+      "expected": "ظهور الجار بحالة Full وتعلم 192.168.20.0/24 على R1 و192.168.10.0/24 على R2."
+    },
+    {
+      "task": "توزيع DHCP من الخادمين المستقلين والاتصال بين الفرعين",
+      "command": "ip dhcp\nshow ip\nping 192.168.20.10 -c 3\nping 192.168.20.3 -c 3",
+      "expected": "استلام عنوان من .10.20–69 أو .20.20–69 ونجاح Ping إلى طابعة وسويتش الفرع الآخر."
+    }
+  ],
+  "sources": [
+    {
+      "title": "مقابلة تصميم Packet Tracer مع GNS3",
+      "url": "assets/network-e08-ospf-two-branches/CISCO-MAPPING.md",
+      "kind": "توثيق النقل من Packet Tracer",
+      "decision": "أُعيد بناء الشبكة من OSPF/1.pkt + OSPF - 2/1.pkt + OSPF-test.txt إلى GNS3 بواجهات MikroTik CHR وVPCS."
+    },
+    {
+      "title": "MikroTik — RouterOS 7 Documentation",
+      "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/328206/OSPF",
+      "kind": "مرجع رسمي",
+      "decision": "اعتماد صياغة RouterOS 7 الأصلية للتوجيه وDHCP وBridge VLAN Filtering والجدار الناري."
+    },
+    {
+      "title": "MikroTik — Cloud Hosted Router",
+      "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR",
+      "kind": "مرجع رسمي",
+      "decision": "تُحمّل صورة CHR محليًا عبر prepare-image.py ولا تُوزّع داخل أرشيف الموقع."
+    }
+  ],
+  "departments": [
+    {
+      "ar": "الفرع الأول (SW1)",
+      "site": "Branch-1",
+      "vlan": 1,
+      "devices": [
+        "PC1..PC5",
+        "Printer1",
+        "Phone1",
+        "DHCP-SRV1"
+      ]
+    },
+    {
+      "ar": "الفرع الثاني (SW2)",
+      "site": "Branch-2",
+      "vlan": 1,
+      "devices": [
+        "PC6..PC10",
+        "Printer2",
+        "Phone2",
+        "DHCP-SRV2"
+      ]
+    }
+  ],
+  "workOrders": [
+    "تهيئة R1 وR2 بـ OSPF Area 0 على 10.0.0.0/30 وإعلان شبكتي 192.168.10.0/24 و20.0/24.",
+    "تشغيل خادمي DHCP-SRV1 (.10.2) وDHCP-SRV2 (.20.2) بنطاقات .20–.69.",
+    "اختبار توزيع DHCP والاتصال بين الفرعين واختبار انقطاع وصلة R1-R2."
+  ],
+  "incident": "في ملف Packet Tracer الأصلي كان الكابل على Serial0/0/0 بينما العناوين 10.0.0.1/30 على Gi0/1؛ تم توحيدها في GNS3 على ether2.",
+  "policies": [
+    {
+      "site": "WAN",
+      "source": "192.168.10.0/24",
+      "destination": "192.168.20.0/24",
+      "protocol": "IPv4",
+      "ports": "any",
+      "ingress": "routed",
+      "egress": "routed",
+      "decision": "ALLOW",
+      "reason": "تبادل كامل بين الفرعين عبر OSPF Area 0."
+    }
+  ],
+  "documents": {
+    "implementation": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "08 — شبكة فرعين بـ OSPF وخوادم DHCP وطابعات وهواتف"
+      },
+      {
+        "kind": "p",
+        "text": "راوتران (R1 بـ Router-ID 1.1.1.1 وR2 بـ 2.2.2.2) مرتبطان عبر 10.0.0.0/30 بـ OSPF Area 0، مع سويتشين (192.168.10.3 و192.168.20.3) وخادمي DHCP مستقلين (192.168.10.2 و192.168.20.2) وعشرة حواسيب وطابعتين وهاتفين."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "متطلبات التشغيل"
+      },
+      {
+        "kind": "item",
+        "text": "GNS3 GUI وServer بإصدار متوافق مع 2.2.61، وQEMU وVPCS وuBridge."
+      },
+      {
+        "kind": "item",
+        "text": "صورة MikroTik CHR 7.20.4 في `~/GNS3/images/QEMU/`; شغّل `prepare-image.py` إن لم تكن موجودة."
+      },
+      {
+        "kind": "item",
+        "text": "6 جهاز CHR بذاكرة 256 MiB لكل جهاز (1.5 GiB إجمالًا) و14 جهاز VPCS."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الفتح والتطبيق"
+      },
+      {
+        "kind": "item",
+        "text": "استخرج الحزمة، ثم شغّل `python3 prepare-project.py --destination ~/GNS3/projects/enterprise-labs-v3/e08-ospf-two-branches`."
+      },
+      {
+        "kind": "item",
+        "text": "افتح `e08-ospf-two-branches.gns3` في GNS3، وابدأ أجهزة CHR أولًا، وعرّف `LabPassword` (16+ حرفًا) ثم طبّق ملف `.rsc` لكل جهاز عبر Console مرة واحدة."
+      },
+      {
+        "kind": "item",
+        "text": "شغّل أجهزة VPCS؛ للأجهزة المضبوطة على DHCP نفّذ `ip dhcp` ثم `save` إذا لزم."
+      },
+      {
+        "kind": "code",
+        "text": ":global LabPassword \"YOUR_OWN_16_PLUS_CHARACTER_PASSWORD\""
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "خطة الربط"
+      },
+      {
+        "kind": "code",
+        "text": "R1 ether2 <-> R2 ether2 | OSPF Area 0 transit 10.0.0.0/30\nR1 ether1 <-> SW1 ether25 | Branch 1 LAN 192.168.10.1/24\nR2 ether1 <-> SW2 ether25 | Branch 2 LAN 192.168.20.1/24\nSW1 ether7 <-> DHCP-SRV1 ether1 | Branch 1 DHCP Server\nSW2 ether7 <-> DHCP-SRV2 ether1 | Branch 2 DHCP Server\nSW1 ether1 <-> PC1 eth0 | Branch 1 DHCP client\nSW1 ether2 <-> PC2 eth0 | Branch 1 DHCP client\nSW1 ether3 <-> PC3 eth0 | Branch 1 DHCP client\nSW1 ether4 <-> PC4 eth0 | Branch 1 DHCP client\nSW1 ether5 <-> PC5 eth0 | Branch 1 DHCP client\nSW1 ether6 <-> Printer1 eth0 | Static Printer 1\nSW1 ether8 <-> Phone1 eth0 | Branch 1 IP Phone\nSW2 ether1 <-> PC6 eth0 | Branch 2 DHCP client\nSW2 ether2 <-> PC7 eth0 | Branch 2 DHCP client\nSW2 ether3 <-> PC8 eth0 | Branch 2 DHCP client\nSW2 ether4 <-> PC9 eth0 | Branch 2 DHCP client\nSW2 ether5 <-> PC10 eth0 | Branch 2 DHCP client\nSW2 ether6 <-> Printer2 eth0 | Static Printer 2\nSW2 ether8 <-> Phone2 eth0 | Branch 2 IP Phone"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "ملاحظات التنفيذ"
+      },
+      {
+        "kind": "item",
+        "text": "هذا مشروع GNS3 حقيقي بأجهزة وروابط فعلية، أُعيد بناؤه من مشروعي الأصلي في Packet Tracer (OSPF/1.pkt + OSPF - 2/1.pkt + OSPF-test.txt)."
+      },
+      {
+        "kind": "item",
+        "text": "الأجهزة الشبكية تعمل بـ MikroTik CHR (RouterOS 7.20.4) والحواسيب بـ VPCS دون استخدام أي صور أو أوامر Cisco في التشغيل."
+      },
+      {
+        "kind": "item",
+        "text": "أوامر التشغيل النظيفة مفصولة في configs/؛ عرّف LabPassword محليًا قبل لصق ملفات .rsc عبر Serial Console."
+      },
+      {
+        "kind": "item",
+        "text": "محاكاة IPv4 معزولة منقولة من تصميمي في Packet Tracer إلى GNS3 (RouterOS 7 / VPCS). لا اتصال بالإنترنت الحقيقي. اختبرها على نسخة خاصة بعد تشغيل CHR وتطبيق الإعدادات."
+      }
+    ],
+    "sources": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "مصادر إعادة بناء الشبكة وحدود الأدلة"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "مقابلة تصميم Packet Tracer مع GNS3"
+      },
+      {
+        "kind": "p",
+        "text": "توثيق النقل من Packet Tracer"
+      },
+      {
+        "kind": "p",
+        "text": "أُعيد بناء الشبكة من OSPF/1.pkt + OSPF - 2/1.pkt + OSPF-test.txt إلى GNS3 بواجهات MikroTik CHR وVPCS."
+      },
+      {
+        "kind": "p",
+        "text": "`CISCO-MAPPING.md`"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "MikroTik — RouterOS 7 Documentation"
+      },
+      {
+        "kind": "p",
+        "text": "مرجع رسمي"
+      },
+      {
+        "kind": "p",
+        "text": "اعتماد صياغة RouterOS 7 الأصلية للتوجيه وDHCP وBridge VLAN Filtering والجدار الناري."
+      },
+      {
+        "kind": "p",
+        "text": "https://help.mikrotik.com/docs/spaces/ROS/pages/328206/OSPF"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "MikroTik — Cloud Hosted Router"
+      },
+      {
+        "kind": "p",
+        "text": "مرجع رسمي"
+      },
+      {
+        "kind": "p",
+        "text": "تُحمّل صورة CHR محليًا عبر prepare-image.py ولا تُوزّع داخل أرشيف الموقع."
+      },
+      {
+        "kind": "p",
+        "text": "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+      }
+    ],
+    "operations": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "التشخيص والتسليم"
+      },
+      {
+        "kind": "item",
+        "text": "افحص وصلات الأجهزة والمنافذ، ثم `show ip` على VPCS و`/ip address print` على CHR."
+      },
+      {
+        "kind": "item",
+        "text": "في ملف Packet Tracer الأصلي كان الكابل على Serial0/0/0 بينما العناوين 10.0.0.1/30 على Gi0/1؛ تم توحيدها في GNS3 على ether2."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "اختبارات القبول المتوقعة"
+      },
+      {
+        "kind": "heading",
+        "level": 3,
+        "text": "جيرة OSPF Full وتبادل مساري الفرعين"
+      },
+      {
+        "kind": "code",
+        "text": "/routing ospf neighbor print detail without-paging\n/ip route print detail without-paging"
+      },
+      {
+        "kind": "p",
+        "text": "ظهور الجار بحالة Full وتعلم 192.168.20.0/24 على R1 و192.168.10.0/24 على R2."
+      },
+      {
+        "kind": "heading",
+        "level": 3,
+        "text": "توزيع DHCP من الخادمين المستقلين والاتصال بين الفرعين"
+      },
+      {
+        "kind": "code",
+        "text": "ip dhcp\nshow ip\nping 192.168.20.10 -c 3\nping 192.168.20.3 -c 3"
+      },
+      {
+        "kind": "p",
+        "text": "استلام عنوان من .10.20–69 أو .20.20–69 ونجاح Ping إلى طابعة وسويتش الفرع الآخر."
+      }
+    ],
+    "packet": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "مسار الحزمة بين الفرعين"
+      },
+      {
+        "kind": "item",
+        "text": "يحصل PC1 على عنوان ضمن 192.168.10.20–69 من DHCP-SRV1 (192.168.10.2) مع البوابة 192.168.10.1."
+      },
+      {
+        "kind": "item",
+        "text": "عند Ping إلى Printer2 (192.168.20.10)، يمرر R1 الحزمة عبر وصلة 10.0.0.0/30 وفق جدول OSPF إلى R2 ثم عبر SW2 إلى الطابعة."
+      }
+    ]
+  }
+}

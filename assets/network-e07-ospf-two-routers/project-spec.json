@@ -1,0 +1,8 @@
+{
+  "id": "e07-ospf-two-routers",
+  "platform": "gns3",
+  "labType": "pt-gns3",
+  "count": 14,
+  "linux": [],
+  "sourceSha256": "d68d2a4146fbd6abe2af8d4e65b7a573ea7176c2d25d7d79d6609e4810e21a70"
+}

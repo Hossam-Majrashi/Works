@@ -46,25 +46,14 @@ def prepare():
                 elif isinstance(item,(list,dict)):walk(item)
         elif isinstance(value,list):
             for item in value:walk(item)
-    builder_spec=importlib.util.spec_from_file_location('business_builder',SITE/'tools/build-enterprise-projects.py')
-    builder=importlib.util.module_from_spec(builder_spec);builder_spec.loader.exec_module(builder)
     projects=[]
-    for group in ('network-projects','enterprise-networks'):
-        for project in json.loads((SITE/'assets'/group/'manifest.json').read_text()):
+    for group in ('enterprise-networks',):
+        manifest_path=SITE/'assets'/group/'manifest.json'
+        if not manifest_path.exists():continue
+        for project in json.loads(manifest_path.read_text()):
             folder=SITE/project['assetPath']
-            if not project.get('enterprise'):
-                project['documents']={key:blocks((folder/'README.md').read_text()) for key in ('implementation','sources','operations','packet')}
-                (folder/'project.json').write_text(json.dumps(project,ensure_ascii=False,indent=2)+'\n')
-            else:project=json.loads((folder/'project.json').read_text())
+            project=json.loads((folder/'project.json').read_text())
             projects.append(project);walk(project)
-            if project.get('enterprise') and project.get('platform')!='packet-tracer' and project.get('labType')!='campus-ospf':
-                spec=json.loads((folder/'project-spec.json').read_text())
-                for image in ('shot1.png','shot1.svg'):
-                    alternate={**project,'imageName':image};markup=Texts();markup.feed(builder.cards([alternate]))
-                    for text in markup.values:add(text)
-                    for block in blocks(builder.readme(spec,alternate)):
-                        if block['kind']!='code':
-                            for text in block.get('cells',[block.get('text','')]):doc_parts(text)
             for doc in project['documents'].values():
                 for block in doc:
                     if block['kind']=='code':continue

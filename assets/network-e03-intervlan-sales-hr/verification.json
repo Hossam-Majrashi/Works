@@ -1,0 +1,103 @@
+{
+  "passed": false,
+  "basicChecksPassed": true,
+  "checks": [
+    {
+      "task": "RouterOS config R1",
+      "passed": true,
+      "output": " DAc   dst-address=192.168.20.0/24 routing-table=main gateway=vlan20 \r\n         immediate-gw=vlan20 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.20.1%vlan20 \r\n\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "RouterOS config SW1",
+      "passed": true,
+      "output": "ther7,ether8,ether9,ether10 \r\n\r\n 2 D ;;; added by pvid\r\n     bridge=br-lab vlan-ids=1 tagged=\"\" untagged=br-lab mvrp-forbidden=\"\" \r\n     current-tagged=\"\" current-untagged=br-lab \r\n\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "VPCS static IP PC1",
+      "passed": true,
+      "output": "192.168.10.11"
+    },
+    {
+      "task": "VPCS static IP PC2",
+      "passed": true,
+      "output": "192.168.10.3"
+    },
+    {
+      "task": "VPCS static IP PC3",
+      "passed": true,
+      "output": "192.168.10.4"
+    },
+    {
+      "task": "VPCS static IP PC4",
+      "passed": true,
+      "output": "192.168.10.2"
+    },
+    {
+      "task": "VPCS static IP Printer-Sales",
+      "passed": true,
+      "output": "192.168.10.5"
+    },
+    {
+      "task": "VPCS static IP PC5",
+      "passed": true,
+      "output": "192.168.20.2"
+    },
+    {
+      "task": "VPCS static IP PC6",
+      "passed": true,
+      "output": "192.168.20.3"
+    },
+    {
+      "task": "VPCS static IP PC7",
+      "passed": true,
+      "output": "192.168.20.11"
+    },
+    {
+      "task": "VPCS static IP PC8",
+      "passed": true,
+      "output": "192.168.20.4"
+    },
+    {
+      "task": "VPCS static IP Printer-HR",
+      "passed": true,
+      "output": "192.168.20.5"
+    },
+    {
+      "task": "SW1 VLAN 10/20 trunk ether15",
+      "passed": true,
+      "output": "er4,ether5 mvrp-forbidden=\"\" \r\n     current-tagged=ether15 \r\n     current-untagged=ether4,ether5,ether1,ether2,ether3 \r\n\r\n 1   bridge=br-lab vlan-ids=20 tagged=ether15 \r\n     untagged=ether6,ether7,ether8,ether9,ether10 mvrp-forbidden=\"\" \r\n     current-tagged=ether15 \r\n     current-untagged=ether6,ether7,ether8,ether9,ether10 \r\n\r\n 2 D ;;; added by pvid\r\n     bridge=br-lab vlan-ids=1 tagged=\"\" untagged=br-lab mvrp-forbidden=\"\" \r\n     current-tagged=\"\" current-untagged=br-lab \r\n\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "Sales PC1 -> HR PC5 inter-VLAN",
+      "passed": true,
+      "output": "ping 192.168.20.2 -c 3\r\n\r\n84 bytes from 192.168.20.2 icmp_seq=1 ttl=63 time=1.031 ms\r\n84 bytes from 192.168.20.2 icmp_seq=2 ttl=63 time=0.523 ms\r\n84 bytes from 192.168.20.2 icmp_seq=3 ttl=63 time=0.536 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "Sales PC1 -> Printer-HR",
+      "passed": true,
+      "output": "ping 192.168.20.5 -c 3\r\n\r\n84 bytes from 192.168.20.5 icmp_seq=1 ttl=63 time=0.634 ms\r\n84 bytes from 192.168.20.5 icmp_seq=2 ttl=63 time=0.781 ms\r\n84 bytes from 192.168.20.5 icmp_seq=3 ttl=63 time=0.772 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "HR PC5 -> Printer-Sales",
+      "passed": true,
+      "output": "ping 192.168.10.5 -c 3\r\n\r\n84 bytes from 192.168.10.5 icmp_seq=1 ttl=63 time=0.696 ms\r\n84 bytes from 192.168.10.5 icmp_seq=2 ttl=63 time=0.441 ms\r\n84 bytes from 192.168.10.5 icmp_seq=3 ttl=63 time=0.541 ms\r\n\r\n\rPC5> "
+    },
+    {
+      "task": "Reopen login R1",
+      "passed": true,
+      "output": "    OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:18:10 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "Reopen login SW1",
+      "passed": true,
+      "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:18:14 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "Reopen Sales PC1 -> Printer-HR",
+      "passed": true,
+      "output": "ping 192.168.20.5 -c 3\r\n\r\n84 bytes from 192.168.20.5 icmp_seq=1 ttl=63 time=0.623 ms\r\n84 bytes from 192.168.20.5 icmp_seq=2 ttl=63 time=0.555 ms\r\n84 bytes from 192.168.20.5 icmp_seq=3 ttl=63 time=0.503 ms\r\n\r\n\rPC1> "
+    }
+  ],
+  "sourceSha256": "8be0c53b3a082edddf6e063e307504e372b74c7bbd038f308dd1d85ed7ba3e95",
+  "scope": "GNS3 2.2.61 + RouterOS 7.20.4 + VPCS basic functional & reopen verification for e03-intervlan-sales-hr; not production/security certification."
+}

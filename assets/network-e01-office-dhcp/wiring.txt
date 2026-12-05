@@ -1,0 +1,8 @@
+R1 ether1 <-> SW1 ether25 | LAN gateway 192.168.1.1/24
+SW1 ether1 <-> PC1 eth0 | DHCP client
+SW1 ether2 <-> PC2 eth0 | DHCP client
+SW1 ether3 <-> PC3 eth0 | DHCP client
+SW1 ether4 <-> PC4 eth0 | DHCP client
+SW1 ether5 <-> PC5 eth0 | DHCP client
+SW1 ether6 <-> PC6 eth0 | DHCP client
+SW1 ether7 <-> Printer1 eth0 | Static printer (excluded .1-.10)

@@ -1,0 +1,889 @@
+{
+  "id": "e02-vlan-isolation",
+  "number": 2,
+  "platform": "gns3",
+  "labType": "pt-gns3",
+  "enterprise": true,
+  "count": 5,
+  "title": "عزل شبكات الطلاب والإدارة — Layer 2 VLANs",
+  "en": "Layer 2 VLAN Isolation (Students & Admin)",
+  "businessAr": "مشروع Packet Tracer منقول إلى GNS3 — فصل نطاقَي البث على سويتش الطبقة الثانية",
+  "description": "سويتش طبقة ثانية مع أربعة حواسيب مقسمة إلى VLAN 10 (الطلاب) وVLAN 20 (الإدارة) دون راوتر؛ يتواصل أجهزة كل قسم داخليًا ويفشل الاتصال بين القسمين.",
+  "delta": "نقل مختبر عزل VLANs من Packet Tracer إلى GNS3 عبر Bridge VLAN Filtering مع تعطيل التوجيه على السويتش.",
+  "skills": [
+    "GNS3",
+    "RouterOS 7",
+    "VPCS",
+    "802.1Q",
+    "VLAN Isolation"
+  ],
+  "hasDhcp": false,
+  "hasAcl": false,
+  "hasRouter": false,
+  "assetPath": "assets/network-e02-vlan-isolation",
+  "downloadPath": "assets/enterprise-networks/e02-vlan-isolation.zip",
+  "imageName": "shot1.png",
+  "imageWidth": 2400,
+  "imageHeight": 1800,
+  "equipment": {
+    "phones": 0,
+    "printers": 0,
+    "cameras": 0,
+    "nvr": 0
+  },
+  "linuxCount": 0,
+  "ramGiB": 0.25,
+  "chrCount": 1,
+  "vpcsCount": 4,
+  "layout": "e02-vlan-isolation",
+  "limits": "محاكاة IPv4 معزولة منقولة من تصميمي في Packet Tracer إلى GNS3 (RouterOS 7 / VPCS). لا اتصال بالإنترنت الحقيقي. اختبرها على نسخة خاصة بعد تشغيل CHR وتطبيق الإعدادات.",
+  "commandNotes": [
+    "هذا مشروع GNS3 حقيقي بأجهزة وروابط فعلية، أُعيد بناؤه من مشروعي الأصلي في Packet Tracer (3/Students-Admin-vlan10-vlan20.pkt + 3/commands.txt).",
+    "الأجهزة الشبكية تعمل بـ MikroTik CHR (RouterOS 7.20.4) والحواسيب بـ VPCS دون استخدام أي صور أو أوامر Cisco في التشغيل.",
+    "أوامر التشغيل النظيفة مفصولة في configs/؛ عرّف LabPassword محليًا قبل لصق ملفات .rsc عبر Serial Console.",
+    "محاكاة IPv4 معزولة منقولة من تصميمي في Packet Tracer إلى GNS3 (RouterOS 7 / VPCS). لا اتصال بالإنترنت الحقيقي. اختبرها على نسخة خاصة بعد تشغيل CHR وتطبيق الإعدادات.",
+    "هذا دليل قراءة وشرح، وليس سكربتًا للصق. انسخ إعدادات الجهاز من ملفه .rsc أو .vpc فقط.",
+    "في RouterOS تكون المطالبة مثل [admin@HQ-SW1] >. لا توجد أوضاع enable أو configure terminal؛ المسارات الكاملة تبدأ بـ /.",
+    "F1 للمساعدة وTab للإكمال. أسطر الأمثلة العامة مرجع اختياري، وليست إعدادات إضافية واجبة للمشروع.",
+    "RouterOS يحفظ تغييرات الإعدادات تلقائيًا. /export تصدير نصي وليس بديلًا عن حفظ مجلد GNS3 والأقراص.",
+    "إعادة التشغيل تقطع الاتصال. لا تنفذها أثناء التطبيق أو قبل حفظ نسخة عمل خارج الجهاز.",
+    "اختر كلمة مرور محلية قوية. تصنيفات Type 7 وType 5 ليست إعدادات RouterOS؛ لا نستخدم كلمات المرور القصيرة الواردة في المثال.",
+    "على سويتش Bridge توضع إدارة IP على الـ Bridge أو واجهة VLAN المناسبة، لا على منفذ عضو في الـ Bridge. المنفذ الموجّه في RouterOS يمكن أن يحمل IP.",
+    "الرموز YOUR_* و<...> قيم تستبدلها بنفسك، وليست أوامر صالحة للتطبيق كما هي."
+  ],
+  "commandReference": [
+    {
+      "title": "Basic & Show Commands — الأساسيات والفحص",
+      "description": "أوامر قراءة لا تغيّر إعدادات المختبر.",
+      "commands": [
+        {
+          "command": "/system identity print",
+          "explanation": "عرض اسم الجهاز والتأكد أنك في الجهاز المطلوب."
+        },
+        {
+          "command": "/system resource print",
+          "explanation": "عرض إصدار RouterOS والذاكرة والمعالج."
+        },
+        {
+          "command": "/interface print without-paging",
+          "explanation": "عرض الواجهات وحالة التشغيل دون توقف الصفحات."
+        }
+      ]
+    },
+    {
+      "title": "Clock & Time — الساعة والمنطقة الزمنية",
+      "description": "الساعة لا تثبت تاريخ إنجاز المشروع؛ لا نضع تاريخًا مصطنعًا.",
+      "commands": [
+        {
+          "command": "/system clock print",
+          "explanation": "عرض الوقت والمنطقة الزمنية الحالية."
+        },
+        {
+          "command": "/system clock set time-zone-name=Asia/Riyadh",
+          "explanation": "مثال اختياري لتغيير المنطقة الزمنية إلى الرياض، وليس ضبط التاريخ نفسه."
+        }
+      ]
+    },
+    {
+      "title": "Save, Export & Reboot — الحفظ والتصدير وإعادة التشغيل",
+      "description": "مرجع اختياري؛ أوامر التصدير والنسخ قد تُنشئ ملفات، وإعادة التشغيل تسبب انقطاعًا.",
+      "commands": [
+        {
+          "command": "/export",
+          "explanation": "عرض تصدير نصي للإعدادات؛ احفظه محليًا ولا تنشر الأسرار."
+        },
+        {
+          "command": "/export file=network-config",
+          "explanation": "إنشاء network-config.rsc داخل الجهاز. انسخه خارج الجهاز؛ الأسرار لا تُصدّر افتراضيًا."
+        },
+        {
+          "command": "/system reboot",
+          "explanation": "أمر اختياري يطلب تأكيد إعادة التشغيل؛ لا يُنفّذ ضمن إعدادات المشروع."
+        }
+      ]
+    }
+  ],
+  "commandGuides": [
+    {
+      "name": "SW1",
+      "target": "SW1",
+      "kind": "switch",
+      "prompt": "[admin@SW1] >",
+      "sections": [
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": ":global LabPassword",
+              "explanation": "استخدام متغير كلمة المرور الذي عرّفته بنفسك؛ لا توجد كلمة مرور مشتركة منشورة."
+            },
+            {
+              "command": ":if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }",
+              "explanation": "التحقق من المتغير المطلوب وإيقاف التطبيق عند عدم توفيره؛ لا تتجاوز رسالة الخطأ."
+            }
+          ]
+        },
+        {
+          "title": "Device Identity — اسم الجهاز",
+          "description": "تحديد هوية الجهاز قبل تهيئة منافذه.",
+          "commands": [
+            {
+              "command": "/system identity set name=SW1",
+              "explanation": "تعيين اسم الجهاز الذي يظهر في مطالبة الطرفية وفي توثيق المختبر."
+            }
+          ]
+        },
+        {
+          "title": "Security & Console — الحماية والدخول",
+          "description": "تهيئة كلمة المرور وتقليل خدمات الإدارة؛ يبقى Serial Console في GNS3 وسيلة التهيئة.",
+          "commands": [
+            {
+              "command": "/user set [find name=admin] password=$LabPassword",
+              "explanation": "تعيين كلمة مرور admin من المتغير المحلي LabPassword، لا من قيمة منشورة."
+            },
+            {
+              "command": "/ip service disable [find where dynamic=no]",
+              "explanation": "تعطيل خدمات الإدارة الشبكية القابلة للتعديل؛ dynamic=no يستثني خدمات النظام الديناميكية."
+            },
+            {
+              "command": "/ip dhcp-client remove [find]",
+              "explanation": "إزالة DHCP Client الافتراضي من CHR النظيف لمنع طلب عنوان غير مخطط على منفذ الربط."
+            },
+            {
+              "command": "/tool bandwidth-server set enabled=no",
+              "explanation": "إيقاف خادم اختبار السرعة؛ هذا لا يضبط سرعة المنفذ ولا يضيف سياسة QoS."
+            },
+            {
+              "command": "/tool romon set enabled=no",
+              "explanation": "إيقاف إدارة RoMON في هذا المختبر."
+            },
+            {
+              "command": "/tool mac-server set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/tool mac-server mac-winbox set allowed-interface-list=none",
+              "explanation": "منع الإدارة المعتمدة على MAC من منافذ الشبكة؛ التهيئة هنا عبر Console."
+            },
+            {
+              "command": "/ip neighbor discovery-settings set discover-interface-list=none",
+              "explanation": "منع نشر معلومات اكتشاف الجهاز عبر واجهات الشبكة."
+            },
+            {
+              "command": "/ipv6 settings set disable-ipv6=yes",
+              "explanation": "طلب تعطيل IPv6 لأن خطة المختبر وسياسات الجدار الناري هنا خاصة بـ IPv4؛ راجع الحالة ومتطلبات RouterOS."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"",
+              "explanation": "إظهار رسالة تحذير عند الدخول؛ ليست آلية للتحكم بالصلاحيات."
+            }
+          ]
+        },
+        {
+          "title": "Layer 2 Scope — نطاق السويتش",
+          "description": "تعطيل توجيه IPv4 على سويتش التحويل؛ التوجيه والسياسة على Firewall.",
+          "commands": [
+            {
+              "command": "/ip settings set ip-forward=no",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "Switch, Bridge & Ports — السويتش والمنافذ",
+          "description": "ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.",
+          "commands": [
+            {
+              "command": "/interface bridge add name=br-lab protocol-mode=rstp vlan-filtering=no",
+              "explanation": "إنشاء Bridge للسويتش البرمجي؛ RSTP يحمي من حلقات الطبقة الثانية ضمن إمكانات المختبر."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether1 pvid=10 frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes edge=yes bpdu-guard=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether2 pvid=10 frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes edge=yes bpdu-guard=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether3 pvid=20 frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes edge=yes bpdu-guard=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge port add bridge=br-lab interface=ether4 pvid=20 frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes edge=yes bpdu-guard=yes",
+              "explanation": "ضم المنفذ إلى السويتش البرمجي؛ pvid يحدد VLAN لمنفذ Access، وframe-types يحدد الإطارات المقبولة."
+            },
+            {
+              "command": "/interface bridge vlan add bridge=br-lab vlan-ids=10 untagged=ether1,ether2",
+              "explanation": "تحديد منافذ Tagged وUntagged لكل VLAN على هذا السويتش وفق التوصيلات."
+            },
+            {
+              "command": "/interface bridge vlan add bridge=br-lab vlan-ids=20 untagged=ether3,ether4",
+              "explanation": "تحديد منافذ Tagged وUntagged لكل VLAN على هذا السويتش وفق التوصيلات."
+            },
+            {
+              "command": "/interface bridge set br-lab vlan-filtering=yes",
+              "explanation": "تفعيل ترشيح VLAN بعد إنشاء جدول العضوية، لتجنب قطع الإدارة أثناء التهيئة."
+            }
+          ]
+        },
+        {
+          "title": "Other Commands — أوامر أخرى",
+          "description": "سطر من إعدادات هذا الجهاز؛ اقرأ الدليل قبل التطبيق.",
+          "commands": [
+            {
+              "command": "/interface ethernet set ether5 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether6 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether7 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether8 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether9 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether10 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether11 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether12 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether13 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether14 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether15 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether16 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether17 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether18 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether19 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether20 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether21 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether22 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether23 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether24 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether25 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            },
+            {
+              "command": "/interface ethernet set ether26 disabled=yes",
+              "explanation": "تعديل الخاصية الموضحة في السطر؛ تحقق من اسم الجهاز والواجهة قبل التنفيذ."
+            }
+          ]
+        },
+        {
+          "title": "Switch, Bridge & Ports — السويتش والمنافذ",
+          "description": "ربط منافذ السويتش وتطبيق Access/Trunk وVLAN Filtering عندما توجد في هذا المشروع.",
+          "commands": [
+            {
+              "command": "/interface bridge port print detail without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            },
+            {
+              "command": "/interface bridge vlan print detail without-paging",
+              "explanation": "عرض الحالة الحالية للتحقق دون تغيير الإعدادات؛ without-paging يمنع انتظار صفحات إضافية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC1",
+      "target": "PC1",
+      "kind": "pc",
+      "prompt": "PC1>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC1",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip 192.168.10.10/24 192.168.10.1",
+              "explanation": "ضبط عنوان VPCS وقناعه يدويًا وفق خطة هذا المشروع."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC2",
+      "target": "PC2",
+      "kind": "pc",
+      "prompt": "PC2>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC2",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip 192.168.10.11/24 192.168.10.1",
+              "explanation": "ضبط عنوان VPCS وقناعه يدويًا وفق خطة هذا المشروع."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC4",
+      "target": "PC4",
+      "kind": "pc",
+      "prompt": "PC4>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC4",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip 192.168.20.11/24 192.168.20.1",
+              "explanation": "ضبط عنوان VPCS وقناعه يدويًا وفق خطة هذا المشروع."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PC3",
+      "target": "PC3",
+      "kind": "pc",
+      "prompt": "PC3>",
+      "sections": [
+        {
+          "title": "VPCS — جهاز المستخدم واختبار الاتصال",
+          "description": "VPCS جهاز اختبار IPv4، وليس نظام تشغيل موظف أو خادم أعمال كاملًا.",
+          "commands": [
+            {
+              "command": "set pcname PC3",
+              "explanation": "تسمية جهاز الاختبار بما يطابق مخطط GNS3."
+            },
+            {
+              "command": "ip 192.168.20.10/24 192.168.20.1",
+              "explanation": "ضبط عنوان VPCS وقناعه يدويًا وفق خطة هذا المشروع."
+            },
+            {
+              "command": "save",
+              "explanation": "حفظ إعدادات VPCS في ملف بدء التشغيل الخاص به."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceSha256": "1d447d2778a1093a5c64e9533ac91a0a7f78ce401519b5ce8f07fc93f78843e0",
+  "devices": [
+    {
+      "name": "SW1",
+      "kind": "switch",
+      "file": "configs/SW1.rsc",
+      "role": "switch"
+    },
+    {
+      "name": "PC1",
+      "kind": "pc",
+      "file": "configs/PC1.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC2",
+      "kind": "pc",
+      "file": "configs/PC2.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC4",
+      "kind": "pc",
+      "file": "configs/PC4.vpc",
+      "role": "pc"
+    },
+    {
+      "name": "PC3",
+      "kind": "pc",
+      "file": "configs/PC3.vpc",
+      "role": "pc"
+    }
+  ],
+  "configs": [
+    {
+      "name": "SW1",
+      "commands": "# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.\n# Before pasting: :global LabPassword \"YOUR_OWN_16+_CHAR_PASSWORD\"\n:global LabPassword\n:if ([:len $LabPassword] < 16) do={ :error \"Set LabPassword (16+ characters) first\" }\n/system identity set name=SW1\n/user set [find name=admin] password=$LabPassword\n/ip service disable [find where dynamic=no]\n/ip dhcp-client remove [find]\n/tool bandwidth-server set enabled=no\n/tool romon set enabled=no\n# Network management disabled; GNS3 serial console remains available.\n/tool mac-server set allowed-interface-list=none\n/tool mac-server mac-winbox set allowed-interface-list=none\n/ip neighbor discovery-settings set discover-interface-list=none\n# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.\n/ipv6 settings set disable-ipv6=yes\n/system note set show-at-login=yes note=\"Unauthorized Access Prohibited\"\n/ip settings set ip-forward=no\n/interface bridge add name=br-lab protocol-mode=rstp vlan-filtering=no\n/interface bridge port add bridge=br-lab interface=ether1 pvid=10 frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes edge=yes bpdu-guard=yes\n/interface bridge port add bridge=br-lab interface=ether2 pvid=10 frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes edge=yes bpdu-guard=yes\n/interface bridge port add bridge=br-lab interface=ether3 pvid=20 frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes edge=yes bpdu-guard=yes\n/interface bridge port add bridge=br-lab interface=ether4 pvid=20 frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes edge=yes bpdu-guard=yes\n/interface bridge vlan add bridge=br-lab vlan-ids=10 untagged=ether1,ether2\n/interface bridge vlan add bridge=br-lab vlan-ids=20 untagged=ether3,ether4\n/interface bridge set br-lab vlan-filtering=yes\n/interface ethernet set ether5 disabled=yes\n/interface ethernet set ether6 disabled=yes\n/interface ethernet set ether7 disabled=yes\n/interface ethernet set ether8 disabled=yes\n/interface ethernet set ether9 disabled=yes\n/interface ethernet set ether10 disabled=yes\n/interface ethernet set ether11 disabled=yes\n/interface ethernet set ether12 disabled=yes\n/interface ethernet set ether13 disabled=yes\n/interface ethernet set ether14 disabled=yes\n/interface ethernet set ether15 disabled=yes\n/interface ethernet set ether16 disabled=yes\n/interface ethernet set ether17 disabled=yes\n/interface ethernet set ether18 disabled=yes\n/interface ethernet set ether19 disabled=yes\n/interface ethernet set ether20 disabled=yes\n/interface ethernet set ether21 disabled=yes\n/interface ethernet set ether22 disabled=yes\n/interface ethernet set ether23 disabled=yes\n/interface ethernet set ether24 disabled=yes\n/interface ethernet set ether25 disabled=yes\n/interface ethernet set ether26 disabled=yes\n/interface bridge port print detail without-paging\n/interface bridge vlan print detail without-paging\n"
+    },
+    {
+      "name": "PC1",
+      "commands": "set pcname PC1\nip 192.168.10.10/24 192.168.10.1\nsave\n"
+    },
+    {
+      "name": "PC2",
+      "commands": "set pcname PC2\nip 192.168.10.11/24 192.168.10.1\nsave\n"
+    },
+    {
+      "name": "PC4",
+      "commands": "set pcname PC4\nip 192.168.20.11/24 192.168.20.1\nsave\n"
+    },
+    {
+      "name": "PC3",
+      "commands": "set pcname PC3\nip 192.168.20.10/24 192.168.20.1\nsave\n"
+    }
+  ],
+  "verification": {
+    "passed": false,
+    "basicChecksPassed": true,
+    "checks": [
+      {
+        "task": "RouterOS config SW1",
+        "passed": true,
+        "output": "rent-untagged=ether3,ether4 \r\n\r\n 2 D ;;; added by pvid\r\n     bridge=br-lab vlan-ids=1 tagged=\"\" untagged=br-lab mvrp-forbidden=\"\" \r\n     current-tagged=\"\" current-untagged=br-lab \r\n\r\n\r\r\r[admin@SW1] > "
+      },
+      {
+        "task": "VPCS static IP PC1",
+        "passed": true,
+        "output": "192.168.10.10"
+      },
+      {
+        "task": "VPCS static IP PC2",
+        "passed": true,
+        "output": "192.168.10.11"
+      },
+      {
+        "task": "VPCS static IP PC4",
+        "passed": true,
+        "output": "192.168.20.11"
+      },
+      {
+        "task": "VPCS static IP PC3",
+        "passed": true,
+        "output": "192.168.20.10"
+      },
+      {
+        "task": "SW1 VLAN 10 & 20",
+        "passed": true,
+        "output": "out-paging\r\n\rFlags: X - disabled, D - dynamic \r\n 0   bridge=br-lab vlan-ids=10 tagged=\"\" untagged=ether1,ether2 \r\n     mvrp-forbidden=\"\" current-tagged=\"\" current-untagged=ether1,ether2 \r\n\r\n 1   bridge=br-lab vlan-ids=20 tagged=\"\" untagged=ether3,ether4 \r\n     mvrp-forbidden=\"\" current-tagged=\"\" current-untagged=ether3,ether4 \r\n\r\n 2 D ;;; added by pvid\r\n     bridge=br-lab vlan-ids=1 tagged=\"\" untagged=br-lab mvrp-forbidden=\"\" \r\n     current-tagged=\"\" current-untagged=br-lab \r\n\r\n\r\r\r[admin@SW1] > "
+      },
+      {
+        "task": "PC1 -> PC2 (same VLAN 10)",
+        "passed": true,
+        "output": "ping 192.168.10.11 -c 3\r\n\r\n84 bytes from 192.168.10.11 icmp_seq=1 ttl=64 time=0.145 ms\r\n84 bytes from 192.168.10.11 icmp_seq=2 ttl=64 time=0.346 ms\r\n84 bytes from 192.168.10.11 icmp_seq=3 ttl=64 time=0.325 ms\r\n\r\n\rPC1> "
+      },
+      {
+        "task": "PC3 -> PC4 (same VLAN 20)",
+        "passed": true,
+        "output": "ping 192.168.20.11 -c 3\r\n\r\n84 bytes from 192.168.20.11 icmp_seq=1 ttl=64 time=0.254 ms\r\n84 bytes from 192.168.20.11 icmp_seq=2 ttl=64 time=0.411 ms\r\n84 bytes from 192.168.20.11 icmp_seq=3 ttl=64 time=0.418 ms\r\n\r\n\rPC3> "
+      },
+      {
+        "task": "PC1 -> PC3 blocked (VLAN isolation)",
+        "passed": true,
+        "output": "ping 192.168.20.10 -c 3\r\n\r\nhost (192.168.10.1) not reachable\r\n\r\n\rPC1> "
+      },
+      {
+        "task": "Reopen login SW1",
+        "passed": true,
+        "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:15:24 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW1] > "
+      },
+      {
+        "task": "Reopen PC1 -> PC2",
+        "passed": true,
+        "output": "ping 192.168.10.11 -c 3\r\n\r\n84 bytes from 192.168.10.11 icmp_seq=1 ttl=64 time=0.211 ms\r\n84 bytes from 192.168.10.11 icmp_seq=2 ttl=64 time=0.395 ms\r\n84 bytes from 192.168.10.11 icmp_seq=3 ttl=64 time=0.427 ms\r\n\r\n\rPC1> "
+      },
+      {
+        "task": "Reopen PC1 -> PC3 still blocked",
+        "passed": true,
+        "output": "ping 192.168.20.10 -c 3\r\n\r\nhost (192.168.10.1) not reachable\r\n\r\n\rPC1> "
+      }
+    ],
+    "sourceSha256": "1d447d2778a1093a5c64e9533ac91a0a7f78ce401519b5ce8f07fc93f78843e0",
+    "scope": "GNS3 2.2.61 + RouterOS 7.20.4 + VPCS basic functional & reopen verification for e02-vlan-isolation; not production/security certification."
+  },
+  "addresses": [
+    {
+      "device": "PC1",
+      "interface": "eth0",
+      "address": "192.168.10.10/24",
+      "vlan": 10
+    },
+    {
+      "device": "PC2",
+      "interface": "eth0",
+      "address": "192.168.10.11/24",
+      "vlan": 10
+    },
+    {
+      "device": "PC4",
+      "interface": "eth0",
+      "address": "192.168.20.11/24",
+      "vlan": 20
+    },
+    {
+      "device": "PC3",
+      "interface": "eth0",
+      "address": "192.168.20.10/24",
+      "vlan": 20
+    }
+  ],
+  "wiring": [
+    "SW1 ether1 <-> PC1 eth0 | Access VLAN 10",
+    "SW1 ether2 <-> PC2 eth0 | Access VLAN 10",
+    "SW1 ether3 <-> PC4 eth0 | Access VLAN 20",
+    "SW1 ether4 <-> PC3 eth0 | Access VLAN 20"
+  ],
+  "tests": [
+    {
+      "task": "التحقق من جدول Bridge VLAN على SW1",
+      "command": "/interface bridge vlan print detail without-paging",
+      "expected": "ether1,ether2 غير موسومتين في VLAN 10؛ ether3,ether4 غير موسومتين في VLAN 20."
+    },
+    {
+      "task": "نجاح الاتصال داخل كل قسم وفشله بين القسمين",
+      "command": "ping 192.168.10.11 -c 3\nping 192.168.20.10 -c 3",
+      "expected": "من PC1: ينجح إلى PC2 (192.168.10.11) ويفشل إلى PC3 (192.168.20.10)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "مقابلة تصميم Packet Tracer مع GNS3",
+      "url": "assets/network-e02-vlan-isolation/CISCO-MAPPING.md",
+      "kind": "توثيق النقل من Packet Tracer",
+      "decision": "أُعيد بناء الشبكة من 3/Students-Admin-vlan10-vlan20.pkt + 3/commands.txt إلى GNS3 بواجهات MikroTik CHR وVPCS."
+    },
+    {
+      "title": "MikroTik — RouterOS 7 Documentation",
+      "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/328206/OSPF",
+      "kind": "مرجع رسمي",
+      "decision": "اعتماد صياغة RouterOS 7 الأصلية للتوجيه وDHCP وBridge VLAN Filtering والجدار الناري."
+    },
+    {
+      "title": "MikroTik — Cloud Hosted Router",
+      "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR",
+      "kind": "مرجع رسمي",
+      "decision": "تُحمّل صورة CHR محليًا عبر prepare-image.py ولا تُوزّع داخل أرشيف الموقع."
+    }
+  ],
+  "departments": [
+    {
+      "ar": "قسم الطلاب",
+      "site": "Switch",
+      "vlan": 10,
+      "devices": [
+        "PC1",
+        "PC2"
+      ]
+    },
+    {
+      "ar": "قسم الإدارة",
+      "site": "Switch",
+      "vlan": 20,
+      "devices": [
+        "PC3",
+        "PC4"
+      ]
+    }
+  ],
+  "workOrders": [
+    "إنشاء Bridge مع vlan-filtering=yes على SW1.",
+    "تخصيص ether1–2 لـ VLAN 10 وether3–4 لـ VLAN 20.",
+    "إثبات نجاح الاتصال داخل كل VLAN وفشله بين VLAN 10 وVLAN 20."
+  ],
+  "incident": "إذا نجح Ping بين VLAN 10 وVLAN 20، تحقق من تفعيل vlan-filtering=yes على Bridge أو وجود عنوان خطأ.",
+  "policies": [
+    {
+      "site": "Switch",
+      "source": "VLAN10 (Students)",
+      "destination": "VLAN10 (Students)",
+      "protocol": "L2/IPv4",
+      "ports": "any",
+      "ingress": "ether1-2",
+      "egress": "ether1-2",
+      "decision": "ALLOW",
+      "reason": "نفس نطاق البث VLAN 10."
+    },
+    {
+      "site": "Switch",
+      "source": "VLAN10 (Students)",
+      "destination": "VLAN20 (Admin)",
+      "protocol": "L2/IPv4",
+      "ports": "any",
+      "ingress": "ether1-2",
+      "egress": "ether3-4",
+      "decision": "DENY",
+      "reason": "شبكتان منفصلتان في الطبقة الثانية دون راوتر."
+    }
+  ],
+  "documents": {
+    "implementation": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "02 — عزل شبكات الطلاب والإدارة — Layer 2 VLANs"
+      },
+      {
+        "kind": "p",
+        "text": "سويتش طبقة ثانية مع أربعة حواسيب مقسمة إلى VLAN 10 (الطلاب) وVLAN 20 (الإدارة) دون راوتر؛ يتواصل أجهزة كل قسم داخليًا ويفشل الاتصال بين القسمين."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "متطلبات التشغيل"
+      },
+      {
+        "kind": "item",
+        "text": "GNS3 GUI وServer بإصدار متوافق مع 2.2.61، وQEMU وVPCS وuBridge."
+      },
+      {
+        "kind": "item",
+        "text": "صورة MikroTik CHR 7.20.4 في `~/GNS3/images/QEMU/`; شغّل `prepare-image.py` إن لم تكن موجودة."
+      },
+      {
+        "kind": "item",
+        "text": "1 جهاز CHR بذاكرة 256 MiB لكل جهاز (0.25 GiB إجمالًا) و4 جهاز VPCS."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "الفتح والتطبيق"
+      },
+      {
+        "kind": "item",
+        "text": "استخرج الحزمة، ثم شغّل `python3 prepare-project.py --destination ~/GNS3/projects/enterprise-labs-v3/e02-vlan-isolation`."
+      },
+      {
+        "kind": "item",
+        "text": "افتح `e02-vlan-isolation.gns3` في GNS3، وابدأ أجهزة CHR أولًا، وعرّف `LabPassword` (16+ حرفًا) ثم طبّق ملف `.rsc` لكل جهاز عبر Console مرة واحدة."
+      },
+      {
+        "kind": "item",
+        "text": "شغّل أجهزة VPCS؛ للأجهزة المضبوطة على DHCP نفّذ `ip dhcp` ثم `save` إذا لزم."
+      },
+      {
+        "kind": "code",
+        "text": ":global LabPassword \"YOUR_OWN_16_PLUS_CHARACTER_PASSWORD\""
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "خطة الربط"
+      },
+      {
+        "kind": "code",
+        "text": "SW1 ether1 <-> PC1 eth0 | Access VLAN 10\nSW1 ether2 <-> PC2 eth0 | Access VLAN 10\nSW1 ether3 <-> PC4 eth0 | Access VLAN 20\nSW1 ether4 <-> PC3 eth0 | Access VLAN 20"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "ملاحظات التنفيذ"
+      },
+      {
+        "kind": "item",
+        "text": "هذا مشروع GNS3 حقيقي بأجهزة وروابط فعلية، أُعيد بناؤه من مشروعي الأصلي في Packet Tracer (3/Students-Admin-vlan10-vlan20.pkt + 3/commands.txt)."
+      },
+      {
+        "kind": "item",
+        "text": "الأجهزة الشبكية تعمل بـ MikroTik CHR (RouterOS 7.20.4) والحواسيب بـ VPCS دون استخدام أي صور أو أوامر Cisco في التشغيل."
+      },
+      {
+        "kind": "item",
+        "text": "أوامر التشغيل النظيفة مفصولة في configs/؛ عرّف LabPassword محليًا قبل لصق ملفات .rsc عبر Serial Console."
+      },
+      {
+        "kind": "item",
+        "text": "محاكاة IPv4 معزولة منقولة من تصميمي في Packet Tracer إلى GNS3 (RouterOS 7 / VPCS). لا اتصال بالإنترنت الحقيقي. اختبرها على نسخة خاصة بعد تشغيل CHR وتطبيق الإعدادات."
+      }
+    ],
+    "sources": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "مصادر إعادة بناء الشبكة وحدود الأدلة"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "مقابلة تصميم Packet Tracer مع GNS3"
+      },
+      {
+        "kind": "p",
+        "text": "توثيق النقل من Packet Tracer"
+      },
+      {
+        "kind": "p",
+        "text": "أُعيد بناء الشبكة من 3/Students-Admin-vlan10-vlan20.pkt + 3/commands.txt إلى GNS3 بواجهات MikroTik CHR وVPCS."
+      },
+      {
+        "kind": "p",
+        "text": "`CISCO-MAPPING.md`"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "MikroTik — RouterOS 7 Documentation"
+      },
+      {
+        "kind": "p",
+        "text": "مرجع رسمي"
+      },
+      {
+        "kind": "p",
+        "text": "اعتماد صياغة RouterOS 7 الأصلية للتوجيه وDHCP وBridge VLAN Filtering والجدار الناري."
+      },
+      {
+        "kind": "p",
+        "text": "https://help.mikrotik.com/docs/spaces/ROS/pages/328206/OSPF"
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "MikroTik — Cloud Hosted Router"
+      },
+      {
+        "kind": "p",
+        "text": "مرجع رسمي"
+      },
+      {
+        "kind": "p",
+        "text": "تُحمّل صورة CHR محليًا عبر prepare-image.py ولا تُوزّع داخل أرشيف الموقع."
+      },
+      {
+        "kind": "p",
+        "text": "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR"
+      }
+    ],
+    "operations": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "التشخيص والتسليم"
+      },
+      {
+        "kind": "item",
+        "text": "افحص وصلات الأجهزة والمنافذ، ثم `show ip` على VPCS و`/ip address print` على CHR."
+      },
+      {
+        "kind": "item",
+        "text": "إذا نجح Ping بين VLAN 10 وVLAN 20، تحقق من تفعيل vlan-filtering=yes على Bridge أو وجود عنوان خطأ."
+      },
+      {
+        "kind": "heading",
+        "level": 2,
+        "text": "اختبارات القبول المتوقعة"
+      },
+      {
+        "kind": "heading",
+        "level": 3,
+        "text": "التحقق من جدول Bridge VLAN على SW1"
+      },
+      {
+        "kind": "code",
+        "text": "/interface bridge vlan print detail without-paging"
+      },
+      {
+        "kind": "p",
+        "text": "ether1,ether2 غير موسومتين في VLAN 10؛ ether3,ether4 غير موسومتين في VLAN 20."
+      },
+      {
+        "kind": "heading",
+        "level": 3,
+        "text": "نجاح الاتصال داخل كل قسم وفشله بين القسمين"
+      },
+      {
+        "kind": "code",
+        "text": "ping 192.168.10.11 -c 3\nping 192.168.20.10 -c 3"
+      },
+      {
+        "kind": "p",
+        "text": "من PC1: ينجح إلى PC2 (192.168.10.11) ويفشل إلى PC3 (192.168.20.10)."
+      }
+    ],
+    "packet": [
+      {
+        "kind": "heading",
+        "level": 1,
+        "text": "مسار الإطار داخل السويتش"
+      },
+      {
+        "kind": "item",
+        "text": "يرسل PC1 إلى PC2 عبر ether1: يوسم SW1 الإطار داخليًا بـ VLAN 10 ويمرره إلى ether2 دون وسم."
+      },
+      {
+        "kind": "item",
+        "text": "عند محاولة PC1 إرسال حزمة إلى 192.168.20.10، يبحث عن البوابة 192.168.10.1 عبر ARP فلا يرد أحد لعدم وجود راوتر، فيبقى القسمان معزولين."
+      }
+    ]
+  }
+}

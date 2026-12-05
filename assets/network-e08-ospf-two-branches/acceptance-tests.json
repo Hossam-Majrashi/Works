@@ -1,0 +1,12 @@
+[
+  {
+    "task": "جيرة OSPF Full وتبادل مساري الفرعين",
+    "command": "/routing ospf neighbor print detail without-paging\n/ip route print detail without-paging",
+    "expected": "ظهور الجار بحالة Full وتعلم 192.168.20.0/24 على R1 و192.168.10.0/24 على R2."
+  },
+  {
+    "task": "توزيع DHCP من الخادمين المستقلين والاتصال بين الفرعين",
+    "command": "ip dhcp\nshow ip\nping 192.168.20.10 -c 3\nping 192.168.20.3 -c 3",
+    "expected": "استلام عنوان من .10.20–69 أو .20.20–69 ونجاح Ping إلى طابعة وسويتش الفرع الآخر."
+  }
+]

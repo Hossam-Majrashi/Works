@@ -1,0 +1,12 @@
+[
+  {
+    "task": "قيام جيرة OSPF Full وتعلم المسار البعيد",
+    "command": "/routing ospf neighbor print detail without-paging\n/ip route print detail without-paging",
+    "expected": "حالة Full على ether1 وتعلم 192.168.2.0/24 في R1 و192.168.1.0/24 في R2."
+  },
+  {
+    "task": "اختبار Ping بين الشبكتين واختبار انقطاع الوصلة",
+    "command": "ping 192.168.2.2 -c 3\nping 192.168.2.6 -c 3",
+    "expected": "نجاح الاتصال بين PC1 والطابعة/الحواسيب في الشبكة الثانية قبل القطع وبعد الاستعادة."
+  }
+]

@@ -1,0 +1,12 @@
+SW1 ether24 <-> R1 ether1 | LAN A 192.168.10.5/24
+SW2 ether24 <-> R1 ether2 | LAN B 192.168.1.5/24
+SW1 ether1 <-> PC1 eth0 | LAN A 192.168.10.0/24
+SW1 ether2 <-> PC2 eth0 | LAN A 192.168.10.0/24
+SW1 ether3 <-> PC3 eth0 | LAN A 192.168.10.0/24
+SW1 ether4 <-> PC4 eth0 | LAN A 192.168.10.0/24
+SW1 ether6 <-> Printer1 eth0 | LAN A 192.168.10.0/24
+SW2 ether1 <-> PC5 eth0 | LAN B 192.168.1.0/24
+SW2 ether2 <-> PC6 eth0 | LAN B 192.168.1.0/24
+SW2 ether3 <-> PC7 eth0 | LAN B 192.168.1.0/24
+SW2 ether4 <-> PC8 eth0 | LAN B 192.168.1.0/24
+SW2 ether6 <-> Printer2 eth0 | LAN B 192.168.1.0/24

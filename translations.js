@@ -6920,7 +6920,7 @@ window.T = {
       "ai_workflow_title": "🤖 AI-assisted development",
       "ai_workflow_desc": "I use AI tools to help develop all my software projects. Each card lists technologies actually used in that project; MCP and AI integration tags are reserved for projects that implement them.",
       "jump_company": "🏢 Company Projects (3)",
-      "jump_enterprise": "🌐 Enterprise Networks (13)",
+      "jump_enterprise": "🌐 Network Projects (9)",
       "jump_personal": "👤 Open Source (21)",
       "jump_closed": "🔒 Closed Source (5)",
       "jump_mods": "🎮 Game Mods (1)",
@@ -6943,7 +6943,7 @@ window.T = {
       "ai_workflow_title": "🤖 تطوير بمساعدة الذكاء الاصطناعي",
       "ai_workflow_desc": "أستخدم أدوات الذكاء الاصطناعي في تطوير جميع مشاريعي البرمجية. وسوم كل بطاقة تعرض التقنيات المستخدمة في المشروع نفسه؛ أما MCP وتكامل الذكاء الاصطناعي فتظهر فقط في المشاريع التي تتضمنها فعليًا.",
       "jump_company": "🏢 مشاريع الشركة (3)",
-      "jump_enterprise": "🌐 شبكات الشركات (13)",
+      "jump_enterprise": "🌐 مشاريع الشبكات (9)",
       "jump_personal": "👤 مفتوحة المصدر (21)",
       "jump_closed": "🔒 مغلقة المصدر (5)",
       "jump_mods": "🎮 مودات ألعاب (1)",
@@ -7065,8 +7065,8 @@ window.T = {
       qual_f_dataai: "Data & AI (7)",
       qual_f_admin: "Workplace & Volunteering (16)",
       qual_archive_empty: "No matching courses found.",
-      enterprise_ai_title: "🤖 Partially created with AI assistance",
-      enterprise_ai_desc: "Several of the enterprise network scenarios and reference configurations below were created with AI assistance to model realistic business environments and are educational simulations rather than live client deployments; the multi-site OSPF &amp; VLAN campus lab was reconstructed from my own design.",
+      enterprise_ai_title: "🔌 My GNS3 Network Projects (Migrated from Packet Tracer)",
+      enterprise_ai_desc: "All network projects below are from my own Cisco Packet Tracer designs, migrated, rebuilt, and functionally verified inside GNS3 using MikroTik CHR (RouterOS 7) and VPCS with documented commands, wiring plans, and verification checks.",
       rom6_desc: "Source-built LineageOS 24 ROM for the Xiaomi Mi 10T Pro (Apollo) — a clean, stable open-source Android experience with custom kernel, device tree, and hardware blob tuning."
     },
     ar: {
@@ -7137,8 +7137,8 @@ window.T = {
       qual_f_dataai: "البيانات والذكاء الاصطناعي (7)",
       qual_f_admin: "الإدارة والتطوع (16)",
       qual_archive_empty: "لا توجد دورات مطابقة لبحثك.",
-      enterprise_ai_title: "🤖 تم إنشاء بعضها بمساعدة الذكاء الاصطناعي",
-      enterprise_ai_desc: "تم تصميم وإنشاء بعض سيناريوهات شبكات الشركات وملفات التهيئة التوضيحية التالية بمساعدة أدوات الذكاء الاصطناعي لمحاكاة بيئات عمل واقعية، وليست أعمالًا منفذة لعملاء فعليين؛ بينما أُعيد بناء مختبر الشبكة الجامعية (OSPF وVLANs) من تصميمي الشخصي.",
+      enterprise_ai_title: "🔌 مشاريع شبكاتي المنفذة داخل GNS3",
+      enterprise_ai_desc: "جميع مشاريع الشبكات التالية من تصميمي الشخصي في Cisco Packet Tracer، نُقلت وأُعيد بناؤها وتشغيلها داخل GNS3 باستخدام MikroTik CHR (RouterOS 7) وVPCS مع توثيق الأوامر وخطط الربط واختبارات التحقق.",
       rom6_desc: "بناء روم LineageOS 24 من المصدر لجهاز Xiaomi Mi 10T Pro (Apollo) — تجربة أندرويد مفتوحة المصدر نقية ومستقرة مع ضبط النواة وشجرة الجهاز ومكونات العتاد."
     }
   };

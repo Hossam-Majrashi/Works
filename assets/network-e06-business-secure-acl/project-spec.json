@@ -1,0 +1,8 @@
+{
+  "id": "e06-business-secure-acl",
+  "platform": "gns3",
+  "labType": "pt-gns3",
+  "count": 11,
+  "linux": [],
+  "sourceSha256": "bdb9018df62dbb7ae6ae8353b813268246a953326fe7edae998eb1fdce522b7a"
+}

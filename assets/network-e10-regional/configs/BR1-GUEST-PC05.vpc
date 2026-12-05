@@ -1,3 +1,0 @@
-set pcname BR1-GUEST-PC05
-ip dhcp
-save

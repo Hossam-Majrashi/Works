@@ -1,0 +1,108 @@
+{
+  "passed": false,
+  "basicChecksPassed": true,
+  "checks": [
+    {
+      "task": "RouterOS config R1",
+      "passed": true,
+      "output": " DAc   dst-address=192.168.10.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.10.5%ether1 \r\n\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "RouterOS config SW1",
+      "passed": true,
+      "output": "stacking=no \r\n       bpdu-guard=no trusted=no mvrp-registrar-state=normal \r\n       mvrp-applicant-state=normal-participant \r\n       multicast-router=temporary-query fast-leave=no \r\n\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "RouterOS config SW2",
+      "passed": true,
+      "output": "stacking=no \r\n       bpdu-guard=no trusted=no mvrp-registrar-state=normal \r\n       mvrp-applicant-state=normal-participant \r\n       multicast-router=temporary-query fast-leave=no \r\n\r\n\r\r\r[admin@SW2] > "
+    },
+    {
+      "task": "VPCS static IP PC1",
+      "passed": true,
+      "output": "192.168.10.1"
+    },
+    {
+      "task": "VPCS static IP PC2",
+      "passed": true,
+      "output": "192.168.10.2"
+    },
+    {
+      "task": "VPCS static IP PC3",
+      "passed": true,
+      "output": "192.168.10.3"
+    },
+    {
+      "task": "VPCS static IP PC4",
+      "passed": true,
+      "output": "192.168.10.4"
+    },
+    {
+      "task": "VPCS static IP Printer1",
+      "passed": true,
+      "output": "192.168.10.7"
+    },
+    {
+      "task": "VPCS static IP PC5",
+      "passed": true,
+      "output": "192.168.1.1"
+    },
+    {
+      "task": "VPCS static IP PC6",
+      "passed": true,
+      "output": "192.168.1.2"
+    },
+    {
+      "task": "VPCS static IP PC7",
+      "passed": true,
+      "output": "192.168.1.3"
+    },
+    {
+      "task": "VPCS static IP PC8",
+      "passed": true,
+      "output": "192.168.1.4"
+    },
+    {
+      "task": "VPCS static IP Printer2",
+      "passed": true,
+      "output": "192.168.1.7"
+    },
+    {
+      "task": "LAN-A PC1 -> LAN-B PC5",
+      "passed": true,
+      "output": "ping 192.168.1.1 -c 3\r\n\r\n84 bytes from 192.168.1.1 icmp_seq=1 ttl=63 time=0.860 ms\r\n84 bytes from 192.168.1.1 icmp_seq=2 ttl=63 time=0.635 ms\r\n84 bytes from 192.168.1.1 icmp_seq=3 ttl=63 time=0.589 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "LAN-A PC1 -> Printer2",
+      "passed": true,
+      "output": "ping 192.168.1.7 -c 3\r\n\r\n84 bytes from 192.168.1.7 icmp_seq=1 ttl=63 time=0.747 ms\r\n84 bytes from 192.168.1.7 icmp_seq=2 ttl=63 time=0.594 ms\r\n84 bytes from 192.168.1.7 icmp_seq=3 ttl=63 time=0.924 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "LAN-B PC8 -> Printer1",
+      "passed": true,
+      "output": "ping 192.168.10.7 -c 3\r\n\r\n84 bytes from 192.168.10.7 icmp_seq=1 ttl=63 time=1.416 ms\r\n84 bytes from 192.168.10.7 icmp_seq=2 ttl=63 time=1.121 ms\r\n84 bytes from 192.168.10.7 icmp_seq=3 ttl=63 time=1.161 ms\r\n\r\n\rPC8> "
+    },
+    {
+      "task": "Reopen login R1",
+      "passed": true,
+      "output": "    OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:24:08 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "Reopen login SW1",
+      "passed": true,
+      "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:24:12 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "Reopen login SW2",
+      "passed": true,
+      "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:24:15 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW2] > "
+    },
+    {
+      "task": "Reopen PC1 -> Printer2",
+      "passed": true,
+      "output": "ping 192.168.1.7 -c 3\r\n\r\n84 bytes from 192.168.1.7 icmp_seq=1 ttl=63 time=1.803 ms\r\n84 bytes from 192.168.1.7 icmp_seq=2 ttl=63 time=0.890 ms\r\n84 bytes from 192.168.1.7 icmp_seq=3 ttl=63 time=0.815 ms\r\n\r\n\rPC1> "
+    }
+  ],
+  "sourceSha256": "426381527780e82858d61e7360a356540c42136b80b5261b095a82ceb91553f8",
+  "scope": "GNS3 2.2.61 + RouterOS 7.20.4 + VPCS basic functional & reopen verification for e05-two-network-routing; not production/security certification."
+}

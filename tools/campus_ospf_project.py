@@ -170,7 +170,7 @@ def build():
     with (FOLDER/'results-template.csv').open('w',newline='') as f:
         w=csv.writer(f);w.writerow(['test','actual_result','status','evidence','notes']);w.writerows((i,'','','','') for i in range(1,len(tests)+1))
     shutil.copyfile(SITE/'tools/prepare-campus-project.py',FOLDER/'prepare-project.py')
-    shutil.copyfile(SITE/'assets/network-04-department-vlans/prepare-image.py',FOLDER/'prepare-image.py')
+    shutil.copyfile(SITE/'tools/prepare-network-image.py',FOLDER/'prepare-image.py')
     if actual:
         if (FOLDER/'shot1.svg').exists():(FOLDER/'shot1.svg').unlink()
     else:

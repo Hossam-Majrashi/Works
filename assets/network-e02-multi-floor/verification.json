@@ -1,6 +1,0 @@
-{
-  "passed": false,
-  "scope": "runtime-unverified",
-  "sourceSha256": "b1f80fcac2d67cdd957dd6a486c83d5b663402a5948c9a0a116baf4671fd3c2e",
-  "reason": "Generated source/configuration and structural checks are not GNS3 functional or security acceptance. Old fundamentals results do not apply."
-}

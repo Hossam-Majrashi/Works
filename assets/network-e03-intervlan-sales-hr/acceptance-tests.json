@@ -1,0 +1,12 @@
+[
+  {
+    "task": "فحص منافذ Trunk وAccess على SW1",
+    "command": "/interface bridge vlan print detail without-paging",
+    "expected": "ether15 موسوم في VLAN 10 و20، ومنافذ 1–5 في VLAN 10 و6–10 في VLAN 20."
+  },
+  {
+    "task": "اختبار الاتصال بين القسمين عبر الراوتر",
+    "command": "ping 192.168.20.2 -c 3\nping 192.168.20.5 -c 3",
+    "expected": "من PC1 (VLAN 10): نجاح Ping إلى PC5 (192.168.20.2) وطابعة HR (192.168.20.5)."
+  }
+]

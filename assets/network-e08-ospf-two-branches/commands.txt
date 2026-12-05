@@ -1,0 +1,318 @@
+===== PC1 =====
+set pcname PC1
+ip dhcp
+save
+
+
+===== PC2 =====
+set pcname PC2
+ip dhcp
+save
+
+
+===== PC3 =====
+set pcname PC3
+ip dhcp
+save
+
+
+===== PC4 =====
+set pcname PC4
+ip dhcp
+save
+
+
+===== PC5 =====
+set pcname PC5
+ip dhcp
+save
+
+
+===== Printer1 =====
+set pcname Printer1
+ip 192.168.10.10/24 192.168.10.1
+save
+
+
+===== Phone1 =====
+set pcname Phone1
+ip dhcp
+save
+
+
+===== PC6 =====
+set pcname PC6
+ip dhcp
+save
+
+
+===== PC7 =====
+set pcname PC7
+ip dhcp
+save
+
+
+===== PC8 =====
+set pcname PC8
+ip dhcp
+save
+
+
+===== PC9 =====
+set pcname PC9
+ip dhcp
+save
+
+
+===== PC10 =====
+set pcname PC10
+ip dhcp
+save
+
+
+===== Printer2 =====
+set pcname Printer2
+ip 192.168.20.10/24 192.168.20.1
+save
+
+
+===== Phone2 =====
+set pcname Phone2
+ip dhcp
+save
+
+
+===== R1 =====
+# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.
+# Before pasting: :global LabPassword "YOUR_OWN_16+_CHAR_PASSWORD"
+:global LabPassword
+:if ([:len $LabPassword] < 16) do={ :error "Set LabPassword (16+ characters) first" }
+/system identity set name=R1
+/user set [find name=admin] password=$LabPassword
+/ip service disable [find where dynamic=no]
+/ip dhcp-client remove [find]
+/tool bandwidth-server set enabled=no
+/tool romon set enabled=no
+# Network management disabled; GNS3 serial console remains available.
+/tool mac-server set allowed-interface-list=none
+/tool mac-server mac-winbox set allowed-interface-list=none
+/ip neighbor discovery-settings set discover-interface-list=none
+# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.
+/ipv6 settings set disable-ipv6=yes
+/system note set show-at-login=yes note="Unauthorized Access Prohibited"
+/ip settings set ip-forward=yes
+/ip address add address=192.168.10.1/24 interface=ether1
+/ip address add address=10.0.0.1/30 interface=ether2
+/routing ospf instance add name=ospf-v2 version=2 router-id=1.1.1.1
+/routing ospf area add name=backbone instance=ospf-v2 area-id=0.0.0.0
+/routing ospf interface-template add area=backbone interfaces=ether2 networks=10.0.0.0/30 type=broadcast
+/routing ospf interface-template add area=backbone interfaces=ether1 networks=192.168.10.0/24 passive
+/ip firewall filter add chain=input connection-state=established,related action=accept
+/ip firewall filter add chain=input connection-state=invalid action=drop
+/ip firewall filter add chain=input in-interface=ether2 src-address=10.0.0.2 protocol=ospf action=accept comment="OSPF peer"
+/ip firewall filter add chain=input protocol=icmp src-address=192.168.0.0/16 action=accept
+/ip firewall filter add chain=input protocol=icmp src-address=10.0.0.0/30 action=accept
+/ip firewall filter add chain=input action=drop
+/routing ospf neighbor print detail without-paging
+/ip route print detail without-paging
+
+
+===== SW1 =====
+# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.
+# Before pasting: :global LabPassword "YOUR_OWN_16+_CHAR_PASSWORD"
+:global LabPassword
+:if ([:len $LabPassword] < 16) do={ :error "Set LabPassword (16+ characters) first" }
+/system identity set name=SW1
+/user set [find name=admin] password=$LabPassword
+/ip service disable [find where dynamic=no]
+/ip dhcp-client remove [find]
+/tool bandwidth-server set enabled=no
+/tool romon set enabled=no
+# Network management disabled; GNS3 serial console remains available.
+/tool mac-server set allowed-interface-list=none
+/tool mac-server mac-winbox set allowed-interface-list=none
+/ip neighbor discovery-settings set discover-interface-list=none
+# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.
+/ipv6 settings set disable-ipv6=yes
+/system note set show-at-login=yes note="Unauthorized Access Prohibited"
+/ip settings set ip-forward=no
+/interface bridge add name=br-lab protocol-mode=rstp vlan-filtering=no
+/interface bridge port add bridge=br-lab interface=ether1 edge=yes
+/interface bridge port add bridge=br-lab interface=ether2 edge=yes
+/interface bridge port add bridge=br-lab interface=ether3 edge=yes
+/interface bridge port add bridge=br-lab interface=ether4 edge=yes
+/interface bridge port add bridge=br-lab interface=ether5 edge=yes
+/interface bridge port add bridge=br-lab interface=ether6 edge=yes
+/interface bridge port add bridge=br-lab interface=ether7 edge=yes
+/interface bridge port add bridge=br-lab interface=ether8 edge=yes
+/interface bridge port add bridge=br-lab interface=ether25 edge=yes
+/ip address add address=192.168.10.3/24 interface=br-lab
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.10.1
+/interface ethernet set ether9 disabled=yes
+/interface ethernet set ether10 disabled=yes
+/interface ethernet set ether11 disabled=yes
+/interface ethernet set ether12 disabled=yes
+/interface ethernet set ether13 disabled=yes
+/interface ethernet set ether14 disabled=yes
+/interface ethernet set ether15 disabled=yes
+/interface ethernet set ether16 disabled=yes
+/interface ethernet set ether17 disabled=yes
+/interface ethernet set ether18 disabled=yes
+/interface ethernet set ether19 disabled=yes
+/interface ethernet set ether20 disabled=yes
+/interface ethernet set ether21 disabled=yes
+/interface ethernet set ether22 disabled=yes
+/interface ethernet set ether23 disabled=yes
+/interface ethernet set ether24 disabled=yes
+/interface ethernet set ether26 disabled=yes
+/interface bridge port print detail without-paging
+
+
+===== DHCP-SRV1 =====
+# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.
+# Before pasting: :global LabPassword "YOUR_OWN_16+_CHAR_PASSWORD"
+:global LabPassword
+:if ([:len $LabPassword] < 16) do={ :error "Set LabPassword (16+ characters) first" }
+/system identity set name=DHCP-SRV1
+/user set [find name=admin] password=$LabPassword
+/ip service disable [find where dynamic=no]
+/ip dhcp-client remove [find]
+/tool bandwidth-server set enabled=no
+/tool romon set enabled=no
+# Network management disabled; GNS3 serial console remains available.
+/tool mac-server set allowed-interface-list=none
+/tool mac-server mac-winbox set allowed-interface-list=none
+/ip neighbor discovery-settings set discover-interface-list=none
+# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.
+/ipv6 settings set disable-ipv6=yes
+/system note set show-at-login=yes note="Unauthorized Access Prohibited"
+/ip settings set ip-forward=no
+/ip address add address=192.168.10.2/24 interface=ether1
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.10.1
+/ip pool add name=NET1 ranges=192.168.10.20-192.168.10.69
+/ip dhcp-server add name=dhcp1 interface=ether1 address-pool=NET1 lease-time=8h disabled=no
+/ip dhcp-server network add address=192.168.10.0/24 gateway=192.168.10.1 dns-server=192.168.10.1
+/ip firewall filter add chain=input connection-state=established,related action=accept
+/ip firewall filter add chain=input connection-state=invalid action=drop
+/ip firewall filter add chain=input in-interface=ether1 protocol=udp dst-port=67 action=accept
+/ip firewall filter add chain=input protocol=icmp action=accept
+/ip firewall filter add chain=input action=drop
+/ip dhcp-server lease print without-paging
+
+
+===== R2 =====
+# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.
+# Before pasting: :global LabPassword "YOUR_OWN_16+_CHAR_PASSWORD"
+:global LabPassword
+:if ([:len $LabPassword] < 16) do={ :error "Set LabPassword (16+ characters) first" }
+/system identity set name=R2
+/user set [find name=admin] password=$LabPassword
+/ip service disable [find where dynamic=no]
+/ip dhcp-client remove [find]
+/tool bandwidth-server set enabled=no
+/tool romon set enabled=no
+# Network management disabled; GNS3 serial console remains available.
+/tool mac-server set allowed-interface-list=none
+/tool mac-server mac-winbox set allowed-interface-list=none
+/ip neighbor discovery-settings set discover-interface-list=none
+# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.
+/ipv6 settings set disable-ipv6=yes
+/system note set show-at-login=yes note="Unauthorized Access Prohibited"
+/ip settings set ip-forward=yes
+/ip address add address=192.168.20.1/24 interface=ether1
+/ip address add address=10.0.0.2/30 interface=ether2
+/routing ospf instance add name=ospf-v2 version=2 router-id=2.2.2.2
+/routing ospf area add name=backbone instance=ospf-v2 area-id=0.0.0.0
+/routing ospf interface-template add area=backbone interfaces=ether2 networks=10.0.0.0/30 type=broadcast
+/routing ospf interface-template add area=backbone interfaces=ether1 networks=192.168.20.0/24 passive
+/ip firewall filter add chain=input connection-state=established,related action=accept
+/ip firewall filter add chain=input connection-state=invalid action=drop
+/ip firewall filter add chain=input in-interface=ether2 src-address=10.0.0.1 protocol=ospf action=accept comment="OSPF peer"
+/ip firewall filter add chain=input protocol=icmp src-address=192.168.0.0/16 action=accept
+/ip firewall filter add chain=input protocol=icmp src-address=10.0.0.0/30 action=accept
+/ip firewall filter add chain=input action=drop
+/routing ospf neighbor print detail without-paging
+/ip route print detail without-paging
+
+
+===== SW2 =====
+# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.
+# Before pasting: :global LabPassword "YOUR_OWN_16+_CHAR_PASSWORD"
+:global LabPassword
+:if ([:len $LabPassword] < 16) do={ :error "Set LabPassword (16+ characters) first" }
+/system identity set name=SW2
+/user set [find name=admin] password=$LabPassword
+/ip service disable [find where dynamic=no]
+/ip dhcp-client remove [find]
+/tool bandwidth-server set enabled=no
+/tool romon set enabled=no
+# Network management disabled; GNS3 serial console remains available.
+/tool mac-server set allowed-interface-list=none
+/tool mac-server mac-winbox set allowed-interface-list=none
+/ip neighbor discovery-settings set discover-interface-list=none
+# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.
+/ipv6 settings set disable-ipv6=yes
+/system note set show-at-login=yes note="Unauthorized Access Prohibited"
+/ip settings set ip-forward=no
+/interface bridge add name=br-lab protocol-mode=rstp vlan-filtering=no
+/interface bridge port add bridge=br-lab interface=ether1 edge=yes
+/interface bridge port add bridge=br-lab interface=ether2 edge=yes
+/interface bridge port add bridge=br-lab interface=ether3 edge=yes
+/interface bridge port add bridge=br-lab interface=ether4 edge=yes
+/interface bridge port add bridge=br-lab interface=ether5 edge=yes
+/interface bridge port add bridge=br-lab interface=ether6 edge=yes
+/interface bridge port add bridge=br-lab interface=ether7 edge=yes
+/interface bridge port add bridge=br-lab interface=ether8 edge=yes
+/interface bridge port add bridge=br-lab interface=ether25 edge=yes
+/ip address add address=192.168.20.3/24 interface=br-lab
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.20.1
+/interface ethernet set ether9 disabled=yes
+/interface ethernet set ether10 disabled=yes
+/interface ethernet set ether11 disabled=yes
+/interface ethernet set ether12 disabled=yes
+/interface ethernet set ether13 disabled=yes
+/interface ethernet set ether14 disabled=yes
+/interface ethernet set ether15 disabled=yes
+/interface ethernet set ether16 disabled=yes
+/interface ethernet set ether17 disabled=yes
+/interface ethernet set ether18 disabled=yes
+/interface ethernet set ether19 disabled=yes
+/interface ethernet set ether20 disabled=yes
+/interface ethernet set ether21 disabled=yes
+/interface ethernet set ether22 disabled=yes
+/interface ethernet set ether23 disabled=yes
+/interface ethernet set ether24 disabled=yes
+/interface ethernet set ether26 disabled=yes
+/interface bridge port print detail without-paging
+
+
+===== DHCP-SRV2 =====
+# RouterOS 7.20.4 — fresh CHR only; apply ONCE using serial Console.
+# Before pasting: :global LabPassword "YOUR_OWN_16+_CHAR_PASSWORD"
+:global LabPassword
+:if ([:len $LabPassword] < 16) do={ :error "Set LabPassword (16+ characters) first" }
+/system identity set name=DHCP-SRV2
+/user set [find name=admin] password=$LabPassword
+/ip service disable [find where dynamic=no]
+/ip dhcp-client remove [find]
+/tool bandwidth-server set enabled=no
+/tool romon set enabled=no
+# Network management disabled; GNS3 serial console remains available.
+/tool mac-server set allowed-interface-list=none
+/tool mac-server mac-winbox set allowed-interface-list=none
+/ip neighbor discovery-settings set discover-interface-list=none
+# IPv6 is outside this IPv4-only lab; disable it to avoid a policy bypass.
+/ipv6 settings set disable-ipv6=yes
+/system note set show-at-login=yes note="Unauthorized Access Prohibited"
+/ip settings set ip-forward=no
+/ip address add address=192.168.20.2/24 interface=ether1
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.20.1
+/ip pool add name=NET2 ranges=192.168.20.20-192.168.20.69
+/ip dhcp-server add name=dhcp2 interface=ether1 address-pool=NET2 lease-time=8h disabled=no
+/ip dhcp-server network add address=192.168.20.0/24 gateway=192.168.20.1 dns-server=192.168.20.1
+/ip firewall filter add chain=input connection-state=established,related action=accept
+/ip firewall filter add chain=input connection-state=invalid action=drop
+/ip firewall filter add chain=input in-interface=ether1 protocol=udp dst-port=67 action=accept
+/ip firewall filter add chain=input protocol=icmp action=accept
+/ip firewall filter add chain=input action=drop
+/ip dhcp-server lease print without-paging

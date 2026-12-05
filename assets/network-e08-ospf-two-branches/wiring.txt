@@ -1,0 +1,19 @@
+R1 ether2 <-> R2 ether2 | OSPF Area 0 transit 10.0.0.0/30
+R1 ether1 <-> SW1 ether25 | Branch 1 LAN 192.168.10.1/24
+R2 ether1 <-> SW2 ether25 | Branch 2 LAN 192.168.20.1/24
+SW1 ether7 <-> DHCP-SRV1 ether1 | Branch 1 DHCP Server
+SW2 ether7 <-> DHCP-SRV2 ether1 | Branch 2 DHCP Server
+SW1 ether1 <-> PC1 eth0 | Branch 1 DHCP client
+SW1 ether2 <-> PC2 eth0 | Branch 1 DHCP client
+SW1 ether3 <-> PC3 eth0 | Branch 1 DHCP client
+SW1 ether4 <-> PC4 eth0 | Branch 1 DHCP client
+SW1 ether5 <-> PC5 eth0 | Branch 1 DHCP client
+SW1 ether6 <-> Printer1 eth0 | Static Printer 1
+SW1 ether8 <-> Phone1 eth0 | Branch 1 IP Phone
+SW2 ether1 <-> PC6 eth0 | Branch 2 DHCP client
+SW2 ether2 <-> PC7 eth0 | Branch 2 DHCP client
+SW2 ether3 <-> PC8 eth0 | Branch 2 DHCP client
+SW2 ether4 <-> PC9 eth0 | Branch 2 DHCP client
+SW2 ether5 <-> PC10 eth0 | Branch 2 DHCP client
+SW2 ether6 <-> Printer2 eth0 | Static Printer 2
+SW2 ether8 <-> Phone2 eth0 | Branch 2 IP Phone
