@@ -1,0 +1,73 @@
+================================================================================
+               مشروع: جسر الحزم (PKG Bridge) | PROJECT: PKG BRIDGE
+================================================================================
+[ملف مخصص للسيرة الذاتية وموقع المعرض الشخصي / For CV & Portfolio Website]
+================================================================================
+
+--------------------------------------------------------------------------------
+[1] النسخة العربية (Arabic Version)
+--------------------------------------------------------------------------------
+
+■ اسم المشروع:
+جسر الحزم (PKG Bridge) — الأداة المكتبية لإدارة وتثبيت حزم محاكي shadPS4
+
+■ نبذة سريعة (One-Liner / Card Pitch):
+تطبيق مكتبي متكامل مبني بتقنية Flutter و.NET يتيح فحص واستخراج وتثبيت حزم ألعاب وتحديثات وإضافات بلايستيشن 4 (PKG) بأمان وسرعة داخل محاكي shadPS4 دون المساس بملفات النظام.
+
+■ ملخص السيرة الذاتية (CV Bullet Points):
+• طوّرت تطبيقاً مكتبياً مستقلاً لأنظمة (Linux, Windows, macOS) لربط وتثبيت حزم الألعاب مع محاكي shadPS4 بعد إلغاء المحاكي لدعم التثبيت المباشر.
+• بنيت معمارية هجينة تجمع بين واجهة Flutter Desktop ومحرك استخراج عالي الكفاءة مكتوب بلغة C# (.NET 10) مع مكتبة LibOrbisPkg.
+• برمجت نظام فحص بيانات الحزم (PKG Metadata Inspector) للتحقق الدقيق من ترويسات الملفات، الهويات (Title ID / Content ID)، الإصدارات، والمقاسات الحقيقية قبل التنفيذ.
+• طوّرت خوارزمية ذكية لجدولة الحزم وتثبيت الألعاب الأساسية قبل التحديثات والإضافات (DLCs) المرتبطة بها تلقائياً، مع دعم التحديد المتعدد والسحب والإفلات.
+• طبقت أعلى معايير أمان الملفات عبر فحوصات ما قبل التثبيت (Preflight Space & Path Checks)، ومرحلة التجهيز الآمن (Staging)، وإمكانية التراجع الكامل عند حدوث أي خطأ (Rollback).
+• دعمت تكامل النوافذ الأصلية للنظام (XDG Desktop Portal على Linux، ونوافذ Windows وmacOS)، وتوفير سجلات تفصيلية قابلة للتصدير، مع دعم كامل للغتين العربية والإنجليزية.
+
+■ الوصف التفصيلي للموقع (Full Portfolio Case Study):
+مشروع "جسر الحزم" (PKG Bridge) هو رفيق مكتبي مصمم لحل مشكلة تقنية واجهت مجتمع محاكي shadPS4 عند إزالة ميزة تثبيت حزم الألعاب من واجهة المحاكي. يقدم التطبيق حلاً شاملاً ومستقلاً يتيح للمستخدمين استعراض حزم .pkg للألعاب والتحديثات والـ DLCs وتثبيتها في المسارات الصحيحة التي يقرأها المحاكي. لا يكتفي التطبيق بنسخ الملفات، بل يقوم بتحليلها هيكلياً، والتحقق من سلامة البصمات والمفاتيح واستخراج أنظمة الملفات الداخلية (PFS/PFSC)، ووضع كل محتوى في مجلده المخصص حسب بنية المحاكي. يتميز التطبيق بالخصوصية التامة والعمل دون اتصال بالإنترنت (Offline-First)، ويشمل سجلات تشخيصية شاملة وآليات حماية متقدمة لمنع الكتابة الخاطئة أو تلف البيانات.
+
+■ التقنيات المستخدمة (Tech Stack):
+• واجهة المستخدم والمنطق: Flutter Desktop (Dart)
+• محرك المعالجة والاستخراج: .NET 10 SDK, C#, LibOrbisPkg Core
+• هندسة النظم وتكامل الواجهات: XDG Desktop Portal (Linux), Win32 API, macOS Cocoa
+• أمان الملفات: Transactional File Staging, Preflight Space Verification, Atomic Rollback
+• صيغ التعبئة والتوزيع: Arch Linux (.pkg.tar.zst), Flatpak, Windows (MSI, EXE, Portable), macOS DMG
+• التوطين والخصوصية: Fully Offline, Zero Telemetry, Arabic/English Bi-directional (RTL/LTR)
+
+■ الكلمات المفتاحية للوسوم (Portfolio Tags):
+#FlutterDesktop #Dart #CSharp #DotNet #DesktopApp #SystemsProgramming #FileSystems #ShadPS4 #Emulation #CrossPlatform #OpenSource
+
+
+================================================================================
+--------------------------------------------------------------------------------
+[2] النسخة الإنجليزية (English Version)
+--------------------------------------------------------------------------------
+
+■ Project Title:
+PKG Bridge · Desktop Package Companion & Installer for shadPS4
+
+■ Short Pitch (One-Liner / Card Pitch):
+A high-performance, offline Flutter desktop companion for the shadPS4 emulator that inspects, unpacks, and safely installs PS4 game packages, updates, and DLCs with atomic staging and zero telemetry.
+
+■ Resume / CV Bullet Points:
+• Designed and developed a cross-platform desktop application using Flutter & Dart targeting Linux, Windows, and macOS to restore package installation workflows for shadPS4 users.
+• Architected a robust hybrid backend integrating a pure Dart engine with a high-performance C# (.NET 10) extraction layer using LibOrbisPkg.
+• Implemented a deep PKG metadata inspection system to extract real Title IDs, Content IDs, versions, digests, and storage requirements directly from package headers.
+• Developed dependency-aware batch processing that automatically resolves and orders base games, patches, and DLC installations with real-time progress tracking.
+• Engineered enterprise-grade filesystem safety mechanisms: preflight storage checks, non-destructive transactional staging, and instant rollback upon interruption or failure.
+• Integrated native system dialogs (XDG Desktop Portal on Linux, Win32/macOS native pickers), drag-and-drop, and comprehensive exportable diagnostic logs.
+• Delivered full bilingual support (English and Arabic RTL/LTR) with complete offline architecture and zero telemetry.
+
+■ Detailed Description (Portfolio Website Case Study):
+PKG Bridge is an independent desktop utility built to provide seamless, safe package management for the open-source shadPS4 emulator community. Addressing the removal of direct package installation in newer emulator releases, PKG Bridge acts as an external bridge that correctly inspects, unpacks, and relocates games, cumulative patches, and add-on content (DLCs) into the emulator’s exact directory specifications. The tool operates with extreme filesystem safety: it verifies available disk space, extracts contents into isolated staging environments, and performs atomic commits with full rollback capabilities to protect existing game saves and configurations. Designed with privacy in mind, it operates entirely offline, providing transparent diagnostic logging and an intuitive interface in both Arabic and English.
+
+■ Technical Stack:
+• UI & Client Engine: Flutter Desktop (Dart)
+• Unpacking & Decryption Core: .NET 10, C#, LibOrbisPkg, Native Interop
+• Desktop Integration: XDG Desktop Portal (KDE/GNOME), Win32 APIs, macOS Cocoa
+• Reliability & Safety: Transactional Staging, Atomic Rollback, Preflight Validation
+• Packaging & Distribution: Arch Linux (.pkg.tar.zst), Flatpak, Windows (MSI & Setup), macOS DMG
+• UX & Localization: Arabic/English (l10n), RTL/LTR, High-Contrast & Dark Mode
+
+■ Portfolio Tags:
+#Flutter #Dart #DotNet #CSharp #DesktopDevelopment #SystemsEngineering #ReverseEngineering #EmulationTools #Linux #Windows #macOS #OpenSource
+================================================================================

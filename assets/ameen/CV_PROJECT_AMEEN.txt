@@ -1,0 +1,99 @@
+================================================================================
+مشروع أمين (Ameen) — نصوص جاهزة للسيرة الذاتية (CV) وموقع البورتفوليو الشخصي
+================================================================================
+
+هذا الملف يحتوي على نصوص احترافية باللغتين العربية والإنجليزية، بصيغ ونماذج مختلفة 
+(صيغة مختصرة للسيرة الذاتية، صيغة بورتفوليو، وصيغة مفصلة للمشاريع التقنية).
+
+--------------------------------------------------------------------------------
+1) القسم العربي (Arabic Section)
+--------------------------------------------------------------------------------
+
+[الاسم والعنوان]
+أمين (Ameen) — تطبيق مكتبي لإدارة وتتبع برمجيات نصوص التثبيت المباشرة (Desktop Software Custodian)
+
+[نبذة سريعة بسطر واحد — One-liner]
+تطبيق مكتبي متكامل مبني بـ Flutter لإدارة وتحديث وإلغاء تثبيت الأدوات البرمجية المثبتة عبر نصوص التثبيت المباشرة (curl | sh) بأمان وشفافية تامة.
+
+[التقنيات المستخدمة — Tech Stack]
+- التقنية الأساسية: Flutter Desktop (Dart)
+- إدارة الحالة: Riverpod
+- تكامل النظام والعمليات: Dart Process API, System Tray, Desktop Notifications, Shell Profiles (.bashrc / .zshrc)
+- أنظمة البناء والتوزيع (Linux Packaging): Flatpak, AppImage, Debian (.deb), RedHat (.rpm), Arch (.pkg.tar.zst)
+- المنصات المدعومة: Linux (x86_64, ARM64), Windows (x64, ARM64), macOS (Universal Binary)
+- جودة الكود: بنية مبنية على أكثر من 100 اختبار تكاملي ووحدوي (Integration & Unit Tests) مع تغطية لحالات الأمان واستقرار النظام.
+
+--------------------------------------------------------------------------------
+[صيغة السيرة الذاتية — Bullet Points for Resume / CV]
+(يمكنك نسخ هذه النقاط مباشرة في قسم المشاريع بالسيرة الذاتية):
+
+• طوّرت تطبيق مكتبي مفتوح المصدر متعدد المنصات (Linux, Windows, macOS) باستخدام Flutter و Riverpod لتتبع وإدارة حزم المطورين المثبتة عبر الطرفية (curl | sh).
+• صممت معالج تثبيت آمن (Safe Installation Wizard) يقوم بتحليل أوامر التثبيت، وفحص روابط ومحتوى السكريبتات لاكتشاف الأنماط الخطرة المحتملة قبل تشغيلها.
+• بنيت محرك فحص ذكي (Smart Discovery & Rescan) لكشف الأدوات المستقلة في النظام وتقدير مستوى الثقة بها، وتوثيق سجل تثبيت تقديري (Manifest) للملفات المنشأة وتعديلات الـ PATH.
+• نفّذت نظام تتبع للتحديثات التلقائية يستعلم من مستودعات GitHub Releases و npm و PyPI و Crates.io، مع إشعارات نظام فورية وتكامل مع صينية المهام (System Tray).
+• أتحت خاصية الإلغاء الآمن والنظيف (Clean & Safe Uninstall) لحذف الملفات التنفيذية واسترجاع تعديلات ملفات الصدفة (.bashrc / .zshrc) دون التأثير على بيئة المستخدم.
+• أعددت خطوط بناء وتجهيز الحزم لأنظمة لينكس بمختلف أنواعها: Flatpak و AppImage و Deb و RPM و Arch Linux.
+
+--------------------------------------------------------------------------------
+[صيغة موقع البورتفوليو — Portfolio Card & Details]
+(مناسبة لبطاقة المشروع وصفحة التفاصيل في موقعك الشخصي):
+
+العنوان:
+أمين (Ameen) — الوصي الأمين على حزمك المثبتة عبر نصوص التثبيت المباشرة
+
+الوصف:
+يعتمد المطورون بكثرة على أدوات سريعة التثبيت عبر الطرفية (مثل Rustup, Deno, Bun, Ollama, Starship) والتي تتجاوز مديري الحزم الرسميين (APT, DNF, Pacman, Brew). المشكلة أن هذه الأدوات تصبح بعد التثبيت شبه منسية ويصعب تتبع إصداراتها أو إلغاء تثبيتها دون ترك مخلفات مبعثرة وتعديلات مشوهة في ملفات الصدفة.
+
+مشروع "أمين" يحل هذه الإشكالية عبر توفير بيئة سطح مكتب متكاملة تمكن المطور من:
+1. الفحص الذكي وكشف الحزم الموجودة مسبقاً في مسارات النظام والتحكم في إدارتها.
+2. التحليل الأمني المسبق لنصوص التثبيت واكتشاف المتغيرات والمسارات المشبوهة.
+3. المتابعة الدورية للإصدارات وتنبيه المستخدم بوجود تحديثات جديدة وإتاحة تحديثها بنقرة واحدة.
+4. التنظيف الكامل عند إلغاء التثبيت واسترجاع ملفات تكوين الصدفة بدقة.
+5. سجلات عمليات تفصيلية (Process Logs) توفر شفافية كاملة لكل عملية وأمر يُنفذ مع رمز الخروج والمدة الزمنية وإمكانية تصديرها.
+
+
+================================================================================
+2) القسم الإنجليزي (English Section)
+================================================================================
+
+[Title]
+Ameen — Modern Desktop Custodian for Script-Installed CLI Tools & Packages
+
+[Tagline / One-liner]
+A cross-platform Flutter desktop custodian to discover, update, and safely manage packages installed via direct shell scripts (curl | sh).
+
+[Tech Stack]
+- Framework & Language: Flutter Desktop (Dart)
+- State Management: Flutter Riverpod
+- System Integration: Process execution & piping, System Tray API, Native Desktop Notifications, Shell profile parsing (.bashrc / .zshrc)
+- Linux Packaging: Flatpak (com.h.ameen), AppImage, .deb, .rpm, .pkg.tar.zst
+- Target Platforms: Linux (x86_64, aarch64), Windows (x64, arm64), macOS (Universal Binary)
+- Testing & Quality: 100+ automated unit & integration tests, zero analyze warnings, rigorous memory & reactive state handling.
+
+--------------------------------------------------------------------------------
+[CV / Resume Bullet Points]
+(Ready to paste directly into your CV under Projects):
+
+• Engineered a cross-platform desktop application (Linux, Windows, macOS) using Flutter, Dart, and Riverpod to audit, track, and manage developer CLI tools installed via curl/sh scripts.
+• Built an intelligent Discovery & Rescan engine with confidence heuristics to detect standalone binaries and track installation manifests (files, PATH modifications, and startup lines).
+• Implemented a Safe Add Wizard that parses shell commands, inspects remote script URLs, warns against risky patterns, and safeguards system integrity prior to execution.
+• Architected an automated Upstream Update Tracker querying GitHub Releases, npm, PyPI, and Crates.io registries, complete with native desktop notifications and background polling.
+• Developed a clean, atomic uninstallation routine that safely purges orphaned binaries and automatically reverts shell configuration lines (.bashrc / .zshrc) without system corruption.
+• Automated full packaging pipelines for Linux across Flatpak, AppImage, Debian (.deb), RedHat (.rpm), and Arch (.pkg.tar.zst).
+
+--------------------------------------------------------------------------------
+[Portfolio Website Description]
+(Perfect for project showcase modals or detail pages):
+
+Overview:
+Modern CLI and developer tools (like Rustup, Deno, Bun, Ollama, Starship, and UV) commonly rely on piped curl/sh commands for rapid distribution. However, traditional system package managers (APT, DNF, Pacman, Homebrew) remain unaware of these installations, resulting in unmonitored binaries, broken updates, and messy manual uninstallations that clutter shell config files.
+
+Ameen bridges this gap as a dedicated desktop custodian:
+- Smart Discovery: Audits system binaries and allows developers to selectively register and track their CLI toolchain.
+- Pre-Execution Security Inspection: Validates installation scripts, highlights environment variables, and records an exact baseline snapshot of system modifications.
+- Upstream Version Tracking: Automatically identifies available updates from GitHub Releases, package registries, or custom version commands.
+- Clean Reversion: Uninstalls tools cleanly by removing artifacts and cleanly rolling back shell modifications.
+- Full Transparency: Features comprehensive process logs with exit codes, execution duration, live terminal output inspection, and .txt export.
+- Native UX: Modern dark/light UI, system tray minimization, RTL/Arabic first-class support, and multi-platform packaging.
+
+================================================================================

@@ -1,0 +1,236 @@
+{
+  "project_id": "c0d8c05b-ffe7-512e-8b73-a4dca8907425",
+  "name": "e02-vlan-isolation-gns3",
+  "type": "topology",
+  "revision": 9,
+  "version": "2.2.61",
+  "auto_start": false,
+  "auto_close": true,
+  "auto_open": false,
+  "scene_width": 1100,
+  "scene_height": 750,
+  "zoom": 85,
+  "show_interface_labels": true,
+  "topology": {
+    "nodes": [
+      {
+        "node_id": "2b6e9f1e-12ee-58f4-81a5-6c117de012ac",
+        "name": "SW1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -40,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "SW1",
+          "x": -32,
+          "y": -30,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 26,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:35:58:27:39:a2",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply configs/<name>.rsc once through Console."
+        }
+      },
+      {
+        "node_id": "38bf7e0d-f5f1-5b80-b924-b606491a8df0",
+        "name": "PC1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -270,
+        "y": 200,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC1\n192.168.10.10/24",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC1\nip 192.168.10.10/24 192.168.10.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "7c0ab510-60e3-51d9-92fc-d21559695c44",
+        "name": "PC2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -100,
+        "y": 200,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC2\n192.168.10.11/24",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC2\nip 192.168.10.11/24 192.168.10.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "d47ea74e-c9a0-5b6b-bbd6-1b2163789e77",
+        "name": "PC4",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 100,
+        "y": 200,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC4\n192.168.20.11/24",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC4\nip 192.168.20.11/24 192.168.20.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "1182bc1a-056e-559b-a0da-4217d6446b73",
+        "name": "PC3",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 270,
+        "y": 200,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC3\n192.168.20.10/24",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC3\nip 192.168.20.10/24 192.168.20.1\nsave\n"
+        }
+      }
+    ],
+    "links": [
+      {
+        "link_id": "4747d326-59bb-50f2-b71e-0981b0a427af",
+        "nodes": [
+          {
+            "node_id": "2b6e9f1e-12ee-58f4-81a5-6c117de012ac",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "38bf7e0d-f5f1-5b80-b924-b606491a8df0",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "2d02f39d-230e-5496-969d-4cd8494482f7",
+        "nodes": [
+          {
+            "node_id": "2b6e9f1e-12ee-58f4-81a5-6c117de012ac",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "7c0ab510-60e3-51d9-92fc-d21559695c44",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "f41a806d-5cad-56c2-9f52-8f91bee1f394",
+        "nodes": [
+          {
+            "node_id": "2b6e9f1e-12ee-58f4-81a5-6c117de012ac",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "d47ea74e-c9a0-5b6b-bbd6-1b2163789e77",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "97d5e842-f3b3-52cd-81e6-8b4c9e32cc58",
+        "nodes": [
+          {
+            "node_id": "2b6e9f1e-12ee-58f4-81a5-6c117de012ac",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "1182bc1a-056e-559b-a0da-4217d6446b73",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      }
+    ],
+    "drawings": [
+      {
+        "drawing_id": "8b9923be-3803-518a-a857-06c3c0cd0fb3",
+        "x": -430,
+        "y": -230,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"860\" height=\"80\"><text x=\"430\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"#17233d\">02 | L2 VLAN Isolation — Students &amp; Admin</text><text x=\"430\" y=\"62\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#334155\">Switch only (ip-forward=no) | VLAN 10 Students vs VLAN 20 Admin</text></svg>"
+      },
+      {
+        "drawing_id": "acb6f660-bbbc-5c08-82b2-e8e0aa0c9242",
+        "x": -360,
+        "y": 110,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"350\" height=\"190\"><rect x=\"0\" y=\"0\" width=\"350\" height=\"190\" rx=\"16\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"175\" y=\"28\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e3a8a\">Students | VLAN 10 (192.168.10.0/24)</text></svg>"
+      },
+      {
+        "drawing_id": "b8bf3ac5-094e-5632-8591-72bf400e5929",
+        "x": 20,
+        "y": 110,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"350\" height=\"190\"><rect x=\"0\" y=\"0\" width=\"350\" height=\"190\" rx=\"16\" fill=\"#d1fae5\" fill-opacity=\"0.6\" stroke=\"#10b981\" stroke-width=\"2\"/><text x=\"175\" y=\"28\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#065f46\">Admin | VLAN 20 (192.168.20.0/24)</text></svg>"
+      }
+    ],
+    "computes": []
+  }
+}

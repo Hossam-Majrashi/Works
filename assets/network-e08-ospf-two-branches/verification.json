@@ -1,0 +1,178 @@
+{
+  "passed": false,
+  "basicChecksPassed": true,
+  "checks": [
+    {
+      "task": "RouterOS config R1",
+      "passed": true,
+      "output": " DAc   dst-address=192.168.10.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.10.1%ether1 \r\n\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "RouterOS config R2",
+      "passed": true,
+      "output": " DAc   dst-address=192.168.20.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.20.1%ether1 \r\n\r\n\r\r\r[admin@R2] > "
+    },
+    {
+      "task": "RouterOS config SW1",
+      "passed": true,
+      "output": "stacking=no \r\n       bpdu-guard=no trusted=no mvrp-registrar-state=normal \r\n       mvrp-applicant-state=normal-participant \r\n       multicast-router=temporary-query fast-leave=no \r\n\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "RouterOS config SW2",
+      "passed": true,
+      "output": "stacking=no \r\n       bpdu-guard=no trusted=no mvrp-registrar-state=normal \r\n       mvrp-applicant-state=normal-participant \r\n       multicast-router=temporary-query fast-leave=no \r\n\r\n\r\r\r[admin@SW2] > "
+    },
+    {
+      "task": "RouterOS config DHCP-SRV1",
+      "passed": true,
+      "output": "t protocol=icmp action=acc\r\nept\r\n\r\r\r\r[admin@DHCP-SRV1] > /ip firewall filter add chain=input action=drop\r\n\r\r\r\r[admin@DHCP-SRV1] > /ip dhcp-server lease print without-paging\r\n\r\r\n\r\r\r[admin@DHCP-SRV1] > "
+    },
+    {
+      "task": "RouterOS config DHCP-SRV2",
+      "passed": true,
+      "output": "t protocol=icmp action=acc\r\nept\r\n\r\r\r\r[admin@DHCP-SRV2] > /ip firewall filter add chain=input action=drop\r\n\r\r\r\r[admin@DHCP-SRV2] > /ip dhcp-server lease print without-paging\r\n\r\r\n\r\r\r[admin@DHCP-SRV2] > "
+    },
+    {
+      "task": "VPCS DHCP PC1",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC1[1]\r\nIP/MASK     : 192.168.10.69/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28799, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 10154\r\nRHOST:PORT  : 127.0.0.1:10155\r\nMTU         : 1500\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "VPCS DHCP PC2",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC2[1]\r\nIP/MASK     : 192.168.10.68/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28797, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 10156\r\nRHOST:PORT  : 127.0.0.1:10157\r\nMTU         : 1500\r\n\r\n\rPC2> "
+    },
+    {
+      "task": "VPCS DHCP PC3",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC3[1]\r\nIP/MASK     : 192.168.10.67/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28795, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:02\r\nLPORT       : 10158\r\nRHOST:PORT  : 127.0.0.1:10159\r\nMTU         : 1500\r\n\r\n\rPC3> "
+    },
+    {
+      "task": "VPCS DHCP PC4",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC4[1]\r\nIP/MASK     : 192.168.10.66/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28793, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:03\r\nLPORT       : 10160\r\nRHOST:PORT  : 127.0.0.1:10161\r\nMTU         : 1500\r\n\r\n\rPC4> "
+    },
+    {
+      "task": "VPCS DHCP PC5",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC5[1]\r\nIP/MASK     : 192.168.10.65/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28792, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:04\r\nLPORT       : 10162\r\nRHOST:PORT  : 127.0.0.1:10163\r\nMTU         : 1500\r\n\r\n\rPC5> "
+    },
+    {
+      "task": "VPCS static IP Printer1",
+      "passed": true,
+      "output": "192.168.10.10"
+    },
+    {
+      "task": "VPCS DHCP Phone1",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : Phone1[1]\r\nIP/MASK     : 192.168.10.64/24\r\nGATEWAY     : 192.168.10.1\r\nDNS         : 192.168.10.1  \r\nDHCP SERVER : 192.168.10.2\r\nDHCP LEASE  : 28789, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:06\r\nLPORT       : 10166\r\nRHOST:PORT  : 127.0.0.1:10167\r\nMTU         : 1500\r\n\r\n\rPhone1> "
+    },
+    {
+      "task": "VPCS DHCP PC6",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC6[1]\r\nIP/MASK     : 192.168.20.69/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28787, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:07\r\nLPORT       : 10168\r\nRHOST:PORT  : 127.0.0.1:10169\r\nMTU         : 1500\r\n\r\n\rPC6> "
+    },
+    {
+      "task": "VPCS DHCP PC7",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC7[1]\r\nIP/MASK     : 192.168.20.68/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28786, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:08\r\nLPORT       : 10170\r\nRHOST:PORT  : 127.0.0.1:10171\r\nMTU         : 1500\r\n\r\n\rPC7> "
+    },
+    {
+      "task": "VPCS DHCP PC8",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC8[1]\r\nIP/MASK     : 192.168.20.67/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28784, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:09\r\nLPORT       : 10172\r\nRHOST:PORT  : 127.0.0.1:10173\r\nMTU         : 1500\r\n\r\n\rPC8> "
+    },
+    {
+      "task": "VPCS DHCP PC9",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC9[1]\r\nIP/MASK     : 192.168.20.66/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28782, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:0a\r\nLPORT       : 10174\r\nRHOST:PORT  : 127.0.0.1:10175\r\nMTU         : 1500\r\n\r\n\rPC9> "
+    },
+    {
+      "task": "VPCS DHCP PC10",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC10[1]\r\nIP/MASK     : 192.168.20.65/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28780, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:0b\r\nLPORT       : 10176\r\nRHOST:PORT  : 127.0.0.1:10177\r\nMTU         : 1500\r\n\r\n\rPC10> "
+    },
+    {
+      "task": "VPCS static IP Printer2",
+      "passed": true,
+      "output": "192.168.20.10"
+    },
+    {
+      "task": "VPCS DHCP Phone2",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : Phone2[1]\r\nIP/MASK     : 192.168.20.64/24\r\nGATEWAY     : 192.168.20.1\r\nDNS         : 192.168.20.1  \r\nDHCP SERVER : 192.168.20.2\r\nDHCP LEASE  : 28778, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:0d\r\nLPORT       : 10180\r\nRHOST:PORT  : 127.0.0.1:10181\r\nMTU         : 1500\r\n\r\n\rPhone2> "
+    },
+    {
+      "task": "R1 OSPF Full & 192.168.20.0/24",
+      "passed": true,
+      "output": "table=main gateway=ether2 \r\n         immediate-gw=ether2 distance=0 scope=10 target-scope=5 \r\n         local-address=10.0.0.1%ether2 \r\n\r\n   DAc   dst-address=192.168.10.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.10.1%ether1 \r\n\r\n   DAo   dst-address=192.168.20.0/24 routing-table=main gateway=10.0.0.2%ether2\r\n         immediate-gw=10.0.0.2%ether2 distance=110 scope=20 target-scope=10 \r\n\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "R2 OSPF Full & 192.168.10.0/24",
+      "passed": true,
+      "output": "table=main gateway=ether2 \r\n         immediate-gw=ether2 distance=0 scope=10 target-scope=5 \r\n         local-address=10.0.0.2%ether2 \r\n\r\n   DAo   dst-address=192.168.10.0/24 routing-table=main gateway=10.0.0.1%ether2\r\n         immediate-gw=10.0.0.1%ether2 distance=110 scope=20 target-scope=10 \r\n\r\n   DAc   dst-address=192.168.20.0/24 routing-table=main gateway=ether1 \r\n         immediate-gw=ether1 distance=0 scope=10 target-scope=5 \r\n         local-address=192.168.20.1%ether1 \r\n\r\n\r\r\r[admin@R2] > "
+    },
+    {
+      "task": "DHCP-SRV1/2 assigned .20+ IPs",
+      "passed": true,
+      "output": "192.168.20.69 192.168.20.64"
+    },
+    {
+      "task": "Branch1 PC1 -> Branch2 PC6",
+      "passed": true,
+      "output": "ping 192.168.20.69 -c 3\r\n\r\n84 bytes from 192.168.20.69 icmp_seq=1 ttl=62 time=1.737 ms\r\n84 bytes from 192.168.20.69 icmp_seq=2 ttl=62 time=1.141 ms\r\n84 bytes from 192.168.20.69 icmp_seq=3 ttl=62 time=1.245 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "Branch1 PC1 -> Printer2",
+      "passed": true,
+      "output": "ping 192.168.20.10 -c 3\r\n\r\n84 bytes from 192.168.20.10 icmp_seq=1 ttl=62 time=1.541 ms\r\n84 bytes from 192.168.20.10 icmp_seq=2 ttl=62 time=8.064 ms\r\n84 bytes from 192.168.20.10 icmp_seq=3 ttl=62 time=1.369 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "Branch1 PC1 -> SW2 (192.168.20.3)",
+      "passed": true,
+      "output": "ping 192.168.20.3 -c 3\r\n\r\n84 bytes from 192.168.20.3 icmp_seq=1 ttl=62 time=0.951 ms\r\n84 bytes from 192.168.20.3 icmp_seq=2 ttl=62 time=0.721 ms\r\n84 bytes from 192.168.20.3 icmp_seq=3 ttl=62 time=0.742 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "Phone1 -> Phone2",
+      "passed": true,
+      "output": "ping 192.168.20.64 -c 3\r\n\r\n84 bytes from 192.168.20.64 icmp_seq=1 ttl=62 time=1.692 ms\r\n84 bytes from 192.168.20.64 icmp_seq=2 ttl=62 time=1.082 ms\r\n84 bytes from 192.168.20.64 icmp_seq=3 ttl=62 time=1.268 ms\r\n\r\n\rPhone1> "
+    },
+    {
+      "task": "Reopen login R1",
+      "passed": true,
+      "output": "    OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:31 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "Reopen login R2",
+      "passed": true,
+      "output": "    OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:35 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@R2] > "
+    },
+    {
+      "task": "Reopen login SW1",
+      "passed": true,
+      "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:39 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "Reopen login SW2",
+      "passed": true,
+      "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:42 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW2] > "
+    },
+    {
+      "task": "Reopen login DHCP-SRV1",
+      "passed": true,
+      "output": "OOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:46 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@DHCP-SRV1] > "
+    },
+    {
+      "task": "Reopen login DHCP-SRV2",
+      "passed": true,
+      "output": "OOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:36:50 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@DHCP-SRV2] > "
+    },
+    {
+      "task": "Reopen PC1 -> Printer2",
+      "passed": true,
+      "output": "ping 192.168.20.10 -c 3\r\n\r\n84 bytes from 192.168.20.10 icmp_seq=1 ttl=62 time=3.453 ms\r\n84 bytes from 192.168.20.10 icmp_seq=2 ttl=62 time=0.904 ms\r\n84 bytes from 192.168.20.10 icmp_seq=3 ttl=62 time=0.851 ms\r\n\r\n\rPC1> "
+    }
+  ],
+  "sourceSha256": "1ca94e591a9c60db5cb06326d689cbc4bb947c2fd94435451ab6d59a6b4c48a1",
+  "scope": "GNS3 2.2.61 + RouterOS 7.20.4 + VPCS basic functional & reopen verification for e08-ospf-two-branches; not production/security certification."
+}

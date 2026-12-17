@@ -1,0 +1,88 @@
+{
+  "passed": false,
+  "basicChecksPassed": true,
+  "checks": [
+    {
+      "task": "RouterOS config R1",
+      "passed": true,
+      "output": "n=accept comment=\"Lab ping\"\r\n\r\r\r\r[admin@R1] > /ip firewall filter add chain=input action=drop comment=\"Console on\r\nly\"\r\n\r\r\r\r[admin@R1] > /ip dhcp-server lease print without-paging\r\n\r\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "RouterOS config SW1",
+      "passed": true,
+      "output": "stacking=no \r\n       bpdu-guard=no trusted=no mvrp-registrar-state=normal \r\n       mvrp-applicant-state=normal-participant \r\n       multicast-router=temporary-query fast-leave=no \r\n\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "VPCS DHCP PC1",
+      "passed": true,
+      "output": "show ip\r\n IP 192.168.1.254/24 GW 192.168.1.1\r\n\r\nSaving startup configuration to startup.vpc\r\n.  done\r\n\r\n\rPC1> show ip\r\n\r\nNAME        : PC1[1]\r\nIP/MASK     : 192.168.1.254/24\r\nGATEWAY     : 192.168.1.1\r\nDNS         : 8.8.8.8  \r\nDHCP SERVER : 192.168.1.1\r\nDHCP LEASE  : 28800, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:00\r\nLPORT       : 10072\r\nRHOST:PORT  : 127.0.0.1:10073\r\nMTU         : 1500\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "VPCS DHCP PC2",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC2[1]\r\nIP/MASK     : 192.168.1.253/24\r\nGATEWAY     : 192.168.1.1\r\nDNS         : 8.8.8.8  \r\nDHCP SERVER : 192.168.1.1\r\nDHCP LEASE  : 28799, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:01\r\nLPORT       : 10074\r\nRHOST:PORT  : 127.0.0.1:10075\r\nMTU         : 1500\r\n\r\n\rPC2> "
+    },
+    {
+      "task": "VPCS DHCP PC3",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC3[1]\r\nIP/MASK     : 192.168.1.252/24\r\nGATEWAY     : 192.168.1.1\r\nDNS         : 8.8.8.8  \r\nDHCP SERVER : 192.168.1.1\r\nDHCP LEASE  : 28797, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:02\r\nLPORT       : 10076\r\nRHOST:PORT  : 127.0.0.1:10077\r\nMTU         : 1500\r\n\r\n\rPC3> "
+    },
+    {
+      "task": "VPCS DHCP PC4",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC4[1]\r\nIP/MASK     : 192.168.1.251/24\r\nGATEWAY     : 192.168.1.1\r\nDNS         : 8.8.8.8  \r\nDHCP SERVER : 192.168.1.1\r\nDHCP LEASE  : 28795, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:03\r\nLPORT       : 10078\r\nRHOST:PORT  : 127.0.0.1:10079\r\nMTU         : 1500\r\n\r\n\rPC4> "
+    },
+    {
+      "task": "VPCS DHCP PC5",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC5[1]\r\nIP/MASK     : 192.168.1.250/24\r\nGATEWAY     : 192.168.1.1\r\nDNS         : 8.8.8.8  \r\nDHCP SERVER : 192.168.1.1\r\nDHCP LEASE  : 28793, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:04\r\nLPORT       : 10080\r\nRHOST:PORT  : 127.0.0.1:10081\r\nMTU         : 1500\r\n\r\n\rPC5> "
+    },
+    {
+      "task": "VPCS DHCP PC6",
+      "passed": true,
+      "output": "show ip\r\n\r\nNAME        : PC6[1]\r\nIP/MASK     : 192.168.1.249/24\r\nGATEWAY     : 192.168.1.1\r\nDNS         : 8.8.8.8  \r\nDHCP SERVER : 192.168.1.1\r\nDHCP LEASE  : 28791, 28800/14400/25200\r\nMAC         : 00:50:79:66:68:05\r\nLPORT       : 10082\r\nRHOST:PORT  : 127.0.0.1:10083\r\nMTU         : 1500\r\n\r\n\rPC6> "
+    },
+    {
+      "task": "VPCS static IP Printer1",
+      "passed": true,
+      "output": "192.168.1.5"
+    },
+    {
+      "task": "R1 has 6 DHCP leases",
+      "passed": true,
+      "output": "ERVER  STATUS  LAST-SEEN\r\n0 D 192.168.1.254  00:50:79:66:68:00  PC1        dhcp1   bound   17s      \r\n1 D 192.168.1.253  00:50:79:66:68:01  PC2        dhcp1   bound   16s      \r\n2 D 192.168.1.252  00:50:79:66:68:02  PC3        dhcp1   bound   16s      \r\n3 D 192.168.1.251  00:50:79:66:68:03  PC4        dhcp1   bound   16s      \r\n4 D 192.168.1.250  00:50:79:66:68:04  PC5        dhcp1   bound   16s      \r\n5 D 192.168.1.249  00:50:79:66:68:05  PC6        dhcp1   bound   16s      \r\n\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "PC1 -> Printer1 (192.168.1.5)",
+      "passed": true,
+      "output": "ping 192.168.1.5 -c 3\r\n\r\n84 bytes from 192.168.1.5 icmp_seq=1 ttl=64 time=0.288 ms\r\n84 bytes from 192.168.1.5 icmp_seq=2 ttl=64 time=0.350 ms\r\n84 bytes from 192.168.1.5 icmp_seq=3 ttl=64 time=0.241 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "PC1 -> R1 (192.168.1.1)",
+      "passed": true,
+      "output": "ping 192.168.1.1 -c 3\r\n\r\n84 bytes from 192.168.1.1 icmp_seq=1 ttl=64 time=0.279 ms\r\n84 bytes from 192.168.1.1 icmp_seq=2 ttl=64 time=0.517 ms\r\n84 bytes from 192.168.1.1 icmp_seq=3 ttl=64 time=0.539 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "PC1 -> PC6 (192.168.1.249)",
+      "passed": true,
+      "output": "ping 192.168.1.249 -c 3\r\n\r\n84 bytes from 192.168.1.249 icmp_seq=1 ttl=64 time=0.269 ms\r\n84 bytes from 192.168.1.249 icmp_seq=2 ttl=64 time=0.518 ms\r\n84 bytes from 192.168.1.249 icmp_seq=3 ttl=64 time=0.409 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "Reopen login R1",
+      "passed": true,
+      "output": "    OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:13:27 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@R1] > "
+    },
+    {
+      "task": "Reopen login SW1",
+      "passed": true,
+      "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:13:31 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "Reopen PC1 -> Printer1",
+      "passed": true,
+      "output": "ping 192.168.1.5 -c 3\r\n\r\n84 bytes from 192.168.1.5 icmp_seq=1 ttl=64 time=0.228 ms\r\n84 bytes from 192.168.1.5 icmp_seq=2 ttl=64 time=0.351 ms\r\n84 bytes from 192.168.1.5 icmp_seq=3 ttl=64 time=0.422 ms\r\n\r\n\rPC1> "
+    }
+  ],
+  "sourceSha256": "d78b32008997ed2e93ba66858ff5cc0b53fc54ec9f12f431fef3068bdcfbce38",
+  "scope": "GNS3 2.2.61 + RouterOS 7.20.4 + VPCS basic functional & reopen verification for e01-office-dhcp; not production/security certification."
+}

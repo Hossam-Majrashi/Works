@@ -1,0 +1,13 @@
+R1 ether1 <-> R2 ether1 | OSPF Area 0 transit 192.168.12.0/24
+R1 ether2 <-> SW1 ether3 | LAN1 192.168.1.1/24
+R2 ether2 <-> SW2 ether3 | LAN2 192.168.2.1/24
+SW1 ether1 <-> PC1 eth0 | LAN 192.168.1.0/24
+SW1 ether2 <-> PC2 eth0 | LAN 192.168.1.0/24
+SW1 ether4 <-> PC3 eth0 | LAN 192.168.1.0/24
+SW1 ether5 <-> PC4 eth0 | LAN 192.168.1.0/24
+SW1 ether6 <-> Printer1 eth0 | LAN 192.168.1.0/24
+SW2 ether1 <-> PC5 eth0 | LAN 192.168.2.0/24
+SW2 ether2 <-> PC6 eth0 | LAN 192.168.2.0/24
+SW2 ether4 <-> PC7 eth0 | LAN 192.168.2.0/24
+SW2 ether5 <-> PC8 eth0 | LAN 192.168.2.0/24
+SW2 ether6 <-> Printer2 eth0 | LAN 192.168.2.0/24

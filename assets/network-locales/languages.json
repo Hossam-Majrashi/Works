@@ -1,0 +1,194 @@
+[
+  {
+    "code": "ar",
+    "label": "Arabic"
+  },
+  {
+    "code": "en",
+    "label": "English"
+  },
+  {
+    "code": "ur",
+    "label": "Urdu"
+  },
+  {
+    "code": "id",
+    "label": "Indonesian"
+  },
+  {
+    "code": "bn",
+    "label": "Bengali"
+  },
+  {
+    "code": "tr",
+    "label": "Turkish"
+  },
+  {
+    "code": "fa",
+    "label": "Persian"
+  },
+  {
+    "code": "ms",
+    "label": "Malay"
+  },
+  {
+    "code": "ps",
+    "label": "Pashto"
+  },
+  {
+    "code": "pa",
+    "label": "Punjabi"
+  },
+  {
+    "code": "sd",
+    "label": "Sindhi"
+  },
+  {
+    "code": "hi",
+    "label": "Hindi"
+  },
+  {
+    "code": "ml",
+    "label": "Malayalam"
+  },
+  {
+    "code": "ta",
+    "label": "Tamil"
+  },
+  {
+    "code": "te",
+    "label": "Telugu"
+  },
+  {
+    "code": "so",
+    "label": "Somali"
+  },
+  {
+    "code": "ha",
+    "label": "Hausa"
+  },
+  {
+    "code": "sw",
+    "label": "Swahili"
+  },
+  {
+    "code": "az",
+    "label": "Azerbaijani"
+  },
+  {
+    "code": "uz",
+    "label": "Uzbek"
+  },
+  {
+    "code": "kk",
+    "label": "Kazakh"
+  },
+  {
+    "code": "ky",
+    "label": "Kyrgyz"
+  },
+  {
+    "code": "bs",
+    "label": "Bosnian"
+  },
+  {
+    "code": "fr",
+    "label": "French"
+  },
+  {
+    "code": "ru",
+    "label": "Russian"
+  },
+  {
+    "code": "de",
+    "label": "German"
+  },
+  {
+    "code": "es",
+    "label": "Spanish"
+  },
+  {
+    "code": "it",
+    "label": "Italian"
+  },
+  {
+    "code": "pt",
+    "label": "Portuguese"
+  },
+  {
+    "code": "zh",
+    "label": "Chinese (Simplified)"
+  },
+  {
+    "code": "zh-TW",
+    "label": "Chinese (Traditional)"
+  },
+  {
+    "code": "ja",
+    "label": "Japanese"
+  },
+  {
+    "code": "ko",
+    "label": "Korean"
+  },
+  {
+    "code": "ku",
+    "label": "Kurdish"
+  },
+  {
+    "code": "gu",
+    "label": "Gujarati"
+  },
+  {
+    "code": "mr",
+    "label": "Marathi"
+  },
+  {
+    "code": "nl",
+    "label": "Dutch"
+  },
+  {
+    "code": "pl",
+    "label": "Polish"
+  },
+  {
+    "code": "ro",
+    "label": "Romanian"
+  },
+  {
+    "code": "el",
+    "label": "Greek"
+  },
+  {
+    "code": "am",
+    "label": "Amharic"
+  },
+  {
+    "code": "ne",
+    "label": "Nepali"
+  },
+  {
+    "code": "yo",
+    "label": "Yoruba"
+  },
+  {
+    "code": "fil",
+    "label": "Filipino"
+  },
+  {
+    "code": "my",
+    "label": "Burmese"
+  },
+  {
+    "code": "vi",
+    "label": "Vietnamese"
+  },
+  {
+    "code": "th",
+    "label": "Thai"
+  },
+  {
+    "code": "uk",
+    "label": "Ukrainian"
+  }
+]

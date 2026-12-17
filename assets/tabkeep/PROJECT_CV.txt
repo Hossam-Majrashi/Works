@@ -1,0 +1,159 @@
+================================================================================
+TABKEEP — CV & PORTFOLIO PROJECT DESCRIPTION
+================================================================================
+
+Project Name : TabKeep
+Version      : 1.0.0
+Category     : Cross-Browser Extension (Chrome, Firefox, Edge, Brave, Opera)
+Role         : Creator & Full-Stack / Frontend Developer
+Developer    : Hossam Hassan Majrashi
+Repository   : https://github.com/Hossam-Majrashi/TabKeep
+Portfolio    : https://hossam-majrashi.github.io/Works/
+License      : MIT
+
+--------------------------------------------------------------------------------
+[ENGLISH VERSION — READY FOR CV / PORTFOLIO WEBSITE]
+--------------------------------------------------------------------------------
+
+1. SHORT SUMMARY (For Portfolio Cards / Project Intro)
+------------------------------------------------------
+TabKeep is a lightweight, privacy-first cross-browser extension built with WXT,
+React 19, TypeScript, and Tailwind CSS v4. It enables users to save open tabs
+into organized groups, automatically recover sessions after unexpected browser
+closures or crashes, and restore everything in a single click — with 100% local
+storage, zero tracking, and a bilingual English/Arabic (LTR/RTL) interface.
+
+2. DETAILED DESCRIPTION
+-----------------------
+Modern browser workflows often involve dozens of open tabs across multiple
+tasks, risking clutter, high memory usage, or lost sessions when a browser
+crashes or restarts unexpectedly. TabKeep solves this by combining manual tab
+group management with continuous background session snapshotting.
+
+Built on the WXT framework, TabKeep compiles cleanly for both Chromium-based
+browsers (Manifest V3) and Mozilla Firefox (Manifest V2). Its background script
+monitors tab and window lifecycle events with debounced snapshots and a
+serialized async operation queue, ensuring active sessions are preserved in
+local storage without data races or accidental overwrites. All user data remains
+strictly on-device via the Browser Storage API, requiring no accounts or
+external servers.
+
+3. KEY FEATURES
+---------------
+- One-Click Tab Saving & Restoration: Save all open web tabs in the current
+  window into a named or auto-named group, and reopen an entire group or any
+  individual link with one click.
+- Automatic Crash & Session Recovery: Continuously tracks live tabs and detects
+  unexpected browser shutdowns or restarts using boot ID tracking, automatically
+  archiving past sessions with exact timestamps.
+- Full Group & Link Management: Create custom groups, rename groups, add or edit
+  links and titles, remove items, and safely delete groups.
+- Instant Search: Real-time filtering across group names, tab titles, and URLs.
+- Bilingual Interface (EN / AR): Seamless switching between English (LTR) and
+  Arabic (RTL) layouts.
+- Adaptive Theme Support: Supports System, Light, and Dark modes.
+- 100% Local & Privacy-First: Zero external network requests, zero analytics,
+  and no user accounts required.
+
+4. TECH STACK & ENGINEERING HIGHLIGHTS
+--------------------------------------
+- Core Stack      : TypeScript, React 19, WXT, Tailwind CSS v4, Lucide Icons
+- Browser APIs    : WebExtensions API (`tabs`, `storage.local`, `storage.session`)
+- Cross-Browser   : Supports Chrome, Edge, Brave, Opera (MV3) & Firefox (MV2)
+- Testing         : Unit & component tests with Vitest, React Testing Library,
+                    and Happy DOM
+- CI/CD           : Automated GitHub Actions pipelines for TypeScript type
+                    checking, unit testing, and multi-browser ZIP release
+                    packaging (Chrome & Firefox)
+
+5. RESUME / CV BULLET POINTS (Copy & Paste)
+-------------------------------------------
+- Engineered TabKeep, a cross-browser extension (Chrome MV3 & Firefox MV2)
+  using WXT, React 19, TypeScript, and Tailwind CSS v4 to organize, search, and
+  restore browser tab sessions in one click.
+- Implemented a debounced background auto-save and crash-recovery engine using
+  WebExtension lifecycle listeners, session boot IDs, and serialized storage
+  queues to prevent data loss on unexpected browser closures.
+- Built a responsive, bilingual (Arabic RTL / English LTR) UI with System,
+  Light, and Dark themes while keeping 100% of user data strictly local.
+- Configured automated CI/CD workflows with GitHub Actions to run TypeScript
+  checks, Vitest / React Testing Library test suites, and automated release
+  packaging for Chrome and Firefox.
+
+
+================================================================================
+[النسخة العربية — جاهزة للعرض في موقع السيرة الذاتية / البورتفوليو]
+================================================================================
+
+اسم المشروع  : TabKeep
+الإصدار      : 1.0.0
+التصنيف      : إضافة متصفح متعددة المنصات (Chrome, Firefox, Edge, Brave, Opera)
+الدور        : المطور والمصمم الرئيسي
+المطور       : حسام حسن مجرشي
+المستودع     : https://github.com/Hossam-Majrashi/TabKeep
+الموقع       : https://hossam-majrashi.github.io/Works/
+الترخيص      : MIT
+
+1. نبذة مختصرة (لبطاقات المشاريع في البورتفوليو)
+-----------------------------------------------
+TabKeep هي إضافة متصفح خفيفة وسريعة تركز على الخصوصية، مبنية باستخدام WXT و
+React 19 و TypeScript و Tailwind CSS v4. تتيح للمستخدم حفظ التبويبات المفتوحة
+في مجموعات منظمة، وحماية الجلسات تلقائياً لاستعادتها عند إغلاق المتصفح بشكل
+مفاجئ، وإعادة فتحها بنقرة واحدة — مع تخزين محلي بالكامل وواجهة ثنائية اللغة
+(العربية RTL والإنجليزية LTR).
+
+2. وصف تفصيلي للمشروع
+----------------------
+يواجه مستخدمو المتصفحات يومياً مشكلة تراكم عشرات التبويبات المفتوحة أو فقدانها
+عند تعطل المتصفح أو إغلاقه فجأة. جاء مشروع TabKeep ليقدم حلاً عملياً وخفيفاً
+يجمع بين إدارة مجموعات التبويبات يدوياً والحفظ التلقائي المستمر للجلسات في
+الخلفية.
+
+تم بناء الإضافة باستخدام إطار عمل WXT لتعمل بسلاسة على المتصفحات المبنية على
+Chromium (بمعيار Manifest V3) ومتصفح Mozilla Firefox (بمعيار Manifest V2).
+تراقب الإضافة أحداث التبويبات والنوافذ في الخلفية مع آلية تجميع وتأخير ذكية
+(Debouncing) وصف عمليات متسلسل لمنع تضارب البيانات، بحيث تُحفظ الجلسات السابقة
+تلقائياً بتاريخها ووقتها عند إعادة التشغيل دون المساس بالبيانات المخزنة.
+تعمل الإضافة محلياً بنسبة 100% عبر Browser Storage API دون الحاجة لحسابات أو
+إرسال أي بيانات لخوادم خارجية.
+
+3. المميزات الرئيسية
+--------------------
+- حفظ واستعادة التبويبات بنقرة واحدة: حفظ جميع التبويبات المفتوحة في النافذة
+  الحالية ضمن مجموعة مسماة، وإعادة فتح المجموعة كاملة أو أي رابط منفرد بنقرة
+  واحدة.
+- الحفظ التلقائي والاسترداد عند الإغلاق المفاجئ: متابعة الجلسة المفتوحة باستمرار
+  وحفظ التبويبات تلقائياً مع التاريخ والوقت عند إغلاق المتصفح فجأة أو إعادته
+  للعمل دون حد لعدد الجلسات المحفوظة.
+- إدارة متكاملة للمجموعات والروابط: إنشاء مجموعات مخصصة، تعديل أسماء المجموعات
+  وعناوين الروابط، إضافة أو حذف روابط، وحذف المجموعات بأمان.
+- بحث فوري: تصفية المجموعات مباشرة عبر اسم المجموعة أو عنوان التبويب أو الرابط.
+- واجهة ثنائية اللغة (عربي / إنجليزي): تبديل مباشر وسلس بين العربية (RTL)
+  والإنجليزية (LTR).
+- دعم المظهر الداكن والفاتح: دعم المظهر التلقائي للنظام بالإضافة إلى الوضع الفاتح
+  والوضع الداكن.
+- خصوصية تامة 100%: لا توجد أي حسابات مستخدمين أو تتبع أو اتصالات شبكة خارجية.
+
+4. التقنيات المستخدمة وأبرز الجوانب الهندسية
+------------------------------------------
+- التقنيات الأساسية : TypeScript, React 19, WXT, Tailwind CSS v4, Lucide Icons
+- واجهات المتصفح    : WebExtensions API (tabs, storage.local, storage.session)
+- التوافقية         : Chrome, Edge, Brave, Opera (MV3) و Firefox (MV2)
+- الاختبارات        : اختبارات وحدات ومكونات عبر Vitest و React Testing Library
+                      و Happy DOM
+- الأتمتة والنشر    : مسارات GitHub Actions لفحص الأنواع (Typecheck)، تشغيل
+                      الاختبارات، وتغليف حزم الإصدار تلقائياً لـ Chrome و Firefox
+
+5. نقاط مختصرة للسيرة الذاتية (CV Bullet Points)
+------------------------------------------------
+- تطوير إضافة المتصفح TabKeep متعددة المنصات (Chrome MV3 و Firefox MV2) باستخدام
+  WXT و React 19 و TypeScript و Tailwind CSS v4 لتنظيم جلسات التصفح واستعادتها
+  بنقرة واحدة.
+- تصميم محرك حفظ تلقائي واسترداد عند الأعطال في الخلفية بالاعتماد على أحداث
+  دورة حياة المتصفح ومعرفات الجلسة (Boot IDs) وطوابير حفظ متسلسلة لضمان عدم
+  فقدان التبويبات عند الإغلاق المفاجئ.
+- بناء واجهة مستخدم متجاوبة ثنائية اللغة (عربي RTL / إنجليزي LTR) مع دعم
+  الأوضاع الفاتح والداكن والتلقائي، وتخزين محلي كامل يحفظ خصوصية المستخدم.
+- إعداد مسارات CI/CD مؤتمتة عبر GitHub Actions للتحقق من الشيفرة البرمجية،
+  تشغيل اختبارات Vitest، وبناء وإصدار حزم Chrome و Firefox تلقائياً.
+================================================================================

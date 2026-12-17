@@ -1,0 +1,158 @@
+================================================================================
+MISBAR (مسبار) — CV & PORTFOLIO PROJECT DESCRIPTION
+================================================================================
+
+--------------------------------------------------------------------------------
+[ENGLISH VERSION]
+--------------------------------------------------------------------------------
+
+Project Name: Misbar (مسبار)
+Tagline: Linux Tool Tracker, Interactive PTY Installer, Updater & Safe Uninstaller
+Version: 1.0.0 | License: MIT | Target Platform: Linux (x86_64, Arch Linux PKGBUILD)
+Tech Stack: Rust (Tokio, SQLite/rusqlite, portable-pty, notify/inotify, ksni, reqwest, serde),
+            Flutter / Dart (Desktop Linux UI, Material UI, Custom ANSI Terminal Emulator),
+            Unix Domain Sockets (JSON-RPC), systemd User Service
+
+1. SHORT SUMMARY (For Portfolio Cards / About Section)
+--------------------------------------------------------------------------------
+Misbar is a Linux desktop application and background daemon that brings full
+lifecycle management to CLI and GUI tools installed outside traditional
+system package managers—such as `curl | sh` scripts, `npm`/`npx` packages,
+`git` repositories, and `uv` Python projects. Built with a Flutter desktop UI
+and a Rust core daemon communicating over Unix Domain Sockets (JSON-RPC),
+Misbar lets users inspect install scripts before execution, track every file
+and shell configuration change made during installation, monitor upstream
+updates from the system tray, and cleanly uninstall tools without leaving
+orphaned files or stale shell config lines behind.
+
+2. KEY FEATURES & TECHNICAL HIGHLIGHTS
+--------------------------------------------------------------------------------
+* Two-Process Architecture (Flutter + Rust Daemon):
+  - Decouples the Flutter Linux desktop interface from `misbar-daemon`, a Rust
+    asynchronous daemon (Tokio) communicating via newline-delimited JSON-RPC
+    over a Unix Domain Socket (`$XDG_RUNTIME_DIR/misbar.sock`), with automatic
+    daemon startup when the UI launches.
+
+* Pre-Execution Script Inspection & SHA-256 Verification:
+  - Parses `curl | sh` / `wget | bash` commands and `npm`/`npx` packages before
+    running them, fetching script contents or npm registry metadata for review.
+  - Flags privilege escalation (`sudo`) and shell RC references, then verifies
+    the script's SHA-256 checksum prior to executing it inside a local PTY.
+
+* Interactive PTY Execution & Custom Terminal Emulator:
+  - Runs installations, updates, and registered CLI commands inside a real
+    pseudo-terminal (`portable-pty`) streamed to a custom ANSI-capable Flutter
+    terminal emulator (`TerminalBuffer` & `InteractivePtyTerminal`) supporting
+    live output, interactive keyboard input, and dynamic terminal resizing.
+
+* Hybrid Filesystem & Shell RC Tracking (`inotify` + Snapshots):
+  - Combines pre/post filesystem snapshots with live `inotify` (`notify`)
+    monitoring while filtering out OS/browser cache noise to record binaries,
+    configs, data/cache directories, `.desktop` files, and shell RC additions
+    (`.bashrc`, `.zshrc`, `.profile`, `config.fish`, etc.) in SQLite.
+  - Automatically cleans up newly created artifacts and reverts shell changes
+    if an installation is aborted or fails.
+
+* Safe Uninstallation & Registered Command Verification:
+  - Generates a pre-uninstall inspection plan that protects directories
+    containing unregistered files, detects paths requiring root confirmation,
+    optionally invokes the tool's built-in uninstaller, deletes tracked paths,
+    and safely reverts recorded shell RC modifications.
+  - Verifies auto-detected launch/version/uninstall commands against each
+    tool's tracked paths before execution.
+
+* Background Update Watcher, System Tray & Backup:
+  - Integrates with `systemd --user` and the Linux system tray (`ksni`) with
+    desktop notifications (`notify-rust`), polling upstream sources (such as
+    GitHub Releases API and npm registry) concurrently over HTTPS without
+    executing local binaries in the background.
+  - Supports full JSON backup export/import of tracked tools and metadata, plus
+    RTL Arabic-first UI with Dark and Soft Day themes and an Arch Linux
+    `PKGBUILD` package.
+
+3. RESUME BULLET POINTS (Copy-Paste Ready)
+--------------------------------------------------------------------------------
+- Built Misbar, a Linux package lifecycle manager for `curl | sh`, `npm`/`npx`,
+  and `git` tools using a Rust background daemon (`Tokio`, `rusqlite`,
+  `portable-pty`) and a Flutter desktop frontend over Unix Domain Sockets.
+- Implemented hybrid filesystem tracking combining pre/post snapshots and live
+  `inotify` events to catalog installed binaries, configs, `.desktop` entries,
+  and shell RC modifications with SHA-256 verification and rollback on abort.
+- Engineered an interactive ANSI terminal emulator widget in Dart/Flutter paired
+  with `portable-pty` for live script installation, resizing, and CLI runs.
+- Added a `systemd --user` tray service (`ksni`, `notify-rust`) for concurrent
+  HTTP update checks (GitHub Releases & npm), safe uninstall planning, JSON
+  backup/restore, and Arch Linux `PKGBUILD` packaging.
+
+
+================================================================================
+[النسخة العربية]
+================================================================================
+
+اسم المشروع: مسبار (Misbar)
+الوصف المختصر: مدير لتثبيت وتتبع وتحديث وإزالة أدوات لينكس المثبتة عبر الطرفية
+الإصدار: 1.0.0 | الرخصة: MIT | النظام المستهدف: لينكس (x86_64، مع حزمة Arch PKGBUILD)
+التقنيات المستخدمة:
+  Rust (Tokio, rusqlite/SQLite, portable-pty, notify/inotify, ksni, reqwest, serde)
+  Flutter / Dart (واجهة سطح مكتب لنظام لينكس، محاكي طرفية ANSI مخصص)
+  Unix Domain Sockets (JSON-RPC) | systemd User Service
+
+1. نبذة تعريفية (لملخص المشروع أو بطاقة الأعمال في موقع السيرة الذاتية)
+--------------------------------------------------------------------------------
+"مسبار" (Misbar) هو تطبيق سطح مكتب وخدمة خلفية لنظام لينكس لإدارة دورة حياة
+الأدوات والبرامج المثبّتة خارج مديري الحزم التقليديين—مثل أوامر `curl | sh`
+وحزم `npm`/`npx` ومستودعات `git` ومشاريع `uv`. يجمع المشروع بين واجهة سطح مكتب
+مبنية بـ Flutter (داعمة للغة العربية واتجاه RTL) ومحرك خلفي مكتوب بلغة Rust
+يتواصلان عبر Unix Domain Sockets وبروتوكول JSON-RPC، ليتيح فحص السكربتات قبل
+تشغيلها، وتتبع جميع الملفات وتعديلات ملفات الصدفة (Shell RC) أثناء التثبيت،
+ومراقبة التحديثات من شريط النظام، وإزالة الأدوات بشكل آمن ونظيف دون ترك بقايا.
+
+2. أبرز المزايا والتفاصيل التقنية
+--------------------------------------------------------------------------------
+* معمارية ثنائية العمليات (Flutter UI + Rust Daemon):
+  - فصل واجهة المستخدم الرسومية عن المحرك الخلفي `misbar-daemon` المبني بلغة
+    Rust (باستخدام `Tokio`) عبر مقبس Unix Domain Socket وبروتوكول JSON-RPC،
+    مع تشغيل تلقائي للخدمة الخلفية عند فتح الواجهة.
+
+* معاينة السكربتات والتحقق الأمني (SHA-256):
+  - تحليل أوامر `curl | sh` و`wget | bash` وحزم `npm`/`npx` قبل التنفيذ لجلب
+    محتوى السكربت أو بيانات الحزمة وعرضها للمستخدم، مع تنبيهه عند وجود صلاحيات
+    `sudo` أو تعديلات على ملفات الصدفة، والتحقق من بصمة SHA-256 قبل التشغيل.
+
+* طرفية تفاعلية مدمجة عبر PTY:
+  - تنفيذ عمليات التثبيت والتحديث وتشغيل أدوات CLI داخل جلسة PTY حقيقية
+    (`portable-pty`) مرتبطة بمحاكي طرفية ANSI مخصص في Flutter يدعم الألوان
+    والتحكم وتمرير الإدخال وتغيير أبعاد الطرفية لحظياً.
+
+* تتبع هجين للملفات وتعديلات الصدفة (`inotify` + Snapshots):
+  - دمج لقطات نظام الملفات قبل/بعد التثبيت مع مراقبة حية عبر `inotify` (مع
+    تصفية مسارات الكاش والضجيج) لتسجيل الملفات التنفيذية والإعدادات وملفات
+    `.desktop` والأسطر المضافة لملفات الصدفة (`.bashrc` و`.zshrc` و`config.fish`
+    وغيرها) داخل قاعدة بيانات SQLite، مع تنظيف تلقائي والتراجع عن التعديلات
+    عند إلغاء التثبيت أو فشله.
+
+* إزالة آمنة وتحقق من الأوامر المسجلة:
+  - إنشاء خطة إزالة مسبقة تحمي المجلدات المشتركة التي تحوي ملفات غير مسجلة،
+    وتنبّه للمسارات التي تتطلب صلاحيات الجذر، وتتيح تشغيل مزيل الأداة الرسمي ثم
+    حذف الملفات المسجلة وإرجاع تعديلات ملفات الصدفة إلى حالتها السابقة.
+
+* مراقبة التحديثات بالخلفية وأيقونة شريط النظام والنسخ الاحتياطي:
+  - يعمل كخدمة `systemd --user` مع أيقونة في شريط النظام (`ksni`) وإشعارات
+    سطح المكتب (`notify-rust`) لفحص التحديثات دورياً عبر الشبكة (مثل GitHub
+    Releases وnpm registry) دون تشغيل أي برامج محلية بالخلفية.
+  - يدعم التصدير والاستيراد الكامل للبيانات بصيغة JSON، مع ثيمين (ليلي ونهاري
+    هادئ)، وتغليف جاهز لتوزيعة Arch Linux عبر ملف `PKGBUILD`.
+
+3. نقاط مختصرة للسيرة الذاتية (CV Bullet Points)
+--------------------------------------------------------------------------------
+- تطوير تطبيق "مسبار" (Misbar) لإدارة الأدوات المثبتة عبر `curl | sh` و`npm`
+  و`git` على نظام لينكس باستخدام محرك خلفي بلغة Rust (`Tokio`، `rusqlite`،
+  `portable-pty`) وواجهة سطح مكتب بـ Flutter عبر Unix Domain Sockets.
+- بناء نظام تتبع هجين لنظام الملفات يجمع بين لقطات الحالة ومراقبة `inotify`
+  لتسجيل المسارات وتعديلات ملفات الصدفة مع التحقق ببصمة SHA-256 والتراجع التلقائي
+  عند فشل أو إلغاء التثبيت.
+- تصميم محاكي طرفية ANSI تفاعلي في Flutter/Dart مرتبط بجلسات PTY لتشغيل
+  عمليات التثبيت والتحديث والأدوات الطرفية بشكل مباشر.
+- دمج خدمة خلفية (`systemd --user`) مع أيقونة شريط النظام (`ksni`) وإشعارات
+  لفحص التحديثات عبر الإنترنت، وخطط إزالة آمنة، ونسخ احتياطي بصيغة JSON،
+  وحزمة نشر لنظام Arch Linux (`PKGBUILD`).

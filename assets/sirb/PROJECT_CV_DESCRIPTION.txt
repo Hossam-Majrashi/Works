@@ -1,0 +1,113 @@
+================================================================================
+مشروع متصفح سِرب — Sirb Browser
+ملف تعريفي مخصص للسيرة الذاتية (CV) وموقع المعرض الشخصي (Portfolio)
+================================================================================
+
+هذا الملف يحتوي على نصوص جاهزة للاستخدام في السيرة الذاتية والموقع الشخصي باللغتين (العربية والإنجليزية)، وبصيغ متعددة (موجزة، نقاط إنجازات تقنية للـ CV، وتفصيلية للموقع).
+
+--------------------------------------------------------------------------------
+1. النسخة العربية (Arabic Version)
+--------------------------------------------------------------------------------
+
+[أ] نبذة سريعة (One-Liner / Short Summary) - مناسبة لبطاقة المشروع:
+متصفح ويب مكتبي عالي الأداء مبني باستخدام Flutter و Chromium Embedded Framework (CEF)، مصمم لتصفح الفيديو وإدارة عشرات علامات التبويب بكفاءة مع إدارة متقدمة لموارد المعالج والذاكرة.
+
+[ب] نقاط الإنجازات للسيرة الذاتية (CV Bullet Points) - جاهزة للنسخ:
+• تطوير متصفح ويب مكتبي كامل (Linux, Windows, macOS) يجمع بين واجهة Flutter الحديثة ومحرك Chromium (CEF 149 / C++20).
+• هندسة نظام إدارة موارد متقدم يقوم بإسبات التبويبات غير النشطة (Tab Sleep) بآلية LRU مع حماية التبويبات المشغلة للفيديو والصوت تلقائياً لتوفير الذاكرة العشوائية.
+• برمجة تحكم مباشر بالعتاد باستخدام Dart FFI واستدعاءات النظام (Cgroups v2, CPU Affinity, Windows Job Objects, NVIDIA/Mesa PRIME) لتحديد سقف استهلاك CPU/RAM وتوجيه معالجة الرسوميات للمُعالج المنفصل (dGPU).
+• تطوير طبقة حجب إعلانات عالية السرعة عبر اعتراض طلبات الشبكة في CEF IO Thread وحقن سكربتات V8 دفاعية دون التأثير على سرعة التصفح.
+• بناء نظام تبويبات عمودي (Vertical Tab Rail) يدعم السحب والإفلات (Drag & Drop) والبحث والتثبيت ليتحمل أكثر من 100 تبويب مع الحفاظ على وضوح العناوين.
+• تصميم قاعدة بيانات محلية مرنة باستخدام SQLite (WAL mode & Worker Isolates) لحفظ الجلسات والسجل والتعافي التلقائي بعد الانهيار.
+• دعم كامل لتعدد اللغات (العربية والإنجليزية) مع واجهات متكيفة بدقة مع اتجاه اليمين لليسار (RTL/LTR).
+• تجهيز حزم تثبيت رسمية لأنظمة لينكس تشمل Flatpak و AppImage و FPM (.deb/.rpm).
+
+[ج] الوصف التفصيلي لموقع المعرض الشخصي (Portfolio Project Description):
+
+اسم المشروع: سِرب (Sirb Desktop Browser)
+نوع المشروع: Desktop Application / Systems & UI Engineering
+المنصات: Linux (x64), Windows, macOS
+
+• نظرة عامة:
+سِرب هو متصفح ويب مكتبي موجه لمحبي تعدد المهام، وتصفح الفيديو المكثف، وإدارة عشرات علامات التبويب دون استنزاف موارد الجهاز. تم بناؤه بهندسة هجينة فريدة تجمع بين مرونة وإنسيابية Flutter على مستوى واجهة المستخدم (Chrome)، وقوة واستقرار محرك Chromium عبر نسختنا المعدلة من Chromium Embedded Framework (CEF) باستخدام تقنية العرض خارج الشاشة (Off-Screen Rendering / Texture).
+
+• أبرز التحديات الهندسية والحلول:
+1. استهلاك الذاكرة وإدارة التبويبات:
+   - تم ابتكار نظام إسبات ذكي يعتمد على خوارزمية LRU لإلغاء تحميل محتوى التبويبات الخاملة من الذاكرة مع الحفاظ على حالتها وسجلها وموضع التمرير.
+   - استثناء التبويبات التي تشغل صوتاً أو فيديو من الإسبات لضمان عدم انقطاع تجربة المستخدم حتى في حال الضغط الشديد على الرام.
+2. الربط منخفض المستوى مع النظام (Low-Level Systems Programming):
+   - استخدام Dart FFI و C++ لربط التطبيق بإمكانيات النواة مباشرة؛ مثل ضبط CPU Affinity في لينكس، وإنشاء Job Objects في ويندوز للتحكم الدقيق بالذاكرة والمعالج.
+   - دعم التبديل التلقائي لبطاقات الرسوميات المزدوجة (Hybrid GPUs) عبر متغيرات PRIME لتسريع ألعاب الويب ومقاطع الفيديو بدقة 4K.
+3. التصفية وحماية الخصوصية:
+   - اعتراض طلبات الشبكة محلياً على مستوى IO Thread (داخل C++) وتطبيق قواعد حجب الإعلانات المخصصة وقواعد DOM التفاعلية دون الاعتماد على إضافات خارجية ثقيلة.
+   - اعتماد محرك البحث DuckDuckGo كخيار افتراضي لحماية خصوصية المستخدمين.
+4. وضع الألعاب (Game Mode):
+   - توفير خيار تشغيل ألعاب الويب عبر نافذة CEF Views أصلية مستقلة ومسرعة عتادياً بالكامل لتفادي قيود OSR وتقديم أقصى معدل إطارات (FPS).
+
+• التقنيات والأدوات المستخدمة (Tech Stack):
+- لغات البرمجة: Dart, C++, C, CMake, Shell Scripting.
+- إطار العمل والمحرك: Flutter Desktop, Chromium Embedded Framework (CEF 149 / C++20).
+- التفاعل منخفض المستوى: Dart FFI, Native Platform Channels.
+- التخزين وقواعد البيانات: SQLite (sqflite_common_ffi), WAL Mode, Concurrency Isolates.
+- إدارة المظهر واللغات: Flutter gen-l10n, RTL/LTR Directionality, Custom Theme Engine.
+- التوزيع والتحزيم: Flatpak, AppImage, FPM (Debian/RPM packages).
+
+
+--------------------------------------------------------------------------------
+2. النسخة الإنجليزية (English Version)
+--------------------------------------------------------------------------------
+
+[A] One-Liner / Short Pitch (For portfolio cards & headlines):
+A high-performance desktop Chromium browser engineered with Flutter and CEF (C++20), purpose-built for video multitasking, large tab collections, and deterministic OS-level resource control.
+
+[B] Resume / CV Bullet Points (Ready to copy-paste):
+• Architected and engineered a cross-platform desktop browser (Linux, Windows, macOS) integrating a custom Flutter frontend with Chromium Embedded Framework (CEF 149 / C++20) via OSR Texture sharing.
+• Designed an intelligent LRU tab-hibernation engine reducing active RAM footprint across 100+ open tabs, featuring heuristics that safeguard media-playing tabs from sleep/throttling.
+• Implemented low-level OS resource bounds via Dart FFI and C++ (Linux sched_setaffinity & cgroups v2, Windows Job Objects, and hybrid GPU offload via NVIDIA/Mesa PRIME).
+• Built a low-latency network ad-filtering engine intercepting requests on CEF's IO thread (OnBeforeResourceLoad) and executing defensive V8 DOM mutations.
+• Crafted an ergonomic, collapsible Vertical Tab Rail with drag-and-drop reordering, pinning, and instant tab filtering, maintaining readability even under heavy multi-tab workflows.
+• Engineered a crash-resilient persistence layer utilizing SQLite (WAL mode, transactions, isolated worker threads) for session and history recovery.
+• Built full internationalization (i18n) support for Arabic and English with seamless RTL/LTR layout transitions.
+• Configured end-to-end packaging pipelines producing verified AppImage, Flatpak, and FPM (.deb/.rpm) distribution bundles.
+
+[C] Detailed Portfolio Description (For your portfolio project page):
+
+Project Title: Sirb — Desktop Chromium Browser
+Category: Systems Programming / Desktop Application / UI Architecture
+Target Platforms: Linux, Windows, macOS
+
+• Overview:
+Sirb is a desktop web browser built from the ground up to solve the memory bloat and UI clutter caused by heavy multitasking, dozens of open tabs, and video streaming. It couples a responsive Flutter desktop interface with an embedded Chromium runtime (CEF), delivering deep system integration, fluid vertical tab organization, and user-controlled resource quotas.
+
+• Key Technical Highlights:
+1. Hybrid Flutter & Native CEF Architecture:
+   Employs a custom fork of webview_cef to bind Chromium off-screen rendering directly to Flutter Textures. The UI layer remains purely declarative and hardware-accelerated, while the underlying Chromium engine executes headless web rendering with maximum fidelity.
+
+2. OS-Level Resource Management & Hardware Affinity:
+   Goes beyond standard browser task managers by interfacing with operating system primitives through Dart FFI and native code:
+   - Linux: Uses sched_setaffinity for explicit thread CPU pinning and systemd user cgroup v2 for strict memory ceiling enforcement.
+   - Windows: Leverages Win32 Job Objects to enforce memory and process group limits.
+   - Graphics: Automatically selects discrete GPUs on dual-adapter systems via Mesa DRI_PRIME and NVIDIA PRIME environment offloading.
+
+3. Vertical Tab Architecture & Smart Sleep:
+   Replacing traditional truncated horizontal tabs, Sirb features an adaptive vertical tab rail capable of handling 100+ open tabs cleanly. Inactive tabs are put to sleep via LRU policies to recover RAM, while background audio/video playback is detected and protected to prevent interrupted user sessions.
+
+4. Performance-First Network Interception:
+   Filters tracker and ad requests natively on the Chromium IO thread before transmission, augmented by scoped CSS selector injection and defensive DOM observers without the memory overhead of bulky third-party extensions.
+
+5. Native Game Window (CEF Views):
+   Provides an explicit handoff mode that opens browser-based games in a dedicated native CEF Views window with direct pointer lock and full hardware acceleration.
+
+• Tech Stack & Skills:
+- Languages: Dart, C++, C, CMake, Bash.
+- Frameworks & Engines: Flutter Desktop (Linux/Windows/macOS), Chromium Embedded Framework (CEF).
+- Interop & Systems: Dart FFI, C++20, Win32 Job Objects, Linux Cgroups v2 & sched_setaffinity.
+- Storage & Concurrency: SQLite (sqflite_common_ffi), WAL Mode, Dart Isolates.
+- Packaging & DevOps: AppImage, Flatpak (Zypak), FPM (.deb, .rpm).
+
+================================================================================
+نصيحة إضافية عند عرض المشروع في المقابلات (Interview Talking Points):
+- ركز على التحدي الهندسي في دمج C++ (CEF) مع Flutter عبر Texture و FFI.
+- تحدث عن كيفية التعامل مع قيود الذاكرة وإسبات التبويبات دون قطع تشغيل الفيديو.
+- اذكر دعمك للغة العربية من الصفر وتحديات الـ RTL في تطبيقات سطح المكتب المعقدة.
+================================================================================

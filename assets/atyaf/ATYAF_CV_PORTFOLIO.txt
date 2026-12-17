@@ -1,0 +1,91 @@
+================================================================================
+                           أطياف | ATYAF
+           وصف المشروع للسيرة الذاتية والموقع الشخصي (Portfolio & CV)
+================================================================================
+المطور: حسام حسن مجرشي (Hossam Hassan Majrashi)
+الموقع الشخصي: https://hossam-majrashi.github.io/Works/
+البريد الإلكتروني: Hossam.Majrashi@gmail.com
+نوع المشروع: تطبيق مكتبي مفتوح المصدر لأنظمة لينكس (Linux Desktop Application)
+التقنيات الأساسية: Flutter / Dart, Linux System APIs, SQLite, GTK3, Python 3, Flatpak, Shell/Packaging
+رخصة المشروع: MIT License
+================================================================================
+
+--------------------------------------------------------------------------------
+[1] القسم العربي (ARABIC SECTION)
+--------------------------------------------------------------------------------
+
+■ المسمى وعنوان المشروع:
+مشروع أطياف (Atyaf) — مدير الحسابات والملفات الشخصية للتطبيقات على نظام لينكس.
+
+■ السطر التعريفي السريع (One-Liner / Tagline):
+تطبيق مكتبي متقدم لنظام لينكس لإدارة وتشغيل حسابات وملفات شخصية متعددة ومستقلة لأي برنامج، مع عزل كامل للإعدادات والبيانات وتكامل سلس مع النظام.
+
+■ نبذة موجزة (Short Summary - مناسبة لبطاقة المشروع أو ملخص الـ CV):
+طوّرتُ تطبيق "أطياف" لسطح مكتب لينكس باستخدام Flutter وDart وتقنيات النظام الأصيلة، لتمكين المستخدمين والمطورين من تشغيل عدة نسخ وحسابات مستقلة (شخصي، عمل، تجارب) من نفس البرنامج مع عزل كامل لمسارات الإعدادات، التخزين المؤقت، المتغيرات البيئية، وسجلات التشغيل. يتميز التطبيق بمشرف عمليات منخفض المستوى لتتبع دورة حياة العمليات دون تجميد الواجهة، مع دعم استيراد البرامج المحمولة وتحديثها دون فقدان البيانات، وتوليد اختصارات مباشرة في قائمة تطبيقات النظام.
+
+■ نقاط الإنجاز المهنية (Bullet Points - قابلة للنسخ المباشر في الـ CV):
+• هندسة وتطوير تطبيق مكتبي متكامل لأنظمة لينكس باستخدام Flutter وDart وبنية Clean Architecture تدعم اللغتين العربية والإنجليزية مع محاذاة RTL كاملة ومظهر داكن وفاتح.
+• تطبيق معايير XDG Base Directory لعزل مسارات التكوين والبيانات والتخزين المؤقت لكل ملف شخصي، مع معالجة قيود مقابس Unix لتطبيقات Chromium/Electron عبر مسارات مؤقتة ديناميكية قصيرة.
+• بناء نظام إدارة ومراقبة عمليات (Process Supervisor) غير متزامن لتتبع دورة حياة البرامج ومخرجات stdout/stderr بدقة فائقة مع الحماية من تصادم أرقام العمليات (PID reuse protection).
+• تصميم آلية استيراد آمنة للأرشيفات المحمولة (.tar.gz, .tar.xz, .tar.zst) مع حماية ضد هجمات Zip Slip واجتياز الروابط، ونظام استبدال وتحديث شبه ذري (Near-atomic rollback) يحافظ على بيانات الحسابات.
+• إنشاء تكامل متقدم مع سطح المكتب يشمل توليد اختصارات .desktop ديناميكية، استخراج ومعالجة أيقونات البرامج بدقة عبر GTK3 GdkPixbuf، وتوجيه الروابط الخارجية عبر مغلّف مخصص لـ xdg-open.
+• أتمتة خط إنتاج وبناء الحزم لعدة صيغ وتوزيعات تشمل: Flatpak وAppImage وDEB وRPM وArch Linux لمعماريات x64 وARM64.
+
+■ وصف موسع للمشروع (Detailed Case Study - مناسب لصفحة المشروع في الموقع):
+1. المشكلة (The Problem):
+في بيئات العمل التقنية ولينكس، يحتاج المستخدم والمطور غالباً لتشغيل أكثر من حساب على برنامج واحد (مثل حساب عمل وحساب شخصي، أو بيئة تجريبية وأخرى إنتاجية). معظم البرامج المكتبية تفرض مساراً واحداً لحفظ الإعدادات، والتنقل بين الحسابات يتطلب تسجيل خروج مستمر، أو تعديل يدوي معقد لمتغيرات البيئة والمسارات في الطرفية (Terminal).
+
+2. الحل الهندسي (Engineering Solution):
+يقدم "أطياف" منصة رسومية احترافية وسهلة الاستخدام لإدارة هذه البرامج وحساباتها:
+- عزل مخصص للمسارات: مسارات منفصلة لـ (Config, Data, Cache, State, Temp) مع إمكانية تمرير وسائط مخصصة بصيغة JSON ومتغيرات بيئة خاصة بكل حساب.
+- أمان وتحقق من البصمة الرقمية: لا يتم تشغيل أي ملف تنفيذي إلا بعد مراجعته واعتماد بصمته وتصاريحه، مع إعادة طلب التحقق في حال تغيّر الملف التنفيذي لمنع أي تلاعب.
+- استبدال وتحديث البرامج مع بقاء البيانات: يمكن استبدال ملفات البرنامج بالكامل بإصدار أحدث مع ضمان بقاء مجلدات الحسابات سالمة ومستقلة، مع التراجع التلقائي (Rollback) في حال فشل الاستبدال.
+- تشغيل خفي وسريع من النظام: توليد اختصارات قائمة التطبيقات (.desktop) التي تسمح بتشغيل الحساب مباشرة بنقرة واحدة من قائمة النظام دون فتح نافذة أطياف الرئيسية، مع بقاء مشرف أطياف في الخلفية لتوثيق السجلات وحالات الخروج.
+- إدارة السجلات والتشخيص: سجل كامل للمخرجات والأخطاء مع تكامل اختياري مع coredumpctl لتحليل الانهيارات بدقة وتصدير التقارير.
+
+■ المهارات والتقنيات المكتسبة والمطبقة (Skills & Tech Stack):
+- لغات البرمجة: Dart, Python 3, Bash / Shell Scripting.
+- أطر العمل والواجهات: Flutter Desktop (Linux), GTK3 (GdkPixbuf via ctypes).
+- قواعد البيانات والتخزين: SQLite (WAL Mode, Parameter Binding), SharedPreferences.
+- أنظمة وتقنيات لينكس: XDG Specifications, Linux Process Management, Posix Signals, Flatpak & Sandboxing, AppImage, Desktop Entry Specification, System Diagnostics (coredumpctl).
+- مبادئ هندسة البرمجيات: Clean Architecture, Internationalization (ARB, RTL/LTR), Exception Rollback, Security Isolation & Tar Safety.
+
+================================================================================
+
+--------------------------------------------------------------------------------
+[2] القسم الإنجليزي (ENGLISH SECTION)
+--------------------------------------------------------------------------------
+
+■ Project Title:
+Atyaf — Advanced Linux Desktop Profile & Portable Application Manager
+
+■ One-Liner / Tagline:
+A native-integrated Linux desktop application engineered with Flutter to isolate, manage, and launch multiple independent profiles of any executable with dedicated configurations and environments.
+
+■ Short Summary (Ideal for CV Projects Overview or Portfolio Card):
+Atyaf is an open-source Linux desktop application built with Flutter, Dart, and native Linux system APIs. It solves the multi-instance configuration problem by enabling users to maintain fully isolated profiles (e.g., personal, work, testing) for any application. It provides complete path segregation, asynchronous process supervision with continuous logging, secure portable archive imports with atomic rollback updates, and seamless desktop shortcut generation.
+
+■ Professional CV Bullet Points:
+• Architected a Linux desktop application using Flutter, Dart, and SQLite, featuring native bilingual support (Arabic/English, full RTL/LTR), and custom theme compliance.
+• Implemented robust environment isolation compliant with XDG Base Directory standards, solving Unix domain socket pathname length constraints for Chromium/Electron via deterministic short temporary paths.
+• Engineered an asynchronous native process supervisor tracking lifecycle states, stdout/stderr streams, and process exits with PID reuse protection using boot ID and start tick validation.
+• Designed secure archive and portable directory ingestion (.tar.gz, .tar.xz, .tar.zst) with defenses against Zip Slip and symlink path traversal, accompanied by near-atomic exception rollback for application updates.
+• Integrated native Linux desktop features: dynamic .desktop file creation, desktop icon resolution and normalization via GTK3 GdkPixbuf, and a dedicated host-delegating xdg-open wrapper.
+• Authored comprehensive multi-distro packaging automation targeting Flatpak (GNOME runtime), AppImage, DEB, RPM, and Arch Linux packages across x64 and ARM64 architectures.
+
+■ Detailed Portfolio Project Description (For Project Detail Page):
+1. Background & Problem:
+Linux power users and developers frequently need to run multiple accounts or environments of single-instance software (such as browsers, IDEs, or communication tools). Typically, achieving this requires error-prone terminal scripting, manual XDG variable manipulation, or risky profile collisions.
+
+2. The Solution & Technical Architecture:
+Atyaf bridges the gap between deep system-level configuration and a polished, accessible desktop user experience:
+- Granular Profile Isolation: Each profile receives independently configurable config, data, cache, state, and temp paths, custom JSON-based launch arguments, and environment variable overrides.
+- Zero-Compromise Security & Validation: Enforces executable fingerprinting, permission validation, and user approval prior to execution, automatically invalidating stale approvals upon binary modifications.
+- Persistent Profiles with Replaceable Apps: Applications can be imported, updated, or replaced from portable archives without modifying or endangering user profile datasets, backed by staging directories and automatic rollback mechanisms.
+- Headless Fast-Launch Integration: Profiles generate native system menu shortcuts that launch directly without rendering the primary UI, while keeping a lightweight supervisor alive to persist complete logs and exit codes.
+- Diagnostic & Crash Reporting: Real-time asynchronous output persistence, searchable SQLite error journals, and seamless integration with system coredumpctl diagnostics.
+
+■ Tech Stack & Keywords:
+Flutter, Dart, Linux Desktop, SQLite, Python, GTK3, GdkPixbuf, Bash, Flatpak, AppImage, Debian/RPM Packaging, XDG Portal, Process Management, Clean Architecture, Internationalization (i18n / RTL).
+
+================================================================================

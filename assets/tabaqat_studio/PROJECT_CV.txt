@@ -1,0 +1,83 @@
+================================================================================
+                    TABAQAT STUDIO — PORTFOLIO & CV SHOWCASE
+            ملف تعريفي مخصص لموقعك الشخصي والسيرة الذاتية (CV / Portfolio)
+================================================================================
+
+--------------------------------------------------------------------------------
+[1] القسم العربي (Arabic Section)
+--------------------------------------------------------------------------------
+
+■ اسم المشروع:
+طبقات ستوديو (Tabaqat Studio)
+
+■ نبذة سريعة في سطر واحد (One-Liner / Tagline):
+استوديو متقدم لتصميم الرسومات ثنائية الأبعاد وتوليد أصول الألعاب المعتمدة على الطبقات، مع خادم ذكاء اصطناعي مدمج (MCP) مبني باستخدام Flutter.
+
+■ الكلمات المفتاحية والتقنيات (Tech Stack & Tags):
+Flutter, Dart, Riverpod, Model Context Protocol (MCP), CustomPainter, Shaders (GLSL/Impeller), Linux Desktop, Packaging (Deb, RPM, Pacman, AppImage, Flatpak), Clean Architecture, i18n (Arabic RTL & English).
+
+■ الوصف المناسب لموقعك الشخصي (Portfolio Project Description):
+"طبقات ستوديو هو تطبيق ديسكتوب عالي الأداء لتصميم الرسومات وتوليد أصول الألعاب ثنائية الأبعاد بنظام الطبقات البرمجية. يتميز التطبيق بدمج خادم ذكاء اصطناعي محلي يعمل ببروتوكول MCP (Model Context Protocol)، مما يتيح لنماذج الذكاء الاصطناعي ووكلاء البرمجة (مثل Claude وGemini وCursor) الاتصال بالتطبيق مباشرة، والتحكم بمساحة العمل وتوليد الطبقات والأشكال وتعديلها في الوقت الفعلي. يدعم التطبيق مساحات عمل حرة فائقة الدقة (تصل إلى 10K)، ونظام تلوين ومؤثرات Shaders مخصصة، مع تصدير بصيغ متعددة (PNG، وحزم أيقونات بمقاسات متعددة). كما يتضمن خط أنابيب أتمتة كامل لحزم التثبيت لجميع توزيعات لينكس الكبرى."
+
+■ أبرز الإنجازات الهندسية في المشروع (Engineering Highlights):
+1. معمارية خادم الذكاء الاصطناعي (MCP Architecture):
+   بناء خادم HTTP/JSON-RPC مدمج داخل التطبيق متوافق مع معيار Model Context Protocol (MCP) بأكثر من 14 أداة برمجية تُمكّن نماذج الذكاء الاصطناعي من إدارة الكانفاس، إنشاء وحذف وإعادة ترتيب الطبقات وتصدير الرسوم آلياً.
+
+2. محرك رسم عالي الأداء ومساحات حرة (High-Performance Canvas Engine):
+   تطوير مساحة عمل تفاعلية تدعم التحجيم اللانهائي (Infinite Pan & Zoom)، نظام شبكة ذكي لتوزيع أصول الألعاب، ومساحات عمل عملاقة (4096×4096 وحتى 10240×10240) مع معالجة الرسوم عبر CustomPainter وShaders مخصصة.
+
+3. إدارة حالة معقدة (Robust State Management):
+   استخدام Flutter Riverpod لتنظيم الحالة العامة للتطبيق، مع دعم العمليات التراجعية (Undo/Redo)، وأنماط الدمج والشفافية للطبقات وتجميعها في مجموعات (Grouping).
+
+4. أتمتة الحزم لبيئات لينكس (Linux Packaging Pipeline):
+   هندسة سكريبت Bash متقدم لأتمتة بناء وتوزيع التطبيق لـ 6 صيغ حزم لينكس مختلفة: Arch Linux (.pkg.tar.zst)، Debian/Ubuntu (.deb)، Fedora/RHEL (.rpm)، Flatpak، AppImage، و Portable Tarball.
+
+5. توطين متقدم وتكامل نظام التشغيل (Desktop & OS Integration):
+   دعم كامل للغة العربية والاتجاه من اليمين لليسار (RTL)، مع تكامل مع شريط المهام وصينية النظام (System Tray) ليعمل التطبيق كخدمة في الخلفية.
+
+■ نقاط جاهزة للنسخ في السيرة الذاتية (CV / Resume Bullet Points):
+* صممت وطوّرت "طبقات ستوديو"، وهو تطبيق سطح مكتب رسومي لمعالجة الطبقات وتوليد أصول الألعاب باستخدام Flutter و Dart بنية Clean Architecture.
+* ابتكرت ودمجت خادم Model Context Protocol (MCP) مدمج داخل التطبيق لتمكين وكلاء الذكاء الاصطناعي (LLM Agents) من فحص والتحكم في عناصر الكانفاس وتوليدها برمجياً في الوقت الفعلي.
+* طوّرت محرك رسم تفاعلي متقدم يدعم مساحات عمل عملاقة تصل إلى 10K ومؤثرات Shaders مخصصة وأدوات Transform متزامنة بدقة 60 إطار في الثانية.
+* بنيت نظام أتمتة شامل لنشر التطبيق وحزم التثبيت لجميع توزيعات لينكس الكبرى (Debian, Arch, RPM, Flatpak, AppImage).
+
+
+================================================================================
+[2] القسم الإنجليزي (English Section)
+================================================================================
+
+■ Project Title:
+Tabaqat Studio
+
+■ Tagline / One-Liner:
+High-performance 2D layered graphic design & game asset creation studio with a built-in AI MCP Server, built with Flutter.
+
+■ Skills & Tech Stack:
+Flutter (Desktop/Linux), Dart, Riverpod, Model Context Protocol (MCP), CustomPainter, Fragment Shaders (GLSL/Impeller), Linux Packaging (Deb, RPM, Pacman, AppImage, Flatpak), State Management, i18n.
+
+■ Portfolio Website Summary:
+"Tabaqat Studio is an open-source, high-performance desktop application for 2D layered graphic design and game asset creation. Built from scratch with Flutter and Riverpod, it introduces a groundbreaking native Model Context Protocol (MCP) Server running locally on port 8080. This enables autonomous AI agents (such as Claude, Gemini, Antigravity, and Cursor) to connect directly to the active canvas and programmatically generate, inspect, transform, and export multi-layer assets in real time. It features ultra-freeform workspaces (up to 10240x10240), hardware-accelerated fragment shaders, and automated packaging pipelines for all major Linux distributions."
+
+■ Key Technical Accomplishments:
+• Embedded AI Model Context Protocol (MCP) Engine:
+  Architected and implemented an in-app JSON-RPC / HTTP server adhering to the MCP standard, exposing 14+ granular tools that empower LLMs to manipulate layers, compute bounding boxes, and export production-ready assets autonomously.
+
+• Custom High-Performance Canvas & Shaders:
+  Designed a smooth interactive viewport with matrix transformations, sub-pixel hit testing, and GPU-accelerated fragment shaders (ink sparkles, stretch distortion) supporting high-load workspaces up to 10K resolution.
+
+• Resilient Reactive State Architecture:
+  Leveraged Flutter Riverpod with immutable models to manage complex layer hierarchies, group hierarchies, blend modes, opacity, and non-destructive transformations.
+
+• Complete Linux Packaging & CI/CD Pipeline:
+  Authored custom multi-distro build automation producing Debian (.deb), Red Hat (.rpm), Arch Linux (.pkg.tar.zst), Universal AppImage, Flatpak, and portable tarballs with system tray and desktop integration.
+
+• Internationalization & Localization (i18n):
+  Built bidirectional UX supporting native Arabic Right-to-Left (RTL) and English Left-to-Right (LTR) layouts with instant language switching.
+
+■ Resume Bullet Points (Ready for ATS & Job Applications):
+* Engineered "Tabaqat Studio", a cross-platform 2D vector & raster graphic studio built with Flutter, Dart, and Riverpod for high-performance desktop environments.
+* Pioneered real-time AI canvas automation by integrating an embedded Model Context Protocol (MCP) server, allowing LLM coding agents to programmatically generate and edit design layers.
+* Built a GPU-accelerated rendering engine with custom shaders, matrix-based pan/zoom viewport, and freeform workspaces scaling up to 10240x10240 pixels.
+* Created end-to-end Linux distribution packaging scripts supporting Debian, RPM, Arch Linux, Flatpak, and AppImage formats with automated desktop environment integration.
+
+================================================================================

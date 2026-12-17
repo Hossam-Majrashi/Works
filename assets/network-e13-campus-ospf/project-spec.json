@@ -1,0 +1,30 @@
+{
+  "id": "e13-campus-ospf",
+  "platform": "gns3",
+  "labType": "campus-ospf",
+  "count": 12,
+  "linux": [],
+  "sourceSha256": "e3b2de8b75a4ae082d139f05da096028a37edb4c726d4c5e7e1ae74262cdee4d",
+  "subnets": [
+    {
+      "vlan": 10,
+      "network": "192.168.10.0/24",
+      "gateway": "192.168.10.1"
+    },
+    {
+      "vlan": 20,
+      "network": "192.168.20.0/24",
+      "gateway": "192.168.20.1"
+    },
+    {
+      "vlan": 30,
+      "network": "192.168.30.0/27",
+      "gateway": "192.168.30.1"
+    },
+    {
+      "vlan": 40,
+      "network": "192.168.40.0/26",
+      "gateway": "192.168.40.1"
+    }
+  ]
+}

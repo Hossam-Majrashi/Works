@@ -1,0 +1,47 @@
+[
+  {
+    "task": "فحص VLANs وTrunk على السويتشين",
+    "command": "/interface bridge port print detail without-paging\n/interface bridge vlan print detail without-paging",
+    "expected": "S1 يربط VLANs 10 و20 وS2 يربط 30 و40؛ ether25 هو Trunk الموسوم، ومنافذ الحواسيب Access بحسب الجدول."
+  },
+  {
+    "task": "فحص عناوين الحواسيب الثابتة والبوابات",
+    "command": "show ip",
+    "expected": "العنوان والقناع والبوابة يطابقون pc-addresses.csv على الحواسيب الثمانية؛ لا DHCP."
+  },
+  {
+    "task": "جيرة OSPF بين R1 وR2",
+    "command": "/routing ospf neighbor print detail without-paging",
+    "expected": "جار واحد بحالة Full على ether2 في كل راوتر بعد التقارب؛ واجهات VLANs سلبية ولا تكوّن جيرة مع الحواسيب."
+  },
+  {
+    "task": "تعلم الشبكات البعيدة عبر OSPF",
+    "command": "/ip route print detail without-paging",
+    "expected": "R1 يتعلم 192.168.30.0/27 و192.168.40.0/26؛ R2 يتعلم 192.168.10.0/24 و192.168.20.0/24 ديناميكيًا. لا مسارات ثابتة بديلة."
+  },
+  {
+    "task": "اتصال داخل VLAN 30",
+    "command": "ping 192.168.30.28 -c 3",
+    "expected": "من PC6 إلى PC5: نجاح بعد ARP؛ لا نخفي فقد الحزم الأولية إن حدث."
+  },
+  {
+    "task": "التوجيه بين VLANs داخل المبنى B",
+    "command": "ping 192.168.40.30 -c 3",
+    "expected": "من PC6 إلى PC7: نجاح عبر بوابة R2؛ لا توجد قواعد forward تمنع الاتصال بين الأقسام."
+  },
+  {
+    "task": "الاتصال بين المبنيين",
+    "command": "ping 192.168.20.20 -c 3\nping 192.168.10.20 -c 3",
+    "expected": "من PC6 إلى PC4 وPC2: نجاح الطلب والرد عبر R2 وR1. نفّذ مصفوفة الاتصال الكاملة بين الحواسيب أيضًا."
+  },
+  {
+    "task": "اختبار انقطاع الوصلة واستعادتها على الوجهة نفسها",
+    "command": "# R1\n/interface ethernet disable ether2\n# PC6, after OSPF withdrawal\nping 192.168.20.20 -c 3\n# R1\n/interface ethernet enable ether2\n# PC6, after OSPF reconvergence\nping 192.168.20.20 -c 3",
+    "expected": "أثبت نجاح الوجهة قبل القطع، ثم فشلها وزوال مسار OSPF، ثم نجاحها بعد الاستعادة. يبقى الاتصال المحلي في المبنى B متاحًا. المطالبات والتعليقات تحدد الأجهزة المختلفة."
+  },
+  {
+    "task": "إعادة الفتح واختبار بقاء الإعدادات",
+    "command": "# VPCS\nsave\n# RouterOS\n/system resource print\n/routing ospf neighbor print detail without-paging",
+    "expected": "بعد إيقاف آمن وإعادة فتح المشروع: تبقى العناوين والإعدادات، تعود الجيرة ويعمل الاتصال البعيد دون إعادة لصق الإعدادات."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "task": "فحص عنوان البوابة وخادم DHCP على R1",
+    "command": "/ip address print without-paging\n/ip dhcp-server lease print without-paging",
+    "expected": "ظهور 192.168.1.1/24 على ether1 وتوزيع عناوين من 192.168.1.11 فصاعدًا."
+  },
+  {
+    "task": "طلب DHCP على الحواسيب وفحص الطابعة",
+    "command": "ip dhcp\nshow ip\nping 192.168.1.5 -c 3\nping 192.168.1.1 -c 3",
+    "expected": "استلام عنوان ضمن .11–.254 ونجاح Ping إلى الطابعة 192.168.1.5 والبوابة 192.168.1.1."
+  }
+]

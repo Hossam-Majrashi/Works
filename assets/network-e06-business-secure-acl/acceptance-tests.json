@@ -1,0 +1,12 @@
+[
+  {
+    "task": "حصول الأقسام الثلاثة على عناوين DHCP",
+    "command": "/ip dhcp-server lease print without-paging",
+    "expected": "حصول HR على .10.x وSALES على .20.x وIT على .30.x."
+  },
+  {
+    "task": "إثبات منع HR -> IT والسماح لـ IT -> HR وHR -> SALES",
+    "command": "# From HR-PC1: ping IT-PC1 (must fail) & SALES-PC1 (must pass)\n# From IT-PC1: ping HR-PC1 (must pass)",
+    "expected": "فشل Ping من HR إلى IT بنسبة 100%، ونجاحه من HR إلى SALES ومن IT إلى HR."
+  }
+]

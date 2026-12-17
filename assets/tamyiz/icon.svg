@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141821" />
+      <stop offset="100%" stop-color="#1e2433" />
+    </linearGradient>
+    <linearGradient id="leftPane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="rightPane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="divider" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.95" />
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="36" y="50" width="184" height="156" rx="24" />
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed dark studio background -->
+  <rect width="256" height="256" rx="52" fill="url(#bg)" />
+  <rect x="6" y="6" width="244" height="244" rx="46" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="4" />
+
+  <!-- Clipped studio comparison interior -->
+  <g clip-path="url(#frameClip)">
+    <rect x="36" y="50" width="92" height="156" fill="url(#leftPane)" fill-opacity="0.22" />
+    <rect x="128" y="50" width="92" height="156" fill="url(#rightPane)" fill-opacity="0.18" />
+    <rect x="52" y="80" width="54" height="14" rx="7" fill="#60a5fa" />
+    <rect x="52" y="106" width="42" height="14" rx="7" fill="#38bdf8" />
+    <rect x="52" y="132" width="54" height="14" rx="7" fill="#a78bfa" />
+    <rect x="52" y="158" width="34" height="14" rx="7" fill="#34d399" />
+    <path d="M 152 96 L 194 128 L 152 160 Z" fill="#f8fafc" />
+    <circle cx="192" cy="78" r="8" fill="#fbbf24" />
+    <circle cx="192" cy="178" r="8" fill="#f472b6" />
+  </g>
+
+  <!-- Outer studio comparison frame border -->
+  <rect x="36" y="50" width="184" height="156" rx="24" fill="none" stroke="#334155" stroke-width="5" />
+
+  <!-- Center split slider bar & handle -->
+  <rect x="123" y="34" width="10" height="188" rx="5" fill="url(#divider)" />
+  <circle cx="128" cy="128" r="18" fill="#181c26" stroke="#ffffff" stroke-width="5" />
+  <circle cx="128" cy="128" r="6" fill="#38bdf8" />
+</svg>

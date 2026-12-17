@@ -1,0 +1,212 @@
+================================================================================
+           مشروع: zip-password-finder (مسرّع المعالجة الهجينة CPU + GPU)
+           High-Performance Multi-Device ZIP & 7z Password Recovery Tool
+================================================================================
+المطور: حسام مجرشي (Hossam Majrashi)
+رابط المشروع على GitHub: https://github.com/Hossam-Majrashi/zip-password-finder
+لغة البرمجة والتقنيات: Rust (2024 Edition) | OpenCL C | GPGPU | Parallel Computing
+الترخيص: Apache-2.0
+================================================================================
+
+[محتويات هذا الملف / Table of Contents]:
+1. نبذة سريعة وموجزة (للبطاقات والملخصات في الموقع - Short Summary)
+2. نقاط السيرة الذاتية (CV Bullet Points جاهزة للنسخ)
+3. الوصف التفصيلي للموقع الشخصي (Portfolio Showcase / Project Details)
+4. الإضافات الهندسية الجوهرية (قبل وبعد التحديث - Before vs After)
+5. البنية المعمارية والتحديات التقنية التي تم حلها (Technical Highlights)
+6. التقنيات والمهارات البرمجية المستخدمة (Tech Stack & Skills)
+7. English Version for International CV & Portfolio (النسخة الإنجليزية الكاملة)
+
+
+================================================================================
+1. نبذة سريعة وموجزة (Short Bio / Portfolio Card)
+================================================================================
+[باللغة العربية]:
+أداة متقدمة وعالية الأداء مكتوبة بلغة Rust لاستعادة وكسر كلمات مرور ملفات الأرشيف
+المحمية (ZIP و 7z). قمتُ بتطوير وتوسيع المشروع ليشمل محرك معالجة هجين وفائق السرعة
+يجمع بين المعالجات المركزية (CPU) وكافة كروت الشاشة المتاحة (OpenCL GPUs - سواء
+المدمجة أو المنفصلة) لتعمل بالتوازي دون تضارب. كما أضفت نظام جدولة متزامن لكسر
+عدة ملفات أرشيف في وقت واحد (Multi-Archive Concurrent Processing) باستخدام حوض
+معالجة موحد ومرن، مع كتابة نواة معالجة مخصصة بلغة OpenCL C وفحص تشفيري فائق الدقة.
+
+[باللغة الإنجليزية / English]:
+An ultra-high-performance ZIP and 7z password recovery tool built with Rust.
+Engineered an advanced hybrid compute engine leveraging native multi-threaded CPU
+workers alongside all available OpenCL GPUs (integrated & discrete) in parallel.
+Architected a concurrent multi-archive scheduler, a custom OpenCL C cryptographic
+filtering kernel, and dynamic failover mechanisms for maximum throughput and reliability.
+
+
+================================================================================
+2. نقاط جاهزة للسيرة الذاتية (CV Bullet Points - Ready to Copy)
+================================================================================
+[بالعربية للـ CV العربي]:
+• طوّرتُ محرك حوسبة هجين (Heterogeneous Computing) يدمج خيوط المعالج (CPU)
+  وكافة كروت الشاشة (OpenCL GPUs) للعمل سوياً بالتوازي، مما ضاعف سرعة كسر كلمات
+  المرور لملفات ZIP بشكل استثنائي.
+• صممتُ وبرمجتُ نواة OpenCL C مخصصة لتسريع الفرز التشفيري (SHA-1, HMAC, ZipCrypto)
+  مباشرة على العتاد الرسومي مع تحميل ديناميكي بالكامل دون أي اعتماديات خارجية.
+• ابتكرتُ نظام جدولة متزامن (Round-Robin Concurrent Scheduler) لكسر عدة ملفات
+  أرشيفية بوقت واحد عبر حوض موارد مشترك ومحمي من استنزاف الذاكرة والتضارب.
+• طبّقتُ معمارية تحقق صارمة ثنائية الطبقات (Two-Phase Verification): فرز سريع عبر
+  الـ GPU يليه تحقق كامل وفك ضغط وتأكيد الهاش (CRC32/HMAC) على الـ CPU لمنع أي
+  نتائج خاطئة (Zero False-Positives).
+• بنيتُ نظام تحمل أخطاء ذاتي (Fault-Tolerant Dynamic Fallback) يضمن إعادة توجيه
+  مهام كرت الشاشة إلى المعالج في حال تعذر تشغيل الدرايفر أو حدوث خطأ دون فقدان
+  أي كلمات مرور مختبرة.
+
+[بالإنجليزية للـ CV الإنجليزي]:
+• Architected a heterogeneous computing engine in Rust combining CPU threads and
+  all active OpenCL GPUs (integrated & discrete) to massively accelerate ZIP password recovery.
+• Authored custom low-level OpenCL C cryptographic kernels (SHA-1, HMAC, ZipCrypto)
+  for hardware-accelerated password candidate filtering via dynamic runtime loading.
+• Designed a concurrent multi-archive round-robin scheduler to crack multiple ZIP/7z
+  archives simultaneously using a single, unified worker pool with zero resource exhaustion.
+• Implemented a resilient two-tier verification pipeline, executing high-throughput
+  candidate filtering on the GPU and strict CPU verification (decompression & CRC/HMAC)
+  to ensure zero false positives.
+• Engineered automatic GPU-to-CPU failover mechanisms to guarantee seamless fault
+  tolerance without dropping candidate batches during runtime hardware interruptions.
+
+
+================================================================================
+3. الوصف التفصيلي لموقعك الشخصي (Project Page / Portfolio Website)
+================================================================================
+[عنوان العرض المقترح]:
+zip-password-finder: محرك معالجة هجين عالي الأداء لكسر ملفات ZIP و 7z عبر الـ GPU والـ CPU
+
+[مقدمة المشروع]:
+يُعد zip-password-finder أحد أسرع الأدوات مفتوحة المصدر لاستعادة كلمات المرور لملفات
+الأرشيف المحمية (ZIP المشفر بـ ZipCrypto و AES، بالإضافة إلى 7z بـ AES-256).
+بنيت نسختي الموسعة (Fork) لتجاوز قيود المعالجة الفردية والاعتماد الحصري على المعالج،
+وحوّلت الأداة إلى منصة متكاملة للحوسبة المتوازية فائقة الأداء قادرة على استغلال
+كامل عتاد الجهاز واسترداد كلمات المرور لعدة ملفات معاً.
+
+[أبرز ما يميز المشروع والحلول الهندسية المقدمة]:
+1. المعالجة الهجينة المتزامنة (CPU + OpenCL GPUs):
+   بدلاً من الاقتصار على المعالج، قمت ببرمجة نظام يكتشف تلقائياً جميع أجهزة الحوسبة:
+   - كافة الأنوية والخيوط المنطقية للمعالج (Logical CPU Threads).
+   - كروت الشاشة المدمجة (Intel UHD / Iris, AMD APU).
+   - كروت الشاشة المنفصلة (NVIDIA, AMD Radeon, Intel Arc).
+   تعمل جميع هذه الوحدات في نفس اللحظة عبر رتل مهام مشترك (Shared Candidate Queue)،
+   حيث يأخذ كل جهاز حزمة منفصلة دون أي تكرار للجهد.
+
+2. نواة تشفير مخصصة ومحسّنة (Custom OpenCL C Kernel):
+   كتبت ملف النواة `zip_filter.cl` بلغة OpenCL C، متضمناً دوال تشفير سريعة:
+   - خوارزمية SHA-1 و HMAC-SHA1 المباشرة.
+   - اشتقاق مفاتيح ZipCrypto و AES Verifier.
+   يتم تحميل مكتبة OpenCL برمجياً بشكل ديناميكي (Dynamic Loading)، مما يعني عدم الحاجة
+   لتثبيت أدوات طرف ثالث مثل Hashcat أو CUDA Toolkit أو zip2john.
+
+3. دعم كسر عدة أرشيفات في نفس الوقت (Concurrent Multi-Archive):
+   كانت الأداة تدعم ملفاً واحداً فقط. قمت بإعادة هيكلة المنظومة لتقبل قائمة غير محدودة
+   من الملفات في أمر واحد، مع توزيع عادل للموارد (Round-Robin Scheduler)، بحيث
+   إذا انتهى كسر أحد الملفات تنتقل الموارد فوراً للملفات المتبقية دون مقاطعة.
+
+4. موثوقية عالية ودقة 100% (Two-Phase Verification & Fallback):
+   الـ GPU يقوم بالفرز السريع، لكن أي تطابق يتم إرساله إلى الـ CPU للتحقق الصارم عبر
+   محاولة فك الضغط ومطابقة الـ CRC و HMAC، مما يمنع تماماً النتائج الإيجابية الخاطئة.
+   وفي حال فشل كرت الشاشة أو تعطل تعريفه، ينتقل العمل بسلاسة للمعالج دون أي توقف.
+
+5. خيارات تحكم وواجهة سطر أوامر محسنة (Advanced CLI):
+   - `--list-devices`: لفحص واكتشاف كافة أجهزة المعالجة الرسومية والمركزية وتفاصيلها.
+   - `--compute <all|cpu>`: للتبديل بين المعالجة الهجينة أو المعالج فقط.
+   - `--gpu-batch-size`: لضبط حجم الدفعة المرسلة لكرت الشاشة (1 إلى 65,536).
+   - خيارات الإخراج للمبرمجين: إخراج بصيغة NDJSON وتنسيق المبرمجين الهادئ (--quiet).
+
+
+================================================================================
+4. مقارنة قبل وبعد التحديث (Before vs After Comparison)
+================================================================================
+الميزة / الخاصية        | المشروع الأصلي (Before)          | بعد تعديلاتي وتطويري (After)
+-----------------------+----------------------------------+-----------------------------------------
+عتاد المعالجة المدعوم  | CPU فقط (Physical Cores)        | CPU (Logical Threads) + جميع كروت الشاشة OpenCL
+استغلال كروت الشاشة    | غير مدعوم نهائياً                | دعم متزامن لكروت الشاشة المنفصلة والمدمجة معاً
+توزيع المهام           | Thread Pool للمعالج فقط          | Shared Lock-free Queue بين الـ CPU والـ GPUs
+نواة التشفير           | خوارزميات CPU Rust               | كود OpenCL C منخفض المستوى مخصص للعتاد الرسومي
+التعامل مع الأعطال     | لا يوجد GPU                     | Fallback تلقائي للـ CPU عند تعطل كرت الشاشة
+عدد الملفات في العملية  | ملف أرشيف واحد فقط لكل تشغيل    | دعم عدد غير محدود من الملفات بالتوازي
+جدولة المهام المتعددة   | غير متوفرة                      | جدولة Round-Robin متقدمة وموفرة للموارد
+استكشاف العتاد         | غير متوفر                       | أمر `--list-devices` لاستعراض تفاصيل الأجهزة
+الاعتماديات الخارجية   | يعتمد على مكتبات Rust فقط        | تحميل ديناميكي للـ OpenCL دون الحاجة لـ CUDA/Hashcat
+أنماط الإخراج          | إخراج نصي لملف واحد              | دعم NDJSON متعدد، و Quiet Mode متعدد للملفات
+
+
+================================================================================
+5. البنية المعمارية والتحديات التقنية التي تم حلها (Technical Highlights)
+================================================================================
+1. تجنب التضارب واختناق الذاكرة (Memory Bottlenecks & Race Conditions):
+   تم بناء خط إمداد مرن (Worker Pipeline) يضمن استهلاك الحد الأدنى من الذاكرة حتى
+   عند فحص مليارات الكلمات، مع توزيع الحزم بحجم مرن (16,384 كلمة لكل دفعة كرت شاشة)
+   لتحقيق أعلى توازن بين سرعة النقل والقدرة على المقاطعة الفورية (Graceful Ctrl-C).
+
+2. التوافق العابر للأنظمة (Cross-Platform Compatibility):
+   يعمل الكود على أنظمة Linux و Windows و macOS دون الحاجة لإعادة كتابة الأجزاء
+   المنخفضة، مع التعامل الذكي مع تنوع مشغلات OpenCL (NVIDIA ICD, Intel OpenCL, Mesa Clover).
+
+3. الأمان والدقة الرياضية:
+   التعامل مع خوارزميات التشفير التاريخية والمعاصرة (ZipCrypto مع معالجة CRC و 3 مفاتيح
+   متتالية، و AES-PBKDF2 مع آلاف دورات HMAC-SHA1) وتنفيذها بدقة على مستوى البت في OpenCL.
+
+
+================================================================================
+6. التقنيات والمهارات البرمجية المستخدمة (Tech Stack & Skills)
+================================================================================
+• لغات البرمجة: Rust (2024 Edition), OpenCL C, Bash / Shell Scripting
+• مفاهيم الحوسبة:
+  - Heterogeneous Computing (الحوسبة غير المتجانسة)
+  - GPGPU Programming (البرمجة على المعالجات الرسومية)
+  - Multithreading & Concurrency (التزامن وتعدد الخيوط)
+  - Asynchronous Batch Scheduling (جدولة الدفعات غير المتزامنة)
+  - Memory Management & Zero-Cost Abstractions
+• التشفير وأمن المعلومات (Cryptography & Security):
+  - AES-256 (PBKDF2 / SHA-256)
+  - ZipCrypto Stream Cipher & CRC32 Key Derivation
+  - HMAC-SHA1
+  - Password Brute-force, Dictionary & Mask Attacks
+• الأدوات والأنظمة:
+  - OpenCL 1.2 SDK / ICD Loader
+  - Cargo, Cargo Test, Criterion (Benchmarking)
+  - Linux, Windows, macOS
+  - Git, GitHub Actions (CI/CD Pipelines)
+
+
+================================================================================
+7. Complete English Section (For International Portfolio & Resume)
+================================================================================
+
+PROJECT TITLE:
+zip-password-finder — Heterogeneous Multi-Device Password Recovery Tool (Rust & OpenCL)
+
+GITHUB REPOSITORY:
+https://github.com/Hossam-Majrashi/zip-password-finder
+
+TECH STACK:
+Rust (2024), OpenCL C, GPGPU Computing, Multithreading, Cryptography (AES, PBKDF2, ZipCrypto), Linux/Windows/macOS.
+
+PROJECT OVERVIEW:
+An ultra-high-performance command-line utility for cracking encrypted ZIP (ZipCrypto & AES)
+and 7z (AES-256) archives. Upgraded and forked from an existing CPU-only implementation
+into a state-of-the-art heterogeneous cracking suite capable of orchestrating CPU logical
+threads alongside all detected integrated and discrete OpenCL GPUs concurrently.
+
+KEY ENGINEERING ACHIEVEMENTS & CONTRIBUTIONS:
+• Heterogeneous Hybrid Engine: Developed a unified candidate pipeline allowing native CPU
+  threads and multiple OpenCL GPUs (NVIDIA, AMD, Intel UHD/Arc) to process unique batches
+  simultaneously with zero redundant work.
+• Custom OpenCL C Kernels: Implemented low-level cryptographic verification kernels
+  (`zip_filter.cl`) covering SHA-1, HMAC, and ZipCrypto state machines for high-throughput
+  GPU filtering, loaded dynamically without external tools (no hashcat or CUDA toolkit needed).
+• Concurrent Multi-Archive Scheduling: Transformed the single-file tool into a batch engine
+  capable of processing multiple archives in parallel using a fair round-robin scheduler
+  and a shared worker pool, preventing thread proliferation.
+• Two-Tier Verification & Zero False-Positives: Engineered a fast-rejection pipeline where
+  GPU hits undergo full CPU-side decompression and HMAC/CRC verification before declaring a match.
+• Dynamic Fault Tolerance: Implemented automatic runtime fallback so if a GPU fails or lacks
+  drivers, candidate batches seamlessly re-route to CPU workers without lost progress.
+• Developer-First Tooling: Added `--list-devices` hardware inspector, tunable `--gpu-batch-size`,
+  and structured NDJSON / script-friendly output modes.
+
+RELEVANT ROLES & DOMAINS:
+Systems Engineer | Rust Developer | High-Performance Computing (HPC) | GPGPU Engineer | Cybersecurity Tools Developer
+================================================================================

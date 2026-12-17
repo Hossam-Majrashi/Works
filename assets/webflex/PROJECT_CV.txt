@@ -1,0 +1,155 @@
+================================================================================
+                    WebFlex - ملف تعريفي للمشروع (CV / Portfolio)
+================================================================================
+
+اسم المشروع: WebFlex
+النوع: إضافة متصفح متكاملة (Chrome MV3 & Firefox MV2)
+الإصدار الحالي: 1.0.1
+المطوّر: حسام حسن مجرشي
+البريد الإلكتروني: Hossam.Majrashi@gmail.com
+الموقع والأعمال: https://hossam-majrashi.github.io/Works/
+رابط GitHub: https://github.com/Hossam-Majrashi/WebFlex
+رابط الإصدارات: https://github.com/Hossam-Majrashi/WebFlex/releases
+رابط متجر فايرفوكس (AMO): https://addons.mozilla.org/firefox/addon/webflex/
+
+================================================================================
+                        القسم الأول: النسخة العربية (Arabic)
+================================================================================
+
+1) عنوان مختصر وبطاقة المشروع (لصفحة الأعمال الرئيسية)
+--------------------------------------------------------------------------------
+WebFlex — إضافة متصفح للتحكم في الفيديو والصوت وعزل الضوضاء بالذكاء الاصطناعي
+
+إضافة متصفح متعددة المنصات (Chrome & Firefox) تجمع تسريع الفيديو حتى 16x، ورفع
+الصوت حتى 1000%، وعزل الضوضاء العصبي محلياً عبر AudioWorklet وWebAssembly،
+ومعادل صوت مع حماية Clean Loudness، وإصلاح صوت السماعة الواحدة، وفك حظر النقر
+يمين في واجهة ثنائية اللغة (عربي/إنجليزي).
+
+2) وصف متكامل لصفحة تفاصيل المشروع في الموقع
+--------------------------------------------------------------------------------
+طوّرت إضافة WebFlex لحل مشكلات المشاهدة والاستماع اليومية على المتصفح ضمن أداة
+واحدة سريعة وموثوقة تعمل محلياً بالكامل دون إرسال أي بيانات أو صوت إلى خوادم
+خارجية.
+
+أبرز الإنجازات والمميزات في المشروع:
+• التحكم المتقدم في سرعة الفيديو (0.25x إلى 16x):
+  تعمل على عناصر <video> القياسية، والإطارات المدمجة (iframes / about:blank /
+  srcdoc)، وShadow DOM (المفتوح والمغلق)، مع الحفاظ التلقائي على نبرة الصوت
+  الطبيعية وحماية السرعة من إعادة الضبط من مشغلات المواقع.
+
+• تضخيم الصوت حتى 1000% بدون تشويش:
+  تصميم سلسلة معالجة صوتية (DSP) متكاملة تشمل: مرشح تمرير عالٍ 80 Hz -> عزل
+  الضوضاء قبل التضخيم -> مصفوفة القنوات 2x2 -> معادل صوت (Bass 110 Hz،
+  Clarity 1.5 kHz، Sharpness 3.5 kHz، De-Harsh 5 kHz) -> موازن صوت
+  ديناميكي (Leveler) -> محدد قمم (Limiter) وتشبع ناعم (Soft-Clip بزيادة عينة
+  4x) يمنع التقطيع القاسي عند رفع الصوت فوق 100%.
+
+• عزل الضوضاء بالذكاء الاصطناعي محلياً (100% Offline):
+  تشغيل 3 نماذج عصبية لعزل الضوضاء داخل AudioWorklet وWeb Worker محلياً:
+  DeepFilterNet3 (48 kHz WASM SIMD)، وGTCRN Fast (WASM مع إعادة معايرة
+  داخلية 48 kHz <-> 16 kHz)، وDPDFNet 48k (ONNX Runtime Web عبر Worker).
+  مع عزل مستقل لقناتي الستيريو (L/R)، ومزج جاف/رطب داخل الـ Worklet، وحارس
+  ميزانية معالجة (Budget Guard) يبدّل تلقائياً للنموذج الأخف لتفادي تقطع الصوت.
+
+• إصلاح صوت السماعة الواحدة:
+  مصفوفة توجيه قنوات 2x2 تدعم الدمج (Mono) أو نسخ القناة اليمنى/اليسرى إلى
+  كلتا السماعتين.
+
+• فك حظر النقر بالزر الأيمن (Right-Click Unblocker):
+  حقن نص برمجي في سياق الصفحة الأساسي (MAIN world) لتجاوز حظر contextmenu
+  والطبقات الشفافة فوق مشغلات الفيديو وإظهار قائمة المتصفح الأصلية، مع خيار
+  تذكر الموقع تلقائياً.
+
+• الاعتمادية والأداء والتوافق مع المتاجر:
+  - دعم معمارية Chrome MV3 عبر tabCapture وOffscreen Document مع حفظ حالة
+    الجلسة في storage.session لتفادي فقدان الحالة عند خمول Service Worker.
+  - دعم Firefox MV2 واجتياز فحص Mozilla AMO الآلي بنتيجة (0 errors, 0 warnings).
+  - حفظ ومزامنة الإعدادات عبر جميع المواقع، وواجهة متجاوبة عربية (RTL) وإنجليزية (LTR).
+
+3) نقاط جاهزة للسيرة الذاتية (CV Bullet Points)
+--------------------------------------------------------------------------------
+- طوّرت إضافة متصفح متعددة المنصات (Chrome MV3 وFirefox MV2) باستخدام WXT وReact 19
+  وTypeScript الصارم للتحكم في سرعة الفيديو والصوتيات والخصوصية في أداة واحدة.
+- نفّذت محرك معالجة صوتية فوري عبر Web Audio API وAudioWorklet يجمع عزل
+  الضوضاء العصبي محلياً (DeepFilterNet3 وGTCRN وDPDFNet via WASM/ONNX) قبل
+  مرحلة التضخيم حتى 1000% مع Leveler وLimiter و4x Soft-Clip لمنع التقطيع.
+- صمّمت آلية حقن في MAIN world لفك حظر النقر يمين وتجاوز الطبقات الشفافة على
+  الفيديو، وتوحيد قنوات الصوت، ومزامنة الإعدادات عبر التبويبات والمواقع.
+- حسّنت حزم البناء وتمرير WebAssembly المشترك وخوّلت المشروع اجتياز فحص متجر
+  Mozilla Add-ons (web-ext lint) بصفر أخطاء وصفر تحذيرات.
+
+4) الوسوم / التقنيات (Tech Stack Tags)
+--------------------------------------------------------------------------------
+TypeScript, React 19, WXT, WebExtensions (MV3 / MV2), Web Audio API, AudioWorklet,
+WebAssembly (WASM), ONNX Runtime Web, Web Workers, Chrome tabCapture & Offscreen API
+
+================================================================================
+                       القسم الثاني: النسخة الإنجليزية (English)
+================================================================================
+
+1) Short Card Summary (For Portfolio Grid)
+--------------------------------------------------------------------------------
+WebFlex — All-in-One Browser Extension for Video Control, 1000% Audio Boost & AI Noise Reduction
+
+A cross-browser extension (Chrome MV3 & Firefox MV2) combining 0.25x–16x video
+speed control, 1000% volume amplification, offline local AI neural noise
+reduction via AudioWorklet & WASM/ONNX, Clean Loudness protection, stereo channel
+fixing, and right-click unblocking in a bilingual (Arabic RTL / English LTR) UI.
+
+2) Full Project Description (For Portfolio Case Study / Modal)
+--------------------------------------------------------------------------------
+I built WebFlex to unify everyday browser media controls into one lightweight,
+privacy-first extension that runs 100% locally with zero remote code, zero CDN
+fetches, and zero telemetry.
+
+Key Features & Engineering Highlights:
+• Video Speed Controller (0.25x – 16x):
+  Supports standard <video> tags, nested iframes, about:blank/srcdoc frames, and
+  open/closed Shadow DOM while preserving natural pitch by default and guarding
+  playbackRate against custom player resets.
+
+• 1000% Volume Boost with Clean Loudness DSP:
+  Engineered a multi-stage Web Audio pipeline: 80 Hz high-pass filter ->
+  pre-gain neural denoiser -> 2x2 channel matrix -> 4-band EQ (Bass 110 Hz,
+  Voice Clarity 1.5 kHz, Sharpness 3.5 kHz, De-Harsh 5 kHz) -> optional
+  Leveler compressor -> automatic Limiter + 4x oversampled Soft-Clip
+  (WaveShaperNode) above 100% volume to prevent harsh clipping and crackle.
+
+• Offline Neural Noise Reduction (AudioWorklet + WASM / ONNX):
+  Runs three open-source speech-enhancement backends completely offline before
+  amplification: DeepFilterNet3 (48 kHz WASM SIMD), GTCRN Fast (WASM with
+  internal 48 kHz <-> 16 kHz resampling), and DPDFNet 48k (ONNX Runtime Web
+  executed inside a dedicated Web Worker). Processes left/right channels with
+  independent states, latency-compensated dry/wet mixing, shared module-level
+  WASM compilation caching, and an automatic CPU budget guard.
+
+• One-Sided Audio Fixer & Right-Click Unblocker:
+  2x2 channel matrix fixes mono/left-only/right-only videos. A MAIN-world
+  content script unblocks right-click context menus and bypasses transparent
+  video overlays while preserving per-domain auto-enable rules.
+
+• Cross-Browser Architecture & Store Compliance:
+  - Chrome MV3 tabCapture + Offscreen Document pipeline with session state
+    persistence (storage.session) across Service Worker restarts.
+  - Firefox MV2 support passing Mozilla AMO automated validation with
+    0 errors and 0 warnings.
+
+3) CV / Resume Bullet Points
+--------------------------------------------------------------------------------
+- Engineered a cross-browser extension (Chrome MV3 & Firefox MV2) using WXT,
+  React 19, and strict TypeScript unifying video speed (0.25x–16x), 1000% audio
+  boosting, local AI noise reduction, EQ, and right-click unblocking.
+- Built a real-time Web Audio DSP & AudioWorklet pipeline executing local WASM
+  and ONNX speech-enhancement models (DeepFilterNet3, GTCRN, DPDFNet) pre-gain
+  with automatic Leveler, Limiter, and 4x oversampled soft-clipping.
+- Implemented MV3 Offscreen + tabCapture audio routing with storage.session
+  state recovery and shared compiled WebAssembly.Module caching.
+- Achieved 0 errors and 0 warnings on Mozilla Add-ons (AMO / web-ext) static
+  validation via strict local bundling and security hardening in the Vite pipeline.
+
+4) Tech Stack Keywords
+--------------------------------------------------------------------------------
+TypeScript, React 19, WXT, Chrome Extensions (MV3), Firefox Add-ons (MV2),
+Web Audio API, AudioWorklet, WebAssembly (WASM), ONNX Runtime Web, Web Workers
+
+================================================================================

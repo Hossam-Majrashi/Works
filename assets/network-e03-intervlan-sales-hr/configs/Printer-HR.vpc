@@ -1,0 +1,3 @@
+set pcname Printer-HR
+ip 192.168.20.5/24 192.168.20.1
+save

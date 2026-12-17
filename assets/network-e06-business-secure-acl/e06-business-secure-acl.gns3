@@ -1,0 +1,486 @@
+{
+  "project_id": "316760b9-6b4d-50c5-8274-5b4ba8320837",
+  "name": "e06-business-secure-acl-gns3",
+  "type": "topology",
+  "revision": 9,
+  "version": "2.2.61",
+  "auto_start": false,
+  "auto_close": true,
+  "auto_open": false,
+  "scene_width": 1380,
+  "scene_height": 900,
+  "zoom": 85,
+  "show_interface_labels": true,
+  "topology": {
+    "nodes": [
+      {
+        "node_id": "86baf66e-0b6c-541a-b30b-0fded791debc",
+        "name": "R1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -260,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "R1",
+          "x": -32,
+          "y": -30,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:e2:53:dc:77:f5",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply configs/<name>.rsc once through Console."
+        }
+      },
+      {
+        "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+        "name": "SW1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 0,
+        "y": -60,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "SW1",
+          "x": -32,
+          "y": -30,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 26,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:fb:37:68:85:40",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply configs/<name>.rsc once through Console."
+        }
+      },
+      {
+        "node_id": "7427df78-f41b-5459-be10-ab11b0bede46",
+        "name": "HR-PC1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -480,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "HR-PC1\nVLAN 10",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname HR-PC1\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "2a6c9287-091e-556b-85a2-aa35613c2054",
+        "name": "HR-PC2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -370,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "HR-PC2\nVLAN 10",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname HR-PC2\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "f1a893ca-c61d-5c1b-9918-facda2988f94",
+        "name": "HR-PC3",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -260,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "HR-PC3\nVLAN 10",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname HR-PC3\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "d91f7dfd-a2d7-525d-9959-db312e582724",
+        "name": "SALES-PC1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -60,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "SALES-PC1\nVLAN 20",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname SALES-PC1\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "609b4339-aff6-5e2a-8e93-5883ca16a228",
+        "name": "SALES-PC2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 50,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "SALES-PC2\nVLAN 20",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname SALES-PC2\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "c929fa6b-90b3-5dc5-88f7-bf515587b7b6",
+        "name": "SALES-PC3",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 160,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "SALES-PC3\nVLAN 20",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname SALES-PC3\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "cbb62077-0024-5348-8fe4-50c316da7c52",
+        "name": "IT-PC1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 360,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "IT-PC1\nVLAN 30",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname IT-PC1\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "3100588c-8c25-5378-9ef0-f3d9e030bc62",
+        "name": "IT-PC2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 470,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "IT-PC2\nVLAN 30",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname IT-PC2\nip dhcp\nsave\n"
+        }
+      },
+      {
+        "node_id": "be84f5d8-97e3-5130-9164-09764fbfc233",
+        "name": "IT-PC3",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 580,
+        "y": 210,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "IT-PC3\nVLAN 30",
+          "x": -32,
+          "y": -52,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 13.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname IT-PC3\nip dhcp\nsave\n"
+        }
+      }
+    ],
+    "links": [
+      {
+        "link_id": "52772b3b-3100-57cb-85e4-c8319c1c6f69",
+        "nodes": [
+          {
+            "node_id": "86baf66e-0b6c-541a-b30b-0fded791debc",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 23,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "793975df-e727-5dde-b588-5d49eceaa78d",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "7427df78-f41b-5459-be10-ab11b0bede46",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "4b3c23e7-8515-5f9d-8c05-fed506f5abda",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "2a6c9287-091e-556b-85a2-aa35613c2054",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "24c7a83a-fa0a-58ee-9904-c7380f329d5b",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "f1a893ca-c61d-5c1b-9918-facda2988f94",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ebb8b159-e271-5a6a-890a-e38bcaf01501",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "d91f7dfd-a2d7-525d-9959-db312e582724",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "04a70b93-fd94-5c0b-90c8-728cc2015d0f",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "609b4339-aff6-5e2a-8e93-5883ca16a228",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "4e59b8e6-0936-57fb-8cae-5d2d63de38bd",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 5,
+            "port_number": 0
+          },
+          {
+            "node_id": "c929fa6b-90b3-5dc5-88f7-bf515587b7b6",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6a26b460-fd9b-5660-9bad-4ba970a0daef",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 6,
+            "port_number": 0
+          },
+          {
+            "node_id": "cbb62077-0024-5348-8fe4-50c316da7c52",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6b967c68-ad67-5f8b-a10f-1a77b874770f",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 7,
+            "port_number": 0
+          },
+          {
+            "node_id": "3100588c-8c25-5378-9ef0-f3d9e030bc62",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "02698ee0-2ce5-5b00-90f2-b93415b6177d",
+        "nodes": [
+          {
+            "node_id": "a181a767-fca9-59de-90e6-76cb43241034",
+            "adapter_number": 8,
+            "port_number": 0
+          },
+          {
+            "node_id": "be84f5d8-97e3-5130-9164-09764fbfc233",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      }
+    ],
+    "drawings": [
+      {
+        "drawing_id": "e242ad8b-cc7f-50c6-ae12-1f450d44be55",
+        "x": -580,
+        "y": -390,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1180\" height=\"80\"><text x=\"590\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"#17233d\">06 | Business Secure Network — VLANs, DHCP &amp; Firewall ACL</text><text x=\"590\" y=\"62\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#334155\">VLAN 10 HR (blocked from IT) | VLAN 20 SALES | VLAN 30 IT (full access)</text></svg>"
+      },
+      {
+        "drawing_id": "de418cf1-4bdd-5378-94fb-268e29ee104e",
+        "x": -540,
+        "y": 110,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"210\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"210\" rx=\"16\" fill=\"#fee2e2\" fill-opacity=\"0.55\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"170\" y=\"28\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#991b1b\">HR | VLAN 10 | 192.168.10.0/24</text></svg>"
+      },
+      {
+        "drawing_id": "f38f2b92-bbc3-5b58-8e12-45c5059d5271",
+        "x": -120,
+        "y": 110,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"210\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"210\" rx=\"16\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"170\" y=\"28\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e3a8a\">SALES | VLAN 20 | 192.168.20.0/24</text></svg>"
+      },
+      {
+        "drawing_id": "ce746b16-7548-579a-b9fb-094d57c63cb1",
+        "x": 300,
+        "y": 110,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"210\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"210\" rx=\"16\" fill=\"#d1fae5\" fill-opacity=\"0.55\" stroke=\"#10b981\" stroke-width=\"2\"/><text x=\"170\" y=\"28\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#065f46\">IT | VLAN 30 | 192.168.30.0/24</text></svg>"
+      }
+    ],
+    "computes": []
+  }
+}

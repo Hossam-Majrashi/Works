@@ -1,0 +1,8 @@
+{
+  "id": "e04-office-dhcp-large",
+  "platform": "gns3",
+  "labType": "pt-gns3",
+  "count": 24,
+  "linux": [],
+  "sourceSha256": "a46312614c4c8b34d8580a68b140da4b8929b6b8777c1b420581ce9416bf7c5c"
+}

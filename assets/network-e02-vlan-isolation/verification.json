@@ -1,0 +1,68 @@
+{
+  "passed": false,
+  "basicChecksPassed": true,
+  "checks": [
+    {
+      "task": "RouterOS config SW1",
+      "passed": true,
+      "output": "rent-untagged=ether3,ether4 \r\n\r\n 2 D ;;; added by pvid\r\n     bridge=br-lab vlan-ids=1 tagged=\"\" untagged=br-lab mvrp-forbidden=\"\" \r\n     current-tagged=\"\" current-untagged=br-lab \r\n\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "VPCS static IP PC1",
+      "passed": true,
+      "output": "192.168.10.10"
+    },
+    {
+      "task": "VPCS static IP PC2",
+      "passed": true,
+      "output": "192.168.10.11"
+    },
+    {
+      "task": "VPCS static IP PC4",
+      "passed": true,
+      "output": "192.168.20.11"
+    },
+    {
+      "task": "VPCS static IP PC3",
+      "passed": true,
+      "output": "192.168.20.10"
+    },
+    {
+      "task": "SW1 VLAN 10 & 20",
+      "passed": true,
+      "output": "out-paging\r\n\rFlags: X - disabled, D - dynamic \r\n 0   bridge=br-lab vlan-ids=10 tagged=\"\" untagged=ether1,ether2 \r\n     mvrp-forbidden=\"\" current-tagged=\"\" current-untagged=ether1,ether2 \r\n\r\n 1   bridge=br-lab vlan-ids=20 tagged=\"\" untagged=ether3,ether4 \r\n     mvrp-forbidden=\"\" current-tagged=\"\" current-untagged=ether3,ether4 \r\n\r\n 2 D ;;; added by pvid\r\n     bridge=br-lab vlan-ids=1 tagged=\"\" untagged=br-lab mvrp-forbidden=\"\" \r\n     current-tagged=\"\" current-untagged=br-lab \r\n\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "PC1 -> PC2 (same VLAN 10)",
+      "passed": true,
+      "output": "ping 192.168.10.11 -c 3\r\n\r\n84 bytes from 192.168.10.11 icmp_seq=1 ttl=64 time=0.145 ms\r\n84 bytes from 192.168.10.11 icmp_seq=2 ttl=64 time=0.346 ms\r\n84 bytes from 192.168.10.11 icmp_seq=3 ttl=64 time=0.325 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "PC3 -> PC4 (same VLAN 20)",
+      "passed": true,
+      "output": "ping 192.168.20.11 -c 3\r\n\r\n84 bytes from 192.168.20.11 icmp_seq=1 ttl=64 time=0.254 ms\r\n84 bytes from 192.168.20.11 icmp_seq=2 ttl=64 time=0.411 ms\r\n84 bytes from 192.168.20.11 icmp_seq=3 ttl=64 time=0.418 ms\r\n\r\n\rPC3> "
+    },
+    {
+      "task": "PC1 -> PC3 blocked (VLAN isolation)",
+      "passed": true,
+      "output": "ping 192.168.20.10 -c 3\r\n\r\nhost (192.168.10.1) not reachable\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "Reopen login SW1",
+      "passed": true,
+      "output": "   OOOOOO      TTT     III  KKK  KKK\r\n  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK\r\n  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK\r\n  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK\r\n\n  MikroTik RouterOS 7.20.4 (c) 1999-2025       https://www.mikrotik.com/\r\n\r\n\r\nPress F1 for help\r\n\r\r\r\nUnauthorized Access Prohibited\r\n\r\n2026-12-05 21:15:24 system,error,critical login failure for user admin via local\r\n\r\r\r[admin@SW1] > "
+    },
+    {
+      "task": "Reopen PC1 -> PC2",
+      "passed": true,
+      "output": "ping 192.168.10.11 -c 3\r\n\r\n84 bytes from 192.168.10.11 icmp_seq=1 ttl=64 time=0.211 ms\r\n84 bytes from 192.168.10.11 icmp_seq=2 ttl=64 time=0.395 ms\r\n84 bytes from 192.168.10.11 icmp_seq=3 ttl=64 time=0.427 ms\r\n\r\n\rPC1> "
+    },
+    {
+      "task": "Reopen PC1 -> PC3 still blocked",
+      "passed": true,
+      "output": "ping 192.168.20.10 -c 3\r\n\r\nhost (192.168.10.1) not reachable\r\n\r\n\rPC1> "
+    }
+  ],
+  "sourceSha256": "1d447d2778a1093a5c64e9533ac91a0a7f78ce401519b5ce8f07fc93f78843e0",
+  "scope": "GNS3 2.2.61 + RouterOS 7.20.4 + VPCS basic functional & reopen verification for e02-vlan-isolation; not production/security certification."
+}

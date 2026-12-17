@@ -1,0 +1,10 @@
+R1 ether1 <-> SW1 ether24 | 802.1Q trunk VLAN 10,20,30
+SW1 ether1 <-> HR-PC1 eth0 | Access VLAN 10
+SW1 ether2 <-> HR-PC2 eth0 | Access VLAN 10
+SW1 ether3 <-> HR-PC3 eth0 | Access VLAN 10
+SW1 ether4 <-> SALES-PC1 eth0 | Access VLAN 20
+SW1 ether5 <-> SALES-PC2 eth0 | Access VLAN 20
+SW1 ether6 <-> SALES-PC3 eth0 | Access VLAN 20
+SW1 ether7 <-> IT-PC1 eth0 | Access VLAN 30
+SW1 ether8 <-> IT-PC2 eth0 | Access VLAN 30
+SW1 ether9 <-> IT-PC3 eth0 | Access VLAN 30

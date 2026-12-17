@@ -1,0 +1,72 @@
+================================================================================
+          مشروع: رتّب لسطح المكتب (Rattib Desktop) | PROJECT: RATTIB DESKTOP
+================================================================================
+[ملف مخصص للسيرة الذاتية وموقع المعرض الشخصي / For CV & Portfolio Website]
+================================================================================
+
+--------------------------------------------------------------------------------
+[1] النسخة العربية (Arabic Version)
+--------------------------------------------------------------------------------
+
+■ اسم المشروع:
+رتّب لسطح المكتب (Rattib Desktop) — المنصة المكتبية لإدارة أدوات سطر الأوامر بطرفية تفاعلية
+
+■ نبذة سريعة (One-Liner / Card Pitch):
+تطبيق مكتبي متقدم مبني بتقنيات Electron وReact وTypeScript لإدارة وتشغيل وتحديث أدوات سطر الأوامر (CLI Tools) مع طرفية تفاعلية حقيقية ونظام أمان صارم ومحرك مبتكر لمعالجة النصوص العربية.
+
+■ ملخص السيرة الذاتية (CV Bullet Points):
+• صممت وطورت تطبيقاً مكتبياً شاملاً لإدارة حزم وأدوات سطر الأوامر عبر أنظمة Linux وmacOS وWindows (مع دعم مدمج لـ WSL).
+• دمجت طرفية PTY حقيقية وعالية الأداء باستخدام `node-pty` و`xterm.js` لدعم التفاعل الكامل مع البرامج النصية (الأسهم، القوائم التفاعلية، مفاتيح الإدخال، وأسئلة التثبيت).
+• بنيت نظام إدارة دورة حياة الأدوات (Lifecycle Management): أوامر منفصلة للتشغيل، التثبيت، قراءة الإصدار، مقارنة التحديثات، والإزالة مع فحص استباقي يمنع إعادة التثبيت غير الضروري.
+• ابتكرت ميزة "العرض العربي المقروء" (Readable Arabic Terminal)، وهي تقنية فريدة تتيح تشكيل وتصحيح اتجاه النصوص العربية في مخرجات الطرفية دون الإخلال بمدخلات الأوامر الأصلية.
+• طبقت بنية أمان وحماية صارمة في Electron: تفعيل `contextIsolation` و`sandbox`، تعطيل `nodeIntegration`، وحظر تمرير الأوامر العشوائية مع فرض نافذة تأكيد وموافقة صريحة قبل أي تنفيذ.
+• جهزت خطوط بناء ونشر سحابية متكاملة (CI/CD Matrix) تنتج 23 صيغة توزيع تشمل (AppImage, Flatpak, DEB, RPM, Arch Linux .pkg.tar.zst, Windows MSI/EXE, macOS DMG).
+
+■ الوصف التفصيلي للموقع (Full Portfolio Case Study):
+"رتّب لسطح المكتب" (Rattib Desktop) هو حل برمجي متقن يجمع بين قوة ومرونة سطر الأوامر وسهولة الواجهات الرسومية. يتيح التطبيق للمطورين والمستخدمين تنظيم أدواتهم البرمجية المفضلة في بطاقات منظمة، مع تحديد بيئة التشغيل المناسبة (Bash, Zsh, PowerShell, WSL) وأوامر التثبيت والتحديث. يحتوي التطبيق على طرفية وهمية (Pseudo-Terminal) كاملة تمنح المستخدم تحكماً حقيقياً بالأدوات التفاعلية، مدعومة بميزة استخراج ومقارنة الإصدارات لمنع تشغيل مثبتات الأدوات الموجودة مسبقاً. تميز المشروع بمعالجة استثنائية للغة العربية في سطر الأوامر عبر لوحة عرض بصرية تفكك تعقيدات اتجاه النص (BiDi) وتشكيل الحروف، مع الحفاظ التام على خصوصية المستخدم حيث تخزن كافة الإعدادات والبيانات محلياً على جهاز المستخدم دون أي تتبع سحابي.
+
+■ التقنيات المستخدمة (Tech Stack):
+• المنصة وبيئة العمل: Electron, Node.js (v24+)
+• اللغات وأطر الواجهة: TypeScript, React, Vite, Tailwind CSS / Custom Dark Theme
+• محرك الطرفية: node-pty, xterm.js, PTY IPC Channels
+• الأمان وهندسة النظام: Sandboxed Renderer, Context Isolation, Local CSP, Strict IPC
+• أنظمة التعبئة والتوزيع: Electron Builder, WiX Toolset (MSI), FPM (Linux), Arch pacman, Flatpak
+• ميزات مخصصة: Custom Arabic Text Shaping Engine (BiDi Terminal Renderer), Local Storage JSON
+
+■ الكلمات المفتاحية للوسوم (Portfolio Tags):
+#Electron #TypeScript #React #Vite #NodeJS #CLI #Terminal #xtermjs #DesktopApp #SystemsProgramming #Linux #Windows #macOS #CrossPlatform
+
+
+================================================================================
+--------------------------------------------------------------------------------
+[2] النسخة الإنجليزية (English Version)
+--------------------------------------------------------------------------------
+
+■ Project Title:
+Rattib Desktop · Modern Local CLI Tool Manager & Interactive Terminal
+
+■ Short Pitch (One-Liner / Card Pitch):
+A secure, cross-platform desktop manager for command-line tools built with Electron, React, and TypeScript, featuring a real interactive PTY terminal, proactive version tracking, and a specialized bidirectional Arabic terminal renderer.
+
+■ Resume / CV Bullet Points:
+• Engineered an extensible, cross-platform desktop application using Electron, React, Vite, and TypeScript to organize, execute, and maintain CLI tools across Linux, macOS, and Windows (including WSL).
+• Integrated a genuine interactive pseudo-terminal (PTY) leveraging `node-pty` and `xterm.js`, providing full keyboard navigation, cursor controls, arrow keys, and curses-like TUI support.
+• Built an intelligent lifecycle management engine with distinct actions for Launch, Install, Version Check, Update, and Uninstall, featuring automated presence verification to prevent redundant re-installations.
+• Invented a dedicated "Readable Arabic Output" engine, overcoming traditional terminal bidirectional (BiDi) shaping limitations without corrupting LTR byte execution.
+• Implemented robust Electron security architecture: enforced renderer sandboxing, context isolation, strict Content Security Policies (CSP), and explicit user confirmation dialogs prior to process execution.
+• Architected automated multi-target packaging workflows generating 23 production distribution formats (AppImage, Flatpak, DEB, RPM, Arch Linux .pkg.tar.zst, Windows MSI/EXE, and macOS universal DMG).
+• Maintained a zero-telemetry, privacy-first data layer persisting all tool definitions and execution states strictly locally.
+
+■ Detailed Description (Portfolio Website Case Study):
+Rattib Desktop was built to give developers and power users a centralized, visual command center for their command-line utilities without abstracting away terminal power. By pairing an intuitive graphical dashboard with a full-featured, embedded pseudo-terminal (PTY), users can run complex scripts, answer interactive setup prompts, and monitor software versions effortlessly. The application introduces platform-specific profiles, enabling granular shell configurations (e.g., PowerShell on Windows, Zsh on macOS, Bash or WSL on Linux). Notable architectural highlights include strict process isolation, preventing arbitrary command injection, and a groundbreaking Arabic text rendering panel that solves long-standing right-to-left layout issues in terminal outputs.
+
+■ Technical Stack:
+• Runtime & Frameworks: Electron, React, TypeScript, Vite, Node.js
+• Terminal & IPC Engine: node-pty, xterm.js, Secure Custom IPC Protocols
+• Security: Isolated Renderer, Context Isolation, Zero Node Integration in View, Local CSP
+• Packaging & DevOps: AppImage, Flatpak, Arch Linux (.pkg.tar.zst), DEB, RPM, Windows (WiX MSI & NSIS), macOS DMG
+• Localization & UX: Full Bi-directional (RTL/LTR) Arabic/English interface, Dark Mode, Custom Arabic Terminal Shaping
+
+■ Portfolio Tags:
+#Electron #React #TypeScript #NodeJS #Terminal #CLI #DeveloperTools #SystemsEngineering #DevOps #CrossPlatform #Linux #Windows #macOS
+================================================================================

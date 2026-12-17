@@ -1,0 +1,13 @@
+{
+  "sourceSha256": "1d447d2778a1093a5c64e9533ac91a0a7f78ce401519b5ce8f07fc93f78843e0",
+  "application": "GNS3 2.2.61 from unchanged /home/hossam/gns3-gui",
+  "kind": "actual-application-window",
+  "renderedNodeCount": 5,
+  "visibleSceneSamples": 257,
+  "width": 2400,
+  "height": 1800,
+  "deviceState": "stopped",
+  "configurationState": "applied-and-basic-verified",
+  "capturedAfterReopenTest": true,
+  "scope": "Actual GNS3 design after source-bound connectivity/reopen checks; stopped screenshot itself does not prove packet delivery."
+}

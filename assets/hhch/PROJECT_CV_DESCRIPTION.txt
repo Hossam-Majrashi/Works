@@ -1,0 +1,156 @@
+================================================================================
+hh-ch — Modern Memory Analysis & Reverse Engineering Tool
+نصوص جاهزة للسيرة الذاتية (CV) وموقع البورتفوليو الشخصي (Portfolio Website)
+================================================================================
+
+هذا الملف يحتوي على صياغات احترافية باللغتين العربية والإنجليزية، مقسمة لعدة أقسام
+تناسب مختلف الاستخدامات (سيرة ذاتية مختصرة، نقاط قوة تقنية، شرح مفصل لصفحة المشروع في الموقع،
+والتقنيات المستعملة). يمكنك نسخ ولصق الجزء الذي يناسبك مباشرة!
+
+--------------------------------------------------------------------------------
+فهرس المحتويات / TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. القسم الأول: باللغة العربية (Arabic Version)
+   - 1.1 نبذة مختصرة للـ CV (One-Liner & Short Summary)
+   - 1.2 نقاط القوة والإنجازات بصيغة السيرة الذاتية (CV Bullet Points)
+   - 1.3 وصف تفصيلي لموقع المعرض الشخصي (Portfolio Case Study)
+   - 1.4 الكلمات المفتاحية والتقنيات (Skills & Tech Stack)
+
+2. القسم الثاني: باللغة الإنجليزية (English Version)
+   - 2.1 Short CV Summary / Headline
+   - 2.2 Resume Impact Bullet Points (ATS-Friendly)
+   - 2.3 Detailed Portfolio Project Description / Case Study
+   - 2.4 Technologies & Keywords
+
+================================================================================
+1. القسم الأول: باللغة العربية (ARABIC)
+================================================================================
+
+--------------------------------------------------------------------------------
+1.1 نبذة سريعة ومختصرة للـ CV (Short Summary)
+--------------------------------------------------------------------------------
+أداة سطح مكتب احترافية ومتقدمة لتحليل وهندسة الذاكرة العشوائية (Memory Analysis & Reverse Engineering)،
+مبنية بهندسة برمجية متطورة تجمع بين واجهة Flutter Desktop عصرية ومحرك Rust فائق السرعة والأمان،
+مع دعم مدمج لبروتوكول الذكاء الاصطناعي (MCP Server) لإجراء تحليلات الذاكرة تلقائياً.
+
+--------------------------------------------------------------------------------
+1.2 نقاط الإنجاز التقني للـ CV (Bullet Points)
+[ضع هذه النقاط تحت اسم المشروع في سيرتك الذاتية لإبراز مهاراتك البرمجية العالية]:
+--------------------------------------------------------------------------------
+• تصميم وتطوير محرك أصلي (Native Engine) متعدد المنصات (Linux / Windows / macOS) بلغة Rust مكون من 11 مكتبة برمجية مستقلة (Modular Crates) للتعامل المباشر مع واجهات نواة النظام (Kernel APIs / Syscalls).
+• بناء واجهة مستخدم احترافية لسطح المكتب باستخدام Flutter و Riverpod، تدعم 10 لغات و 3 ثيمات بصرية، ومتصلة بالمحرك عبر جسر FFI متقدم (flutter_rust_bridge v2) يدعم البث اللحظي للبيانات وإلغاء العمليات غير المتزامنة.
+• تطوير خوارزميات فحص ذاكرة متوازية عالية الأداء (Multi-threaded Memory & Pattern Scanner)، وفاحص سلاسل المؤشرات (Multi-level Pointer Scanner) لكشف وحل المؤشرات الديناميكية المعقدة.
+• ابتكار نظام "إثبات العنوان" (Address Proof & Smart Re-Discovery) الذي لا يكتفي بإيجاد العنوان، بل يثبت صحته ويعيد استكشافه وتتبعه تلقائياً حتى بعد إعادة تشغيل العمليات أو تحديثها.
+• دمج خادم بروتوكول سياق النماذج (Model Context Protocol - MCP) مزود بـ 21 أداة مخصصة لتمكين نماذج الذكاء الاصطناعي (AI Agents) من فحص وتحليل ومعالجة ذاكرة العمليات بأمان ودقة.
+• دعم بيئة تشغيل برمجية للغة Lua مدمجة ومعزولة (Sandboxed Lua Engine) لكتابة سكربتات الأتمتة المخصصة، مع دعم استيراد مشاريع Cheat Engine (.ct).
+
+--------------------------------------------------------------------------------
+1.3 وصف تفصيلي لصفحة المشروع في موقعك (Portfolio Project Showcase)
+[مثالي لوضعه في صفحة تفاصيل المشروع أو في نافذة منبثقة Modal في موقعك]:
+--------------------------------------------------------------------------------
+عنوان المشروع:
+hh-ch — أداة سطح مكتب حديثة لتحليل الذاكرة والهندسة العكسية
+
+نظرة عامة على المشروع:
+مشروع hh-ch هو أداة متطورة صُممت لمنافسة أشهر أدوات تحليل الذاكرة التقليدية (مثل Cheat Engine و PINCE)، ولكن برؤية هندسية عصرية تجمع بين أقصى درجات الأداء والأمان (Memory Safety) وسهولة الاستخدام. تم بناء النظام بالكامل وفق بنية معمارية نظيفة متعددة الطبقات (Layered Architecture)، تفصل بدقة متناهية بين واجهة المستخدم، المنطق البرمجي، ومحركات أنظمة التشغيل المختلفة.
+
+أبرز ما يميز المشروع والابتكار الهندسي:
+بخلاف الأدوات التقليدية التي تكتفي بالبحث عن عنوان مجرد في الذاكرة قد يتغير في أي لحظة، يرتكز hh-ch على فلسفة متكاملة:
+(Find → Understand → Validate → Prove → Resolve → Restore → Explain)
+النظام لا يبحث عن العنوان فحسب، بل يثبت صحته، ويوثق كيفية الوصول إليه، ويخزن تلك المنهجية ضمن ملف المشروع؛ مما يتيح إعادة الوصول إليه بدقة لاحقاً حتى بعد إعادة تشغيل البرنامج أو تغير عناوين الذاكرة الديناميكية (ASLR).
+
+الميزات والقدرات التقنية الأساسية:
+1. محرك فحص الذاكرة الخارق (High-Performance Memory Scanner):
+   فحص متعدد المسارات (Multi-threaded) يدعم مختلف أنواع البيانات والبحث المتقدم (Exact, Changed, Range, Fuzzy) وفحص الأنماط والأنوية (AOB Signature Scanner).
+2. فاحص سلاسل المؤشرات (Pointer Scanner & Engine):
+   حل المؤشرات متعددة المستويات، وبناء خرائط الذاكرة وتتبع العناوين الثابتة (Base Addresses) والـ Offsets.
+3. متصفح ومحرر الذاكرة والـ Hex (Hex Viewer & Live Watch Table):
+   مراقبة حية وتعديل فوري للقيم في الذاكرة عبر قنوات تدفق غير متزامنة (Async Streams) فائقة السرعة.
+4. مصحح الأخطاء ومفكك الأكواد (Debugger & Disassembler):
+   دعم نقاط التوقف (Breakpoints)، فحص السجلات (Registers)، وتحديد العمليات والتعليمات التي تقرأ أو تكتب في عناوين معينة (Find what writes / accesses).
+5. محرك سكربتات Lua معزول (Sandboxed Lua Scripting):
+   محرر أكواد مدمج لتشغيل نصوص برمجية مخصصة لأتمتة عمليات القراءة والتعديل على الذاكرة دون المساس بأمان النظام.
+6. توافقية استيراد الملفات (Project System):
+   نظام حفظ مشاريع بصيغة خاصة (.hhch) مع دعم استيراد جداول الذاكرة الخاصة بـ Cheat Engine (.ct).
+7. تكامل الذكاء الاصطناعي (MCP Server Integration):
+   يحتوي على خادم Model Context Protocol مدمج يضم 21 أداة تسمح لمساعدي الذكاء الاصطناعي بتحليل الذاكرة، وفهم تراكيب البيانات المعقدة، وأتمتة خطوات الهندسة العكسية.
+
+التكامل مع أنظمة التشغيل (OS Internals & Native Backends):
+تم بناء واجهات حقيقية مخصصة لكل نظام تشغيل دون الاعتماد على برمجيات وسيطة، باستخدام نظام Traits صارم بلغة Rust:
+- نظام Linux: استخدام واجهات /proc و process_vm_readv / process_vm_writev و ptrace.
+- نظام Windows: استدعاء واجهات Win32 الأصلية (OpenProcess, ReadProcessMemory, VirtualQueryEx, Toolhelp32, وتفعيل SeDebugPrivilege).
+- نظام macOS: إدارة المنافذ والذاكرة عبر Mach APIs (task_for_pid, mach_vm_read, mach_vm_region, dyld image walk).
+
+--------------------------------------------------------------------------------
+1.4 التقنيات والمهارات البرمجية المستعرضة (Tech Stack & Skills)
+--------------------------------------------------------------------------------
+• اللغات البرمجية: Rust (2024 Edition), Dart, C/C++ FFI, Lua.
+• أطر العمل وإدارة الحالة: Flutter Desktop, Riverpod.
+• برمجة الأنظمة (Systems Programming): OS Internals, Syscalls, Virtual Memory Management, Pointers & Structures.
+• هندسة البرمجيات: Modular Monorepo Architecture, Foreign Function Interface (flutter_rust_bridge v2), Asynchronous Streams, Multi-threading.
+• الأمان والهندسة العكسية: Disassembly, Debugging, Signature Scanning, Memory Protection & Privilege Elevation.
+• تقنيات الذكاء الاصطناعي: Model Context Protocol (MCP), LLM Tooling.
+
+
+================================================================================
+2. القسم الثاني: باللغة الإنجليزية (ENGLISH)
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1 Short CV Summary / Headline
+--------------------------------------------------------------------------------
+hh-ch — Modern Cross-Platform Memory Analysis & Reverse Engineering Tool
+A high-performance systems engineering application combining a sleek Flutter Desktop UI with a modular Rust native engine, featuring cross-platform virtual memory manipulation, pointer scanning, disassembly, and a 21-tool Model Context Protocol (MCP) AI server.
+
+--------------------------------------------------------------------------------
+2.2 Resume Impact Bullet Points (ATS-Friendly)
+--------------------------------------------------------------------------------
+• Architected and developed a high-performance cross-platform memory analysis tool in Rust and Flutter, structured across 11 modular crates and adhering to strict Clean Architecture principles.
+• Implemented low-level native OS backends utilizing kernel APIs: Linux (process_vm_readv, /proc), Windows (Win32 APIs, VirtualQueryEx, SeDebugPrivilege), and macOS (Mach VM APIs, task_for_pid).
+• Built a low-latency, zero-copy FFI bridge via flutter_rust_bridge v2, delivering real-time memory streaming, background scan cancellation, and responsive UI performance.
+• Developed multi-threaded memory scanning engines, including byte-pattern (AOB) signature scanners and deep multi-level pointer chain resolvers.
+• Engineered a proprietary "Address Proof & Smart Re-Discovery" engine that mathematically validates and auto-relocates target memory addresses across process restarts and ASLR shifts.
+• Integrated an embedded sandboxed Lua execution environment and built a native Model Context Protocol (MCP) server with 21 specialized tools, enabling autonomous AI agents to inspect, analyze, and script memory operations.
+• Designed a full-featured desktop interface with Flutter and Riverpod featuring live Hex viewer, watch tables, disassembler, Cheat Engine (.ct) table import, and multi-language support (10 locales, RTL/LTR).
+
+--------------------------------------------------------------------------------
+2.3 Detailed Portfolio Project Showcase (For Portfolio Website)
+--------------------------------------------------------------------------------
+Project Name: hh-ch — Modern Memory Analysis Tool
+Role: Lead Systems & Desktop Software Engineer
+Tech Stack: Rust (Systems/Kernel APIs), Flutter Desktop, Dart, Riverpod, flutter_rust_bridge (FFI), Lua, MCP (Model Context Protocol).
+
+Project Overview:
+hh-ch is a next-generation desktop memory analysis and reverse engineering suite designed as a modern, memory-safe, and visually refined alternative to traditional tools like Cheat Engine and PINCE. Built from scratch with an emphasis on code cleanliness, concurrency, and cross-platform fidelity, it bridges low-level systems programming with a contemporary user experience.
+
+Key Innovation: Address Proof & Smart Re-Discovery:
+Traditional memory scanners locate raw memory addresses that quickly become obsolete when dynamic memory changes or the application restarts. hh-ch introduces an address lifecycle model:
+[Find → Understand → Validate → Prove → Resolve → Restore → Explain]
+The engine not only finds target addresses, but generates reproducible proofs (combining pointer chains, AOB patterns, and base offsets), saves them within project files, and reliably re-resolves them in subsequent sessions.
+
+Core Architectural Highlights:
+1. Modular Rust Engine:
+   Partitioned into 11 specialized workspace crates (hhch_core, hhch_memory_engine, hhch_scanner, hhch_pointer_engine, hhch_pattern_engine, hhch_debugger, hhch_assembly, hhch_lua_engine, hhch_mcp, etc.), enforcing separation of concerns and testability.
+2. Cross-Platform Native OS Backends:
+   Leverages platform-agnostic Rust trait abstractions with zero conditional compilation leaks into business logic:
+   - Linux: /proc/PID/maps parsing, process_vm_readv/writev, and ptrace debugging.
+   - Windows: OpenProcess handle management, VirtualQueryEx memory enumeration, Toolhelp32 snapshotting, and privilege escalation.
+   - macOS: Mach task ports (task_for_pid), mach_vm_read/write, mach_vm_region, and dyld image inspection.
+3. Responsive Desktop UI:
+   Crafted in Flutter Desktop with Riverpod state management, featuring Dark, Light, and OLED themes, internationalization across 10 languages (including RTL Arabic), and a responsive layout with Hex viewers and disassembly panels.
+4. High-Performance FFI Bridge:
+   Employs flutter_rust_bridge v2 to stream live memory updates to the UI at high refresh rates without blocking the rendering thread, paired with cancellation tokens for instant scan terminations.
+5. AI-Assisted Memory Reverse Engineering (MCP):
+   Implements a native Model Context Protocol (MCP) server exposing 21 dedicated tools, allowing modern AI assistants to seamlessly read/write memory, perform pointer scans, disassemble opcodes, and assist engineers with complex debugging workflows.
+6. Extensibility & Interoperability:
+   Includes an embedded Lua scripting engine with sandboxed execution, an in-app code editor, and full backward compatibility for importing Cheat Engine (.ct) tables.
+
+--------------------------------------------------------------------------------
+2.4 Technical Skills & Keywords (For ATS & SEO)
+--------------------------------------------------------------------------------
+• Core Languages: Rust (Systems Programming, Concurrency, Traits, Memory Safety), Dart, C/C++ FFI, Lua.
+• Frameworks & Tools: Flutter Desktop, Riverpod, flutter_rust_bridge, Cargo Workspaces, Git, CMake.
+• Systems & Low-Level Concepts: Virtual Memory, Process Internals, Pointer Arithmetic, ASLR, Syscalls, Mach Ports, Win32 API, Ptrace, Assembly / Disassembly.
+• Architecture & Design: Clean Architecture, Modular Monorepo, Event-Driven Architecture, Asynchronous Programming, Cross-Platform Development.
+• AI & Tooling: Model Context Protocol (MCP), LLM Automation, Tool Calling Interfaces.
+================================================================================

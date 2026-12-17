@@ -1,0 +1,23 @@
+DHCP-Server ether1 <-> SW1 ether25 | LAN gateway 192.168.1.1/24
+SW1 ether1 <-> Server1 eth0 | Static server (.10)
+SW1 ether2 <-> PC1 eth0 | DHCP client
+SW1 ether3 <-> PC2 eth0 | DHCP client
+SW1 ether4 <-> PC3 eth0 | DHCP client
+SW1 ether5 <-> PC4 eth0 | DHCP client
+SW1 ether6 <-> PC5 eth0 | DHCP client
+SW1 ether7 <-> PC6 eth0 | DHCP client
+SW1 ether8 <-> PC7 eth0 | DHCP client
+SW1 ether9 <-> PC8 eth0 | DHCP client
+SW1 ether10 <-> PC9 eth0 | DHCP client
+SW1 ether11 <-> PC10 eth0 | DHCP client
+SW1 ether12 <-> PC11 eth0 | DHCP client
+SW1 ether13 <-> PC12 eth0 | DHCP client
+SW1 ether14 <-> PC13 eth0 | DHCP client
+SW1 ether15 <-> PC14 eth0 | DHCP client
+SW1 ether16 <-> PC15 eth0 | DHCP client
+SW1 ether17 <-> PC16 eth0 | DHCP client
+SW1 ether18 <-> PC17 eth0 | DHCP client
+SW1 ether19 <-> PC18 eth0 | DHCP client
+SW1 ether20 <-> PC19 eth0 | DHCP client
+SW1 ether21 <-> PC20 eth0 | DHCP client
+SW1 ether22 <-> PC21 eth0 | DHCP client

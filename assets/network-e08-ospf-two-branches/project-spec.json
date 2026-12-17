@@ -1,0 +1,8 @@
+{
+  "id": "e08-ospf-two-branches",
+  "platform": "gns3",
+  "labType": "pt-gns3",
+  "count": 20,
+  "linux": [],
+  "sourceSha256": "1ca94e591a9c60db5cb06326d689cbc4bb947c2fd94435451ab6d59a6b4c48a1"
+}

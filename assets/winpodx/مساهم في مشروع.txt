@@ -1,0 +1,4 @@
+مساهم في مشروع winpodx
+https://github.com/kernalix7/winpodx/releases#release-v0.12.0
+
+@Hossam-Majrashi: the Arch Linux release-package request (#869).

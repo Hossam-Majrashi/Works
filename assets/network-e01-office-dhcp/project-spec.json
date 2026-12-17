@@ -1,0 +1,8 @@
+{
+  "id": "e01-office-dhcp",
+  "platform": "gns3",
+  "labType": "pt-gns3",
+  "count": 9,
+  "linux": [],
+  "sourceSha256": "d78b32008997ed2e93ba66858ff5cc0b53fc54ec9f12f431fef3068bdcfbce38"
+}

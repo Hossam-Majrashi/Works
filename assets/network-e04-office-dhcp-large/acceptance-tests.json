@@ -1,0 +1,12 @@
+[
+  {
+    "task": "التحقق من تأجير 21 عنوانًا على DHCP-Server",
+    "command": "/ip dhcp-server lease print without-paging",
+    "expected": "ظهور 21 lease نشطة ضمن 192.168.1.11–192.168.1.254."
+  },
+  {
+    "task": "اتصال الحواسيب بالبوابة والخادم",
+    "command": "show ip\nping 192.168.1.10 -c 3\nping 192.168.1.1 -c 3",
+    "expected": "عدم ظهور 169.254.x.x ونجاح Ping إلى Server1 والبوابة."
+  }
+]

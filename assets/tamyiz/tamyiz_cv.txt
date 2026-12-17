@@ -1,0 +1,104 @@
+================================================================================
+تمييز (tamyiz) — ملف تعريفي جاهز لموقع السيرة الذاتية (CV / Portfolio)
+================================================================================
+
+الاسم: تمييز (tamyiz)
+التصنيف: تطبيق وسائط وملفات متعدد المنصات (Cross-Platform Local Media & File Studio)
+الإصدار: 1.0.0
+الرخصة: MIT License
+مستودع المشروع: https://github.com/Hossam-Majrashi/tamyiz
+المطور: حسام حسن مجرشي (Hossam Hassan Majrashi)
+الموقع: https://hossam-majrashi.github.io/Works/
+
+--------------------------------------------------------------------------------
+1. نبذة مختصرة (مناسبة لبطاقة المشروع / Hero Card)
+--------------------------------------------------------------------------------
+
+[بالعربية]
+تمييز (tamyiz) هو استوديو وسائط وملفات محلي بالكامل (Privacy-First) ومتعدد المنصات، يجمع 6 أدوات احترافية في واجهة واحدة: مقارنة جودة الفيديو تقنياً وبصرياً، التشغيل المتزامن لفيديوهين، استخراج شبكة اللقطات، محرر الأغلفة والبيانات الوصفية بدون إعادة ترميز، البحث الشامل الداعم لتوحيد النص العربي، وكاشف الملفات المتكررة ببصمة SHA-256 — وذلك باستخدام Flutter وRiverpod مع محرك معالجة عالي الأداء مبني بلغة Rust وFFmpeg على سطح المكتب والهاتف، وffmpeg.wasm داخل Web Worker على الويب.
+
+[In English]
+tamyiz is a privacy-first, cross-platform local media and file studio uniting six power tools in a single workspace: technical & visual Video Quality Comparison, Dual Sync Video Player, Laqtat Frame Grid Extractor, lossless Cover & Metadata Editor, Arabic-normalized Deep Search, and SHA-256 Duplicate Finder. Built with Flutter and Riverpod, it is powered by a shared Rust + FFmpeg (LGPL) native engine on desktop and mobile, and ffmpeg.wasm inside a Web Worker on the web—with zero cloud uploads.
+
+--------------------------------------------------------------------------------
+2. الوصف التفصيلي للمشروع (لصفحة تفاصيل المشروع)
+--------------------------------------------------------------------------------
+
+[بالعربية]
+جاء مشروع "تمييز" ليحل مشكلة الاعتماد على مواقع رفع الملفات أو الأدوات المتفرقة عند التعامل مع ملفات الفيديو والصوت والملفات المحلية. يعمل التطبيق محلياً بنسبة 100% عبر منتقي ملفات النظام (System File Pickers) دون الحاجة لأذونات تخزين شاملة أو رفع أي بيانات إلى الإنترنت، مع تنفيذ العمليات الثقيلة في الخلفية (Background Threads / Web Workers) ودعم متابعة نسبة التقدم وإلغاء المهام في أي وقت.
+
+يضم التطبيق 6 أدوات رئيسية:
+1) مقارنة الجودة (Video Quality Compare):
+   تحليل فيديوهين في اللحظات الزمنية نفسها وقياس الحدة (Laplacian Sharpness)، والتكتل الضغطي (8x8 Compression Blocking)، والدقة الفعلية وكشف الترقية الوهمية (Upscaling)، ومعدل البت والترميز ومعدل الإطارات (FPS). يقدم التطبيق حكماً نهائياً مع نسبة الثقة وأهم 3 أسباب رقمية، بالإضافة إلى معاينة بصرية بـ 4 أوضاع (جنباً لجنب، سلايدر تفاعلي، تبديل A/B، وخريطة الفرق Diff Heatmap) مع تكبير وتحريك متزامنين وعرض بكسلات حقيقية فوق 2x.
+
+2) المشغل المزدوج المتزامن (Dual Sync Player):
+   تشغيل فيديوهين في شاشة مقسومة (50/50) عبر جلسات فك ترميز مزدوجة في محرك Rust/FFmpeg، مع عرض اسم كل ملف، وشريط تمرير موحد يتحكم في الفيديوهين معاً، ودعم اختصار Spacebar للتشغيل والإيقاف المتزامن.
+
+3) لقطات (Laqtat — Contact Sheet):
+   استخراج 4 أو 8 أو 16 لقطة متباعدة بانتظام من الفيديو مع الطوابع الزمنية، وإمكانية إعادة التوليد (R) بإزاحة زمنية ذكية، واختيار جودة المعاينة، ثم تصدير الشبكة كصورة واحدة بصيغة PNG أو JPG.
+
+4) محرر الأغلفة والبيانات الوصفية (Cover Editor):
+   استعراض صورة الغلاف (وضع احتواء كامل / ملء الإطار)، استبدالها أو تنزيلها أو حذفها، وتعديل وسوم Title وArtist وAlbum وحفظ التعديلات بدون إعادة ترميز (Zero Re-encoding) لصيغ MP3 وM4A وFLAC وMP4 وMKV، مع ميزة التقاط إطار مباشر من الفيديو وتعيينه كغلاف.
+
+5) البحث الشامل (Deep Search):
+   فحص المجلدات بشكل متكرر والبحث في أسماء المجلدات وأسماء الملفات ومحتوى الملفات النصية، مع تطبيع ذكي للنص العربي (توحيد أ/إ/آ/ٱ إلى ا، وة إلى ه، وى إلى ي، وتجاهل التشكيل والتطويل)، وعرض مقتطفات المطابقة مع رقم السطر، وتصنيف النتائج، وفتح المجلد المحتوي بالنقر المزدوج.
+
+6) كاشف التكرارات (Duplicates Finder):
+   فحص المجلدات لاكتشاف الفيديوهات والصور والملفات المتطابقة عبر خط أنابيب من 3 مراحل (تجميع حسب الحجم -> بصمة SHA-256 جزئية للأطراف -> بصمة SHA-256 كاملة)، مع حساب المساحة المهدرة بدقة، والتصفية حسب النوع، وفتح موقع الملف، وحذف النسخ المكررة بأمان بعد التأكيد.
+
+[In English]
+tamyiz was engineered to eliminate the need for uploading sensitive media to online tools or juggling fragmented utilities. Every workflow executes 100% locally via system file pickers with zero storage permissions and zero external uploads. Heavy media and file-system workloads run asynchronously off the UI thread with live progress streaming and cancellation support.
+
+Core Tools:
+1) Video Quality Compare: Samples aligned timestamps across two videos to measure luma sharpness (Laplacian), 8x8 compression blockiness, effective resolution vs. fake upscaling, bitrate, codec, and FPS. Outputs a weighted verdict with confidence level, top 3 numeric reasons, and a 4-mode visual inspector (Side-by-Side, Wipe Slider, A/B Toggle, Diff Heatmap) featuring synced zoom/pan and crisp nearest-neighbor pixel rendering above 2x.
+2) Dual Sync Player: Side-by-side 50/50 split playback backed by dual FFmpeg decoding decks in Rust, featuring filename headers, a unified scrub/seek timeline, and synchronized Spacebar play/pause.
+3) Laqtat (Contact Sheet): Extracts 4, 8, or 16 evenly spaced timestamped frames with deterministic jittered regeneration (R), selectable quality, and single-image PNG/JPG export.
+4) Cover & Metadata Editor: Inspects, replaces, downloads, or removes cover art (Contain/Fill preview), edits Title/Artist/Album tags, and saves changes without re-encoding for MP3, M4A, FLAC, MP4, and MKV—including direct video frame capture as cover art.
+5) Deep Search: Recursively searches folder names, file names, and file contents with smart Arabic text normalization (folding Alef variants, Taa Marbuta, Alef Maqsura, and stripping diacritics/tatweel), category filtering, line-numbered snippets, and double-click to reveal in folder.
+6) Duplicates Finder: Detects exact duplicate videos, images, and files using a 3-stage pipeline (file-size grouping -> partial edge-byte SHA-256 -> full-file SHA-256), reports total wasted space, and supports category filtering and confirmed cleanup.
+
+--------------------------------------------------------------------------------
+3. الجوانب الهندسية والتقنية البارزة (Engineering Highlights)
+--------------------------------------------------------------------------------
+
+- بنية هجينة موحدة (Unified Cross-Platform Engine):
+  تصميم واجهة تجريدية موحدة (MediaEngine) تفصل منطق الواجهة في Flutter عن طبقة التنفيذ:
+  * على سطح المكتب والهاتف: استدعاء مباشر لمكتبة Rust عبر flutter_rust_bridge مع طبقة ربط بلغة C (FFmpeg C Shim) تتعامل مع libavformat وlibavcodec وlibswscale بدون الحاجة لتثبيت FFmpeg خارجياً أو تشغيل عمليات فرعية بطيئة.
+  * على الويب: تشغيل ffmpeg.wasm داخل Web Worker مستقل لضمان عدم تجميد واجهة المتصفح.
+- كفاءة الأداء والذاكرة:
+  * استخدام خط أنابيب متعدد المراحل لكشف التكرارات (Size -> Partial SHA-256 -> Full SHA-256) لتجنب قراءة الملفات الكبيرة غير المتطابقة بالكامل.
+  * دعم إلغاء المهام النشطة (Cancellation Tokens) وبث التقدم الفوري (StreamSink) من Rust إلى واجهة Flutter.
+- دعم اللغة العربية وتجربة المستخدم:
+  * واجهة ثنائية اللغة (عربي RTL / إنجليزي LTR) مع وضع داكن موحد وخط IBM Plex Sans Arabic.
+  * خوارزمية تطبيع نصي مخصصة للبحث العربي الدقيق دون التقيد بالهمزات أو التشكيل.
+- التغليف والتوزيع متعدد المنصات:
+  * بناء حزم لينكس متعددة تلقائياً عبر سكربت مخصص: tar.gz و.deb و.rpm و.pkg.tar.zst (Arch Linux PKGBUILD) و.AppImage.
+  * دعم بناء Android لجميع المعماريات (arm64-v8a, armeabi-v7a, x86, x86_64) مع محاذاة صفحات ELF بحجم 16KB.
+
+--------------------------------------------------------------------------------
+4. التقنيات والأدوات المستخدمة (Tech Stack)
+--------------------------------------------------------------------------------
+
+- Frontend & State Management: Flutter, Dart, Riverpod (flutter_riverpod), Material UI, Cupertino UI
+- Native Core Engine: Rust, flutter_rust_bridge, C (FFmpeg C Shim), FFmpeg (LGPL)
+- Web Engine: WebAssembly (ffmpeg.wasm), Web Workers (JavaScript)
+- Algorithms & Metrics: Laplacian Sharpness, 8x8 Blockiness Detection, Upscaling Estimation, Diff Heatmap Generation, SHA-256 Hashing, Arabic Unicode Normalization
+- Platforms & Packaging: Linux (.deb, .rpm, .pkg.tar.zst, .AppImage, .tar.gz), Android (16KB page-aligned), Web, Windows, macOS, iOS
+
+--------------------------------------------------------------------------------
+5. نقاط مختصرة جاهزة للسيرة الذاتية (CV / Resume Bullet Points)
+--------------------------------------------------------------------------------
+
+[بالعربية]
+- طورت تطبيق "تمييز (tamyiz)"؛ استوديو وسائط وملفات محلي متعدد المنصات (Linux, Android, Web, Windows, macOS, iOS) بواجهات Flutter وRiverpod ثنائية اللغة (RTL/LTR).
+- بنيت محرك معالجة عالي الأداء بلغة Rust ومكتبات FFmpeg عبر flutter_rust_bridge وطبقة C Shim، مع بديل ffmpeg.wasm يعمل داخل Web Worker لنسخة الويب.
+- نفذت خوارزميات تحليل جودة الفيديو (حدة Laplacian، التكتل 8x8، كشف الترقية الوهمية، وخرائط الفرق Heatmap) بالإضافة لمشغل مزدوج متزامن ومحرر أغلفة وبيانات وصفية بدون إعادة ترميز.
+- طورت أداة بحث شامل تدعم توحيد الحروف العربية وتجاهل التشكيل، وكاشف تكرارات يعتمد على مقارنة الحجم وبصمة SHA-256 متعددة المراحل لحساب المساحة المهدرة وتنظيفها.
+- أعددت مسارات بناء وتوزيع متكاملة تشمل حزم لينكس (deb, rpm, AppImage, Arch pkg.tar.zst) وبناء FFmpeg لأندرويد بمحاذاة صفحات 16KB.
+
+[In English]
+- Engineered tamyiz, a privacy-first, cross-platform local media & file studio (Linux, Android, Web, Windows, macOS, iOS) using Flutter and Riverpod with full AR (RTL) / EN (LTR) localization.
+- Built a native processing engine in Rust bridged via flutter_rust_bridge and a custom C shim over FFmpeg (LGPL), paired with an ffmpeg.wasm Web Worker backend for browser execution.
+- Implemented video quality metrics (Laplacian sharpness, 8x8 blocking, effective resolution/upscale detection, diff heatmaps), a synchronized dual-deck video player, and lossless cover/metadata editing.
+- Developed an Arabic-normalized recursive Deep Search engine and a 3-stage SHA-256 Duplicate Finder with streaming progress and job cancellation.
+- Automated multi-format Linux packaging (.deb, .rpm, .AppImage, Arch .pkg.tar.zst) and 16KB page-aligned Android FFmpeg builds.

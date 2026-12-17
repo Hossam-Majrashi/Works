@@ -1,0 +1,4 @@
+SW1 ether1 <-> PC1 eth0 | Access VLAN 10
+SW1 ether2 <-> PC2 eth0 | Access VLAN 10
+SW1 ether3 <-> PC4 eth0 | Access VLAN 20
+SW1 ether4 <-> PC3 eth0 | Access VLAN 20

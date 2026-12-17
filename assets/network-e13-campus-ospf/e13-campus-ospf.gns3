@@ -1,0 +1,600 @@
+{
+  "project_id": "411ff092-3a3d-5a60-86a8-4da53d23de9d",
+  "name": "e13-campus-ospf-gns3-v2",
+  "type": "topology",
+  "revision": 9,
+  "version": "2.2.61",
+  "auto_start": false,
+  "auto_close": true,
+  "auto_open": false,
+  "scene_width": 2200,
+  "scene_height": 1800,
+  "zoom": 80,
+  "show_interface_labels": true,
+  "topology": {
+    "nodes": [
+      {
+        "node_id": "6d039961-a375-593e-b871-9eabece49d6b",
+        "name": "R1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -180,
+        "y": -160,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "R1",
+          "x": -40,
+          "y": -34,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:13:00:01:00:00",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply the matching RSC once through Console; no Cisco IOS syntax."
+        }
+      },
+      {
+        "node_id": "96f9981b-0aaf-5335-a52a-4b13899347e0",
+        "name": "R2",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 180,
+        "y": -160,
+        "z": 1,
+        "symbol": ":/symbols/router.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "R2",
+          "x": -40,
+          "y": -34,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 2,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:13:00:02:00:00",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply the matching RSC once through Console; no Cisco IOS syntax."
+        }
+      },
+      {
+        "node_id": "10b8ba3e-8a1d-5f68-acb5-902e999ab90b",
+        "name": "S1",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -320,
+        "y": 90,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "S1",
+          "x": -40,
+          "y": -34,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 26,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:13:00:03:00:00",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply the matching RSC once through Console; no Cisco IOS syntax."
+        }
+      },
+      {
+        "node_id": "227af7d7-d025-56f4-a9e4-44c2cd371e7c",
+        "name": "S2",
+        "node_type": "qemu",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 320,
+        "y": 90,
+        "z": 1,
+        "symbol": ":/symbols/ethernet_switch.svg",
+        "port_name_format": "ether{port1}",
+        "label": {
+          "text": "S2",
+          "x": -40,
+          "y": -34,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "qemu_path": "qemu-system-x86_64",
+          "hda_disk_image": "chr-7.20.4.img",
+          "hda_disk_interface": "virtio",
+          "ram": 256,
+          "cpus": 1,
+          "adapters": 26,
+          "adapter_type": "virtio-net-pci",
+          "platform": "x86_64",
+          "linked_clone": true,
+          "boot_priority": "c",
+          "options": "",
+          "process_priority": "normal",
+          "mac_address": "02:13:00:04:00:00",
+          "on_close": "power_off",
+          "usage": "Fresh CHR / RouterOS 7.20.4. Apply the matching RSC once through Console; no Cisco IOS syntax."
+        }
+      },
+      {
+        "node_id": "6b010088-4108-5da0-8b78-08ae30cd2743",
+        "name": "PC1",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -690,
+        "y": -30,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC1\n192.168.10.10/24",
+          "x": -40,
+          "y": -62,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC1\nip 192.168.10.10/24 192.168.10.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "07b8f9b0-3ab0-56de-8807-e3f0db752baf",
+        "name": "PC2",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -650,
+        "y": -260,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC2\n192.168.10.20/24",
+          "x": -40,
+          "y": -62,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC2\nip 192.168.10.20/24 192.168.10.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "093c0bb7-a21a-5733-a6cd-e02d84cfcff0",
+        "name": "PC3",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -690,
+        "y": 350,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC3\n192.168.20.10/24",
+          "x": -40,
+          "y": -62,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC3\nip 192.168.20.10/24 192.168.20.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "54518e66-0445-555c-939e-658cf830b73d",
+        "name": "PC4",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": -570,
+        "y": 540,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC4\n192.168.20.20/24",
+          "x": -40,
+          "y": -62,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC4\nip 192.168.20.20/24 192.168.20.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "73023c2d-9e47-572d-bf77-918d991ce76c",
+        "name": "PC5",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 650,
+        "y": -30,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC5\n192.168.30.28/27",
+          "x": -40,
+          "y": -62,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC5\nip 192.168.30.28/27 192.168.30.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "3ee914bc-5f72-556e-9e52-2b9d84785441",
+        "name": "PC6",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 640,
+        "y": -260,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC6\n192.168.30.29/27",
+          "x": -40,
+          "y": -62,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC6\nip 192.168.30.29/27 192.168.30.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "8bed4329-cae2-5f4b-a1cc-6c9eef49856a",
+        "name": "PC7",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 680,
+        "y": 350,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC7\n192.168.40.30/26",
+          "x": -40,
+          "y": -62,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC7\nip 192.168.40.30/26 192.168.40.1\nsave\n"
+        }
+      },
+      {
+        "node_id": "be2314bc-b862-505a-8738-9a4d050a8c90",
+        "name": "PC8",
+        "node_type": "vpcs",
+        "compute_id": "local",
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "x": 600,
+        "y": 540,
+        "z": 1,
+        "symbol": ":/symbols/vpcs_guest.svg",
+        "port_name_format": "eth{port0}",
+        "label": {
+          "text": "PC8\n192.168.40.33/26",
+          "x": -40,
+          "y": -62,
+          "rotation": 0,
+          "style": "font-family: TypeWriter;font-size: 16.0;font-weight: bold;fill: #17233d;fill-opacity: 1.0;"
+        },
+        "properties": {
+          "startup_script": "set pcname PC8\nip 192.168.40.33/26 192.168.40.1\nsave\n"
+        }
+      }
+    ],
+    "links": [
+      {
+        "link_id": "ebcd5dc8-b941-549c-9e03-50ddb74d902d",
+        "nodes": [
+          {
+            "node_id": "6d039961-a375-593e-b871-9eabece49d6b",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "96f9981b-0aaf-5335-a52a-4b13899347e0",
+            "adapter_number": 1,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "bfa73b5b-0ae7-5ed7-b1fb-43d580c014e6",
+        "nodes": [
+          {
+            "node_id": "6d039961-a375-593e-b871-9eabece49d6b",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "10b8ba3e-8a1d-5f68-acb5-902e999ab90b",
+            "adapter_number": 24,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "470c7489-3d21-5a02-a470-b656d8c60a43",
+        "nodes": [
+          {
+            "node_id": "96f9981b-0aaf-5335-a52a-4b13899347e0",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "227af7d7-d025-56f4-a9e4-44c2cd371e7c",
+            "adapter_number": 24,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "c7651ac1-9a7a-5941-80d0-a7704d8b7805",
+        "nodes": [
+          {
+            "node_id": "10b8ba3e-8a1d-5f68-acb5-902e999ab90b",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "6b010088-4108-5da0-8b78-08ae30cd2743",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "a3cdf6e7-29c8-51ba-a2b3-4a4719b890ba",
+        "nodes": [
+          {
+            "node_id": "10b8ba3e-8a1d-5f68-acb5-902e999ab90b",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "07b8f9b0-3ab0-56de-8807-e3f0db752baf",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "3bf34675-506e-54ed-9ffe-628e9f7928d2",
+        "nodes": [
+          {
+            "node_id": "10b8ba3e-8a1d-5f68-acb5-902e999ab90b",
+            "adapter_number": 22,
+            "port_number": 0
+          },
+          {
+            "node_id": "093c0bb7-a21a-5733-a6cd-e02d84cfcff0",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "5d1cbe14-3e56-5022-9174-5f45cd3e848d",
+        "nodes": [
+          {
+            "node_id": "10b8ba3e-8a1d-5f68-acb5-902e999ab90b",
+            "adapter_number": 23,
+            "port_number": 0
+          },
+          {
+            "node_id": "54518e66-0445-555c-939e-658cf830b73d",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "f2314ccb-ae73-5671-81f8-79fb6d029581",
+        "nodes": [
+          {
+            "node_id": "227af7d7-d025-56f4-a9e4-44c2cd371e7c",
+            "adapter_number": 4,
+            "port_number": 0
+          },
+          {
+            "node_id": "73023c2d-9e47-572d-bf77-918d991ce76c",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "4c0d1b46-c701-5650-ad4c-f6ae1fce4feb",
+        "nodes": [
+          {
+            "node_id": "227af7d7-d025-56f4-a9e4-44c2cd371e7c",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "3ee914bc-5f72-556e-9e52-2b9d84785441",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "4a7f4ecf-d3fd-5f8b-8f22-062a983df6b1",
+        "nodes": [
+          {
+            "node_id": "227af7d7-d025-56f4-a9e4-44c2cd371e7c",
+            "adapter_number": 22,
+            "port_number": 0
+          },
+          {
+            "node_id": "8bed4329-cae2-5f4b-a1cc-6c9eef49856a",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "7a5a2cdd-098a-54b1-a007-8410a2ec6d7b",
+        "nodes": [
+          {
+            "node_id": "227af7d7-d025-56f4-a9e4-44c2cd371e7c",
+            "adapter_number": 23,
+            "port_number": 0
+          },
+          {
+            "node_id": "be2314bc-b862-505a-8738-9a4d050a8c90",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      }
+    ],
+    "drawings": [
+      {
+        "drawing_id": "a65a31d1-e921-59c9-93d2-9f343b4aeb23",
+        "x": -830,
+        "y": -390,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"470\" height=\"450\"><ellipse cx=\"235\" cy=\"225\" rx=\"230\" ry=\"218\" fill=\"#dceaff\" stroke=\"#879cb5\" stroke-width=\"2\"/><text x=\"235\" y=\"43\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#16263e\">CCNA | VLAN 10</text><text x=\"235\" y=\"70\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#16263e\">192.168.10.0/24 | GW 192.168.10.1</text></svg>"
+      },
+      {
+        "drawing_id": "d72e63ff-33e0-5251-a6bd-c5a64e0194cc",
+        "x": -830,
+        "y": 250,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"470\" height=\"450\"><ellipse cx=\"235\" cy=\"225\" rx=\"230\" ry=\"218\" fill=\"#d1fae5\" stroke=\"#879cb5\" stroke-width=\"2\"/><text x=\"235\" y=\"43\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#16263e\">HR | VLAN 20</text><text x=\"235\" y=\"70\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#16263e\">192.168.20.0/24 | GW 192.168.20.1</text></svg>"
+      },
+      {
+        "drawing_id": "c9cafae6-dc81-5305-ab98-48b478e81165",
+        "x": 410,
+        "y": -390,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"470\" height=\"450\"><ellipse cx=\"235\" cy=\"225\" rx=\"230\" ry=\"218\" fill=\"#dceaff\" stroke=\"#879cb5\" stroke-width=\"2\"/><text x=\"235\" y=\"43\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#16263e\">CCNA | VLAN 30</text><text x=\"235\" y=\"70\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#16263e\">192.168.30.0/27 | GW 192.168.30.1</text></svg>"
+      },
+      {
+        "drawing_id": "c132451a-aa38-54f6-9cf1-1785a6877cfb",
+        "x": 410,
+        "y": 250,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"470\" height=\"450\"><ellipse cx=\"235\" cy=\"225\" rx=\"230\" ry=\"218\" fill=\"#d1fae5\" stroke=\"#879cb5\" stroke-width=\"2\"/><text x=\"235\" y=\"43\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#16263e\">HR | VLAN 40</text><text x=\"235\" y=\"70\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#16263e\">192.168.40.0/26 | GW 192.168.40.1</text></svg>"
+      },
+      {
+        "drawing_id": "48390eef-febe-5b79-87e2-34ee8834cbdc",
+        "x": -840,
+        "y": -530,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1730\" height=\"90\"><text x=\"865\" y=\"35\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"28\" font-weight=\"bold\" fill=\"#17233d\">13 | Two Buildings | VLANs + OSPF Area 0</text><text x=\"865\" y=\"68\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#334155\">GNS3 | 4 MikroTik CHR + 8 VPCS | isolated IPv4 lab</text></svg>"
+      },
+      {
+        "drawing_id": "00b746a7-cefb-5c93-88bb-a4a27c4da337",
+        "x": -150,
+        "y": -265,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"350\" height=\"70\"><text x=\"175\" y=\"25\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"19\" fill=\"#16263e\">192.168.50.0/24</text><text x=\"175\" y=\"52\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#16263e\">R1 .1 / R2 .2 | routed, not trunk</text></svg>"
+      },
+      {
+        "drawing_id": "9fa52796-4d02-59a3-9b63-0139af7c7353",
+        "x": -460,
+        "y": -10,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"60\"><text x=\"110\" y=\"25\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#16263e\">802.1Q trunk</text><text x=\"110\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#16263e\">VLANs 10 / 20</text></svg>"
+      },
+      {
+        "drawing_id": "db6e41b8-88f0-547e-af6d-8953c02653d2",
+        "x": 290,
+        "y": -10,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"60\"><text x=\"110\" y=\"25\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#16263e\">802.1Q trunk</text><text x=\"110\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#16263e\">VLANs 30 / 40</text></svg>"
+      },
+      {
+        "drawing_id": "8fdc3bc8-906b-51e0-b8ff-2be8dd32c504",
+        "x": -780,
+        "y": 750,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"50\"><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"bold\" fill=\"#17233d\">Building A</text></svg>"
+      },
+      {
+        "drawing_id": "98d4e364-785d-52df-a8d1-04176e704dd8",
+        "x": 460,
+        "y": 750,
+        "z": -2,
+        "rotation": 0,
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"50\"><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"bold\" fill=\"#17233d\">Building B</text></svg>"
+      }
+    ],
+    "computes": []
+  }
+}
