@@ -10,7 +10,7 @@ window.T = {
     "nav_contact": "Contact",
     "badge": "Open to Work — IT Support & Computer Networks (Computer Networks Graduate)",
     "name_ar": "Hossam Hassan Majrashi",
-    "role": "Computer Networks • IT Support Technician • Flutter App Developer",
+    "role": "Computer Networks • IT Support Specialist • Flutter App Developer",
     "lead": "I build real software solutions used daily in work environments: ticket management systems, big-data processing tools (+715K records), productivity apps, and full Android ROM builds from source. I turn technical problems into effective software tools.",
     "cta_projects": "🚀 View my projects",
     "cta_cv": "📄 Download CV",
@@ -20,7 +20,7 @@ window.T = {
     "stat4": "Months of field experience in IT support",
     "exp_small": "💼 Work Experience",
     "exp_title": "💼 Current Job",
-    "exp1_title": "IT Support Technician (Full-Time)",
+    "exp1_title": "IT Support Specialist (Full-Time)",
     "exp1_co": "Almajarah Commercial Co.",
     "exp1_period": "Apr 2026 — Jul 2026 (Full-Time)",
     "exp1_li1": "Designed and developed <b>CaseDesk</b>, a support ticket management system for branches and employees — Offline-First architecture with dual databases (local Hive + cloud via PHP REST APIs).",
@@ -6706,7 +6706,7 @@ window.T = {
     "stat4": "أشهر خبرة ميدانية في الدعم الفني",
     "exp_small": "💼 الخبرة العملية",
     "exp_title": "💼 العمل الحالي",
-    "exp1_title": "فني دعم فني — IT Support Technician",
+    "exp1_title": "أخصائي دعم فني — IT Support Specialist",
     "exp1_co": "شركة ركن المجرة التجارية | Almajarah Commercial Co.",
     "exp1_period": "أبريل 2026 — يوليو 2026 (دوام كامل)",
     "exp1_intro": "خلال فترة عملي في الشركة، طوّرت أنظمة برمجية كاملة تُستخدم يومياً من الفروع والموظفين: نظام إدارة بلاغات دعم فني، منصة توزيع برامج داخلية، وأداة معالجة وترحيل بيانات ضخمة — إلى جانب تصميم وتوثيق البنية التحتية للشبكة ومتابعة مهام الصيانة والعتاد.",
@@ -6932,7 +6932,7 @@ window.T = {
   const skillUpdates = {
     "en": {
       "skills_small": "Practical Capabilities",
-      "skills_intro": "Core technical capabilities practiced directly across L1/L2 IT support, networking, enterprise ERP systems, and custom automation tools.",
+      "skills_intro": "Core technical capabilities practiced directly across IT support, networking, enterprise ERP systems, and custom automation tools.",
       "skills_examples": "Examples:",
       "ai_workflow_title": "🤖 Workflow Automation & Engineering",
       "ai_workflow_desc": "I leverage modern AI tooling to accelerate engineering and troubleshooting across my projects. Each card lists the exact runtime stack implemented in that project; MCP and AI tags appear only where built into the software itself.",
@@ -6955,7 +6955,7 @@ window.T = {
     },
     "ar": {
       "skills_small": "القدرات العملية",
-      "skills_intro": "المهارات الأساسية التي أمارسها فعليًا في الدعم الفني L1/L2 والشبكات وأنظمة العمل وأتمتة الأدوات الهندسية.",
+      "skills_intro": "المهارات الأساسية التي أمارسها فعليًا في الدعم الفني والشبكات وأنظمة العمل وأتمتة الأدوات الهندسية.",
       "skills_examples": "أمثلة:",
       "ai_workflow_title": "🤖 تطوير الحلول وأتمتة سير العمل",
       "ai_workflow_desc": "أستفيد من أدوات الذكاء الاصطناعي الحديثة لتسريع التطوير وحل المشكلات التقنية في مشاريعي. وسوم كل بطاقة تعرض التقنيات الفعلية المستخدمة في المشروع؛ أما MCP وتكامل الذكاء الاصطناعي فتظهر فقط حيث تكون جزءًا من التطبيق نفسه.",
@@ -7019,11 +7019,11 @@ window.T = {
       badge: "Open to Work — IT Support & Computer Networks (Computer Networks Graduate)",
       cta_qualifications: "🎓 Qualifications & Certificates",
       stat_certs: "Verified courses & certificates",
-      exp1_title: "IT Support Technician (Full-Time)",
+      exp1_title: "IT Support Specialist (Full-Time)",
       exp1_co: "Almajarah Commercial Co.",
       exp1_period: "Apr 2026 — Jul 2026 (Full-Time)",
-      exp1_intro: "Worked full-time as an IT Support Technician at Almajarah Commercial Co. (Apr – Jul 2026), delivering L1/L2 technical support across branches and corporate users for workstation provisioning, hardware, OS/software troubleshooting, printers, network connectivity, and ERP access, while supporting SAP & Retail Pro, rolling out RustDesk, building internal tools, and documenting the corporate network.",
-      exp1_li6: "Delivered L1/L2 support for <b>SAP</b>, <b>Retail Pro</b>, printers, and user workstations, and led the rollout of open-source <b>RustDesk</b> across branches to eliminate AnyDesk session limits and cut support delays.",
+      exp1_intro: "Worked full-time as an IT Support Specialist at Almajarah Commercial Co. (Apr – Jul 2026), delivering technical support across branches and corporate users for workstation provisioning, hardware, OS/software troubleshooting, printers, network connectivity, and ERP access, while supporting daily Retail Pro operations (with basic SAP support), rolling out RustDesk, building internal tools, and documenting the corporate network.",
+      exp1_li6: "Delivered technical support for <b>Retail Pro</b> (with basic <b>SAP</b> support), printers, and user workstations, and led the rollout of open-source <b>RustDesk</b> across branches to eliminate AnyDesk session limits and cut support delays.",
       qual_small: "Credentials & Training",
       qualifications_title: "🎓 Education, Certifications & Training",
       qualifications_intro: "Specialized academic training in computer networks backed by 48+ documented certifications and courses across networking, cybersecurity, Linux, AI, and data analytics.",
@@ -7117,11 +7117,11 @@ window.T = {
       badge: "متاح لفرص العمل — دعم فني وشبكات حاسب (خريج دبلوم شبكات الحاسب)",
       cta_qualifications: "🎓 المؤهلات والشهادات",
       stat_certs: "شهادة ودورة تدريبية موثقة",
-      exp1_title: "فني دعم فني — IT Support Technician",
+      exp1_title: "أخصائي دعم فني — IT Support Specialist",
       exp1_co: "شركة ركن المجرة التجارية | Almajarah Commercial Co.",
       exp1_period: "أبريل 2026 — يوليو 2026 (دوام كامل)",
-      exp1_intro: "عملت كفني دعم فني بدوام كامل في شركة ركن المجرة التجارية (أبريل – يوليو 2026)، حيث قدّمت دعماً فنياً (L1/L2) للفروع والموظفين في تجهيز محطات العمل، وحل أعطال العتاد ونظام التشغيل والطابعات والشبكات وصلاحيات ERP، ودعمت التشغيل اليومي لـ SAP وRetail Pro، وساهمت في ترحيل الدعم عن بُعد إلى RustDesk، إلى جانب بناء أدوات داخلية وتوثيق الشبكة.",
-      exp1_li6: "تقديم دعم فني (L1/L2) لأنظمة <b>SAP</b> و<b>Retail Pro</b> والطابعات وأجهزة المستخدمين، والمساهمة في ترحيل الفروع من قيود AnyDesk المجانية إلى حل <b>RustDesk</b> مفتوح المصدر لتسريع الاستجابة وتقليل التكاليف.",
+      exp1_intro: "عملت كأخصائي دعم فني بدوام كامل في شركة ركن المجرة التجارية (أبريل – يوليو 2026)، حيث قدّمت دعماً فنياً للفروع والموظفين في تجهيز محطات العمل، وحل أعطال العتاد ونظام التشغيل والطابعات والشبكات وصلاحيات ERP، ودعمت التشغيل اليومي لـ Retail Pro (مع دعم أساسي لـ SAP)، وساهمت في ترحيل الدعم عن بُعد إلى RustDesk، إلى جانب بناء أدوات داخلية وتوثيق الشبكة.",
+      exp1_li6: "تقديم دعم فني لنظام <b>Retail Pro</b> (مع دعم أساسي لـ <b>SAP</b>) والطابعات وأجهزة المستخدمين، والمساهمة في ترحيل الفروع من قيود AnyDesk المجانية إلى حل <b>RustDesk</b> مفتوح المصدر لتسريع الاستجابة وتقليل التكاليف.",
       qual_small: "المؤهلات والاعتمادات",
       qualifications_title: "🎓 المؤهلات والشهادات والدورات",
       qualifications_intro: "تأهيل أكاديمي متخصص في شبكات الحاسب مدعوم بشهادات ودورات معتمدة من جهات رائدة في الشبكات والأمن السيبراني والذكاء الاصطناعي وتحليل البيانات.",
@@ -16297,7 +16297,7 @@ window.T = {
     }
   });
   if (window.T && window.T.en) {
-    const syncedKeys = ["badge", "role", "stat4", "exp1_title", "exp1_period", "exp1_intro", "skill_networks_title", "sk3", "contact_desc"];
+    const syncedKeys = ["badge", "role", "stat4", "exp1_title", "exp1_period", "exp1_intro", "exp1_li6", "skills_intro", "skill_networks_title", "sk3", "contact_desc"];
     Object.entries(window.T).forEach(([lang, dict]) => {
       if (lang !== "ar" && lang !== "en") {
         syncedKeys.forEach((k) => {
