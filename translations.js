@@ -16311,56 +16311,81 @@ window.T = {
 (function () {
   if (!window.T) return;
   const enStore = {
-    jump_store: "🛍️ Store Apps (1)",
+    jump_store: "🛍️ Store Apps (2)",
     grp_store: "🛍️ Store Apps",
-    grp_store_cnt: "1 published app",
+    grp_store_cnt: "2 apps on Google Play",
     siyam_title: "Siyam — صيام",
     siyam_sub: "Islamic fasting & Qada tracker — Published on Google Play",
     siyam_desc: "A calm, straightforward fasting companion for tracking voluntary (Sunnah) and obligatory fasts (Mondays & Thursdays, White Days, Qada, Ramadan & more) with an offline local sunset countdown, flexible reminders, dark mode, and 193 languages available completely offline.",
     siyam_downloads_label: "downloads on Google Play",
-    siyam_open_play: "Get it on Google Play ↗"
+    siyam_open_play: "Get it on Google Play ↗",
+    lnsaad_title: "Lnsaad — لنصعد",
+    lnsaad_sub: "Space arcade game — Godot 4.7 (Closed testing on Google Play)",
+    lnsaad_desc: "A fast, neon-styled space vertical-jumping arcade game built with Godot 4.7. Leap across platforms, collect points, customize your look in the in-game shop, and switch languages freely—crafted to follow Islamic family-friendly values.",
+    lnsaad_status: "Closed testing on Google Play",
+    lnsaad_open_dev: "Developer page on Google Play ↗"
   };
   const overrides = {
     ar: {
-      jump_store: "🛍️ تطبيقات متاجر (1)",
+      jump_store: "🛍️ تطبيقات متاجر (2)",
       grp_store: "🛍️ تطبيقات متاجر",
-      grp_store_cnt: "تطبيق واحد منشور",
+      grp_store_cnt: "تطبيقان على Google Play",
       siyam_title: "صيام — Siyam",
       siyam_sub: "تطبيق إسلامي لتتبع أيام الصيام والقضاء — منشور على Google Play",
       siyam_desc: "تطبيق بسيط وهادئ لتتبع أيام الصيام المستحب والواجب (الاثنين والخميس، الأيام البيض، القضاء، رمضان وغيرها) بعدّاد تنازلي لمغرب مدينتك يُحسب محليًا دون إنترنت أو إذن موقع، مع تذكيرات مرنة، ووضع داكن، ودعم 193 لغة دون إنترنت مع خصوصية كاملة على جهازك.",
       siyam_downloads_label: "تنزيل على Google Play",
-      siyam_open_play: "تحميل من Google Play ↗"
+      siyam_open_play: "تحميل من Google Play ↗",
+      lnsaad_title: "لنصعد — Lnsaad",
+      lnsaad_sub: "لعبة أركيد فضائية — Godot 4.7 (قيد الاختبار المغلق على Google Play)",
+      lnsaad_desc: "لعبة أركيد فضائية سريعة وممتعة بتصميم نيون أنيق مبنية بمحرك Godot 4.7؛ اقفز بين المنصات واجمع النقاط وطوّر مظهرك من المتجر الداخلي مع دعم تعدد اللغات، مصممة وفق الضوابط الإسلامية لتكون تجربة آمنة ومناسبة للجميع.",
+      lnsaad_status: "قيد الاختبار المغلق على Google Play",
+      lnsaad_open_dev: "صفحة المطور على Google Play ↗"
     },
     en: enStore,
     id: {
-      jump_store: "🛍️ Aplikasi Toko (1)",
+      jump_store: "🛍️ Aplikasi Toko (2)",
       grp_store: "🛍️ Aplikasi Toko",
-      grp_store_cnt: "1 aplikasi terbit",
+      grp_store_cnt: "2 aplikasi di Google Play",
       siyam_title: "Siyam — صيام",
       siyam_sub: "Pelacak puasa sunnah & qadha — Terbit di Google Play",
       siyam_desc: "Pendamping puasa sederhana dan tenang untuk mencatat puasa sunnah maupun wajib dengan hitung mundur Magrib lokal secara offline, pengingat fleksibel, mode gelap, dan 193 bahasa tanpa internet.",
       siyam_downloads_label: "unduhan di Google Play",
-      siyam_open_play: "Dapatkan di Google Play ↗"
+      siyam_open_play: "Dapatkan di Google Play ↗",
+      lnsaad_title: "Lnsaad — لنصعد",
+      lnsaad_sub: "Game arkade luar angkasa — Godot 4.7 (Pengujian tertutup Google Play)",
+      lnsaad_desc: "Game arkade lompat luar angkasa bergaya neon yang dibuat dengan Godot 4.7, lengkap dengan toko dalam game, dukungan multi-bahasa, dan ramah keluarga.",
+      lnsaad_status: "Pengujian tertutup di Google Play",
+      lnsaad_open_dev: "Halaman developer Google Play ↗"
     },
     ur: {
-      jump_store: "🛍️ اسٹور ایپس (1)",
+      jump_store: "🛍️ اسٹور ایپس (2)",
       grp_store: "🛍️ اسٹور ایپس",
-      grp_store_cnt: "1 شائع شدہ ایپ",
+      grp_store_cnt: "Google Play پر 2 ایپس",
       siyam_title: "صیام — Siyam",
       siyam_sub: "نفلی اور قضا روزوں کا ریکارڈ — Google Play پر شائع شدہ",
       siyam_desc: "نفلی اور فرض روزوں کا آسان آف لائن ریکارڈ، آپ کے شہر کے مغرب کا کاؤنٹ ڈاؤن، یاد دہانیاں، ڈارک موڈ اور 193 زبانیں انٹرنیٹ کے بغیر۔",
       siyam_downloads_label: "Google Play ڈاؤن لوڈز",
-      siyam_open_play: "Google Play سے حاصل کریں ↗"
+      siyam_open_play: "Google Play سے حاصل کریں ↗",
+      lnsaad_title: "لنصعد — Lnsaad",
+      lnsaad_sub: "اسپیس آرکیڈ گیم — Godot 4.7 (Google Play کلوزڈ ٹیسٹنگ)",
+      lnsaad_desc: "Godot 4.7 سے تیار کردہ نیون خلائی آرکیڈ گیم، متعدد زبانوں اور اسلامی اقدار کے مطابق محفوظ تفریح کے ساتھ۔",
+      lnsaad_status: "Google Play پر کلوزڈ ٹیسٹنگ",
+      lnsaad_open_dev: "Google Play ڈویلپر صفحہ ↗"
     },
     tr: {
-      jump_store: "🛍️ Mağaza Uygulamaları (1)",
+      jump_store: "🛍️ Mağaza Uygulamaları (2)",
       grp_store: "🛍️ Mağaza Uygulamaları",
-      grp_store_cnt: "1 yayında uygulama",
+      grp_store_cnt: "Google Play'de 2 uygulama",
       siyam_title: "Siyam — صيام",
       siyam_sub: "Nafile ve kaza orucu takibi — Google Play'de yayında",
       siyam_desc: "Nafile ve farz oruçları çevrimdışı akşam geri sayımı, esnek hatırlatıcılar, karanlık mod ve 193 dil desteğiyle takip etmek için sade bir uygulama.",
       siyam_downloads_label: "Google Play indirme",
-      siyam_open_play: "Google Play'de aç ↗"
+      siyam_open_play: "Google Play'de aç ↗",
+      lnsaad_title: "Lnsaad — لنصعد",
+      lnsaad_sub: "Uzay arcade oyunu — Godot 4.7 (Google Play kapalı test)",
+      lnsaad_desc: "Godot 4.7 ile geliştirilen, çoklu dil destekli ve aile dostu neon uzay atlama arcade oyunu.",
+      lnsaad_status: "Google Play'de kapalı testte",
+      lnsaad_open_dev: "Google Play geliştirici sayfası ↗"
     }
   };
   Object.keys(window.T).forEach((lang) => {
