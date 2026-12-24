@@ -16307,3 +16307,63 @@ window.T = {
     });
   }
 })();
+
+(function () {
+  if (!window.T) return;
+  const enStore = {
+    jump_store: "🛍️ Store Apps (1)",
+    grp_store: "🛍️ Store Apps",
+    grp_store_cnt: "1 published app",
+    siyam_title: "Siyam — صيام",
+    siyam_sub: "Islamic fasting & Qada tracker — Published on Google Play",
+    siyam_desc: "A calm, straightforward fasting companion for tracking voluntary (Sunnah) and obligatory fasts (Mondays & Thursdays, White Days, Qada, Ramadan & more) with an offline local sunset countdown, flexible reminders, dark mode, and 193 languages available completely offline.",
+    siyam_downloads_label: "downloads on Google Play",
+    siyam_open_play: "Get it on Google Play ↗"
+  };
+  const overrides = {
+    ar: {
+      jump_store: "🛍️ تطبيقات متاجر (1)",
+      grp_store: "🛍️ تطبيقات متاجر",
+      grp_store_cnt: "تطبيق واحد منشور",
+      siyam_title: "صيام — Siyam",
+      siyam_sub: "تطبيق إسلامي لتتبع أيام الصيام والقضاء — منشور على Google Play",
+      siyam_desc: "تطبيق بسيط وهادئ لتتبع أيام الصيام المستحب والواجب (الاثنين والخميس، الأيام البيض، القضاء، رمضان وغيرها) بعدّاد تنازلي لمغرب مدينتك يُحسب محليًا دون إنترنت أو إذن موقع، مع تذكيرات مرنة، ووضع داكن، ودعم 193 لغة دون إنترنت مع خصوصية كاملة على جهازك.",
+      siyam_downloads_label: "تنزيل على Google Play",
+      siyam_open_play: "تحميل من Google Play ↗"
+    },
+    en: enStore,
+    id: {
+      jump_store: "🛍️ Aplikasi Toko (1)",
+      grp_store: "🛍️ Aplikasi Toko",
+      grp_store_cnt: "1 aplikasi terbit",
+      siyam_title: "Siyam — صيام",
+      siyam_sub: "Pelacak puasa sunnah & qadha — Terbit di Google Play",
+      siyam_desc: "Pendamping puasa sederhana dan tenang untuk mencatat puasa sunnah maupun wajib dengan hitung mundur Magrib lokal secara offline, pengingat fleksibel, mode gelap, dan 193 bahasa tanpa internet.",
+      siyam_downloads_label: "unduhan di Google Play",
+      siyam_open_play: "Dapatkan di Google Play ↗"
+    },
+    ur: {
+      jump_store: "🛍️ اسٹور ایپس (1)",
+      grp_store: "🛍️ اسٹور ایپس",
+      grp_store_cnt: "1 شائع شدہ ایپ",
+      siyam_title: "صیام — Siyam",
+      siyam_sub: "نفلی اور قضا روزوں کا ریکارڈ — Google Play پر شائع شدہ",
+      siyam_desc: "نفلی اور فرض روزوں کا آسان آف لائن ریکارڈ، آپ کے شہر کے مغرب کا کاؤنٹ ڈاؤن، یاد دہانیاں، ڈارک موڈ اور 193 زبانیں انٹرنیٹ کے بغیر۔",
+      siyam_downloads_label: "Google Play ڈاؤن لوڈز",
+      siyam_open_play: "Google Play سے حاصل کریں ↗"
+    },
+    tr: {
+      jump_store: "🛍️ Mağaza Uygulamaları (1)",
+      grp_store: "🛍️ Mağaza Uygulamaları",
+      grp_store_cnt: "1 yayında uygulama",
+      siyam_title: "Siyam — صيام",
+      siyam_sub: "Nafile ve kaza orucu takibi — Google Play'de yayında",
+      siyam_desc: "Nafile ve farz oruçları çevrimdışı akşam geri sayımı, esnek hatırlatıcılar, karanlık mod ve 193 dil desteğiyle takip etmek için sade bir uygulama.",
+      siyam_downloads_label: "Google Play indirme",
+      siyam_open_play: "Google Play'de aç ↗"
+    }
+  };
+  Object.keys(window.T).forEach((lang) => {
+    Object.assign(window.T[lang], overrides[lang] || enStore);
+  });
+})();

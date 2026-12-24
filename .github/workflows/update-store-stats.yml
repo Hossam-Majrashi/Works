@@ -1,0 +1,55 @@
+name: Update Google Play Store Stats
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch live Google Play downloads
+        run: |
+          python3 - << 'EOF'
+          import json, re, urllib.request
+          from datetime import datetime, timezone
+
+          path = "assets/store-stats.json"
+          with open(path, encoding="utf-8") as f:
+              data = json.load(f)
+
+          changed = False
+          for pkg, info in data.items():
+              url = f"https://play.google.com/store/apps/details?id={pkg}&hl=en"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              html = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", errors="ignore")
+              m = re.findall(r"(\d[\d,.]*[KMB]?\+)\s*(?:<[^>]+>)*\s*Downloads", html, re.I)
+              if m:
+                  val = m[0]
+                  if info.get("downloads") != val:
+                      info["downloads"] = val
+                      info["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                      changed = True
+              print(pkg, "->", m[:2])
+
+          if changed:
+              with open(path, "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+                  f.write("\n")
+          EOF
+      - name: Commit updated stats if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet assets/store-stats.json; then
+            git add assets/store-stats.json
+            git commit -m "chore: update Google Play download stats"
+            git push
+          else
+            echo "No download count change."
+          fi

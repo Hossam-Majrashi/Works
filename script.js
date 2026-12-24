@@ -853,3 +853,20 @@ document.querySelectorAll('[data-open-qual]').forEach(btn => {
   });
 });
 updateQualArchiveLocale(document.documentElement.lang || 'ar');
+
+(function loadStoreStats() {
+  const nodes = document.querySelectorAll('[data-store-downloads]');
+  if (!nodes.length) return;
+  fetch('assets/store-stats.json', { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      if (!data) return;
+      nodes.forEach(el => {
+        const pkg = el.getAttribute('data-store-downloads');
+        if (pkg && data[pkg] && data[pkg].downloads) {
+          el.textContent = data[pkg].downloads;
+        }
+      });
+    })
+    .catch(() => {});
+})();
