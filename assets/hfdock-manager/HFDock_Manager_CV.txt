@@ -1,0 +1,178 @@
+================================================================================
+HFDock Manager — تعريف المشروع للسيرة الذاتية والموقع
+================================================================================
+
+اسم المشروع  : HFDock Manager (الإصدار 1.0.0)
+الاسم العربي : مدير نماذج Hugging Face — HFDock Manager
+النوع        : تطبيق سطح مكتب لأنظمة لينكس (Flutter + Rust)
+المطور       : حسام حسن مجرشي | Hossam Hassan Majrashi
+البريد       : Hossam.Majrashi@gmail.com
+الموقع       : https://hossam-majrashi.github.io/Works/
+GitHub       : https://github.com/Hossam-Majrashi/HFDock_Manager
+الرخصة       : MIT
+
+التقنيات المستخدمة:
+- الواجهة      : Flutter (Dart 3)، Material 3، ثنائي اللغة (عربي RTL / إنجليزي LTR)،
+                 وضع فاتح وليلي (Custom ThemeExtension)
+- النواة الخلفية: Rust (2021 edition)، Tokio، Reqwest (rustls-tls)، Serde / Serde JSON،
+                 SHA-2 / SHA-1، Url
+- الربط (FFI)  : flutter_rust_bridge v2.13 (بث غير متزامن واستدعاءات تحكم فورية)
+- التحزيم      : سكربت Bash لإنتاج .deb و.pkg.tar.zst و.rpm و.AppImage و.tar.gz
+- الاختبارات   : اختبارات وحدة وتكامل في Rust (خادم HTTP Range وهمي محلي) + اختبارات
+                 واجهة في Flutter
+
+================================================================================
+النسخة العربية
+================================================================================
+
+--- نبذة مختصرة (لبطاقة المشروع في الموقع) ---
+HFDock Manager هو تطبيق سطح مكتب لأنظمة لينكس مبني بتقنيتي Flutter وRust،
+يتيح تنزيل نماذج الذكاء الاصطناعي من منصة Hugging Face وتحديثها والتحقق من
+سلامتها بسهولة وأمان. يدعم التطبيق استكمال التنزيل (HTTP Range)، والتحقق عبر
+بصمات SHA-256 وGit blob OID، والاستبدال الذري الآمن للملفات، مع واجهة ثنائية
+اللغة (عربي RTL / إنجليزي LTR) ووضعين فاتح وليلي.
+
+--- وصف تفصيلي (لصفحة المشروع) ---
+تتطلب إدارة نماذج الذكاء الاصطناعي كبيرة الحجم (مثل ملفات GGUF وsafetensors)
+من Hugging Face عادةً استخدام أدوات سطر الأوامر، مع معاناة متكررة عند انقطاع
+التنزيل أو الحاجة لتحديث الملفات المتغيرة فقط دون المساس بالنسخة العاملة.
+
+جاء مشروع HFDock Manager لتقديم تجربة سطح مكتب سريعة وموثوقة على لينكس، تجمع
+بين واجهة رسومية سلسة مبنية بـ Flutter ونواة خلفية عالية الأداء مكتوبة بلغة
+Rust ومتصلة عبر flutter_rust_bridge. يمكن للمستخدم لصق رابط مستودع Hugging Face
+أو الصيغة المختصرة (owner/model)، واستعراض الملفات وتصفيتها واختيار ما يحتاجه
+فقط، ثم تنزيلها مع إمكانية الإيقاف المؤقت والاستكمال، وفحص التحديثات لاحقاً عبر
+مقارنة البصمات الرقمية.
+
+يتم تنزيل كل ملف داخل ملف مؤقت (.hfdock.part) والتحقق من بصمته الرقمية قبل
+استبدال الملف القديم بشكل ذري (Atomic Rename)، مما يضمن بقاء النسخة السابقة
+سليمة في حال انقطاع الاتصال أو إلغاء العملية أو فشل التحقق.
+
+--- أبرز المميزات ---
+- استعراض وتصفية انتقائية للمستودعات: يدعم روابط huggingface.co وhf.co (مع
+  تحديد الفروع) أو الصيغة المختصرة owner/model@revision، ويجلب شجرة الملفات
+  بشكل متكرر مع بحث فوري، وأشرطة نسبية لأحجام الملفات، وفلاتر حسب الامتداد أو
+  المجلدات الفرعية (مثل GGUF وbf16/)، وأزرار تحديد الكل أو إلغاء التحديد.
+- تنزيل قابل للاستكمال (إيقاف مؤقت / استكمال / إلغاء): بث غير متزامن للملفات
+  مع دعم ترويسة HTTP Range (206 Partial Content) وحفظ حالة التنزيل في ملفات
+  مؤقتة (.hfdock.part) مع بيانات تعريفية مرتبطة برقم الإصدار (Commit OID) والحجم
+  والبصمة، وعرض حي لنسبة الإنجاز وسرعة التحميل.
+- فحص الفروقات والتحديث الذكي: يعتمد ملف تعريف محلي (.hfdock.json) لتتبع
+  المستودع والإصدار، ويقارن الملفات المحلية بالبعيدة باستخدام SHA-256 لملفات LFS
+  وGit blob SHA-1 للملفات الصغيرة عبر قراءة متدفقة (بذاكرة مؤقتة 1 MiB)، فيكتشف
+  التغييرات حتى لو تساوى حجم الملف، وينزّل الملفات الجديدة أو المتغيرة فقط. كما
+  يعمل حتى مع المجلدات التي لا تحتوي على ملف تعريف عبر طلب رابط المستودع.
+- استبدال ذري آمن ومنع التكرار: لا يُستبدل الملف القديم إلا بعد اكتمال التنزيل
+  ونجاح التحقق من البصمة، مع تخطي تنزيل الملفات الموجودة محلياً إذا كانت مطابقة
+  للإصدار المطلوب.
+- أمان وحماية المسارات: يقصر الروابط على نطاقات Hugging Face الرسمية ومستودعات
+  النماذج فقط، ويتحقق من كل مسار ملف لمنع ثغرات تخطي المجلدات (Path Traversal).
+- واجهة ثنائية اللغة ومريحة: تبديل فوري بين العربية (RTL) والإنجليزية (LTR)
+  والوضع الفاتح والليلي مع حفظ التفضيلات تلقائياً في إعدادات النظام (XDG)، وخطوط
+  Noto Sans Arabic، واختيار أصلي للمجلدات.
+
+--- الحزم والتوزيع على لينكس ---
+يحتوي المشروع على سكربت بناء آلي (packaging/linux/build_packages.sh) يُنتج 5 حزم
+جاهزة للتوزيع لأنظمة Linux x86_64 بأحجام تتراوح بين 8.5 و12 ميجابايت مع ملف
+سطح مكتب وأيقونات متعددة الدقة (16px إلى 512px بصيغة PNG + SVG):
+- Debian / Ubuntu : hfdock-manager_1.0.0_amd64.deb (8.5 MB)
+- Arch Linux      : hfdock-manager-1.0.0-1-x86_64.pkg.tar.zst (11 MB)
+- Fedora / RHEL   : hfdock-manager-1.0.0-1.x86_64.rpm (12 MB)
+- AppImage        : HFDock_Manager-1.0.0-x86_64.AppImage (12 MB)
+- أرشيف محمول     : hfdock-manager-1.0.0-linux-x86_64.tar.gz (12 MB)
+
+--- نقاط جاهزة لإضافتها في السيرة الذاتية ---
+- تطوير تطبيق سطح مكتب هجين لنظام لينكس باستخدام Flutter وRust عبر
+  flutter_rust_bridge لتنزيل وتحديث والتحقق من نماذج الذكاء الاصطناعي على
+  Hugging Face.
+- بناء محرك تنزيل غير متزامن بـ Tokio وReqwest يدعم الإيقاف المؤقت والاستكمال
+  (HTTP Range)، وقياس السرعة الحي، والتحقق عبر بصمات SHA-256 وGit blob SHA-1،
+  والاستبدال الذري الآمن للملفات.
+- تصميم نظام تحديث ذكي يعتمد على ملف .hfdock.json لاكتشاف الملفات الجديدة
+  والمتغيرة (حتى مع تطابق الحجم) وتقليل استهلاك الإنترنت بتنزيل الفروقات فقط.
+- تعزيز الأمان عبر التحقق الصارم من النطاقات وحماية المسارات من Path Traversal،
+  مع اختبارات وحدة وتكامل في Rust (بما في ذلك خادم HTTP Range وهمي محلي) واختبارات
+  واجهة في Flutter.
+- تصميم واجهة ثنائية اللغة (عربي RTL / إنجليزي LTR) بوضعين فاتح وليلي، وأتمتة
+  تحزيم التطبيق بـ 5 صيغ مختلفة لتوزيعات لينكس (.deb و.rpm و.pkg.tar.zst
+  و.AppImage و.tar.gz).
+
+================================================================================
+ENGLISH VERSION
+================================================================================
+
+--- Short Summary (for Portfolio Card) ---
+HFDock Manager is a high-performance Linux desktop application built with Flutter
+and Rust for selectively downloading, updating, and verifying Hugging Face AI
+models. It features resumable downloads (HTTP Range), SHA-256 / Git blob OID
+integrity checks, atomic safe file replacement, and full bilingual (Arabic RTL /
+English LTR) support with light and dark themes.
+
+--- Full Description (for Project Page) ---
+Downloading and maintaining large open-source AI models (such as multi-gigabyte
+GGUF and safetensors repositories) from Hugging Face often involves clunky CLI
+workflows, fragile downloads, and the risk of overwriting working local files or
+re-downloading unchanged data.
+
+HFDock Manager solves this with a clean, native Linux desktop experience powered
+by an asynchronous Rust core bridged directly to a responsive Flutter interface
+via flutter_rust_bridge. Users can paste any Hugging Face model URL or
+owner/model shorthand, browse and filter the full repository tree, download only
+the exact files they need with pause/resume support, and later check local
+folders for updates using cryptographic fingerprinting.
+
+Every file is downloaded into a temporary .hfdock.part file and verified against
+its SHA-256 (for LFS files) or Git blob SHA-1 OID (for non-LFS files) before
+atomically replacing any existing version—ensuring local models stay safe even
+if a download is paused, cancelled, or interrupted.
+
+--- Key Features ---
+- Selective Repository Browsing: Accepts huggingface.co / hf.co URLs (including
+  branch revisions) or owner/model[@revision] shorthand. Recursively paginates
+  the Hugging Face Hub API and presents files with live search, proportional size
+  bars, extension/subfolder filter chips (e.g., GGUF, bf16/), and quick select
+  all/clear controls.
+- Resumable Downloads (Pause / Resume / Cancel): Streams files asynchronously
+  with HTTP Range (206 Partial Content) support using .hfdock.part files and
+  metadata sidecars bound to the repo ID, commit OID, size, and hash. Reports
+  live progress and download speed.
+- Cryptographic Diff & Smart Updates: Maintains a local .hfdock.json manifest
+  (schema v1) tracking commit OIDs and file fingerprints. Compares remote vs.
+  local files using streaming 1 MiB buffered SHA-256 (LFS) and Git blob SHA-1
+  (non-LFS), detecting even same-size content changes and downloading only New or
+  Changed files. Works with or without an existing manifest.
+- Atomic Safe Replacement: Verifies downloaded checksums on the .part file before
+  swapping it into place via atomic rename, keeping previous working model files
+  intact on failure or pause. Skips network transfer when existing local files
+  already match the target commit.
+- Security & Validation: Enforces Hugging Face host allowlisting, restricts
+  inputs to model repositories, and validates every remote path against path
+  traversal attacks (rejects absolute paths, backslashes, null bytes, and "..").
+- Bilingual & Accessible UI: Live switching between Arabic (RTL) and English
+  (LTR) plus Light and Dark modes, persisted in XDG config storage. Built with
+  Noto Sans Arabic typography and native folder picking.
+
+--- Multi-Format Linux Packaging ---
+Includes an automated packaging pipeline (packaging/linux/build_packages.sh) that
+builds 5 distribution-ready Linux x86_64 packages (8.5–12 MB each) with desktop
+entries and multi-size icons (16px to 512px PNG + SVG):
+- Debian / Ubuntu : hfdock-manager_1.0.0_amd64.deb (8.5 MB)
+- Arch Linux      : hfdock-manager-1.0.0-1-x86_64.pkg.tar.zst (11 MB)
+- Fedora / RHEL   : hfdock-manager-1.0.0-1.x86_64.rpm (12 MB)
+- AppImage        : HFDock_Manager-1.0.0-x86_64.AppImage (12 MB)
+- Portable Archive: hfdock-manager-1.0.0-linux-x86_64.tar.gz (12 MB)
+
+--- Ready-to-Use CV Bullet Points ---
+- Engineered a hybrid Flutter + Rust Linux desktop app (flutter_rust_bridge) for
+  downloading, updating, and verifying multi-gigabyte Hugging Face AI models.
+- Implemented an async Tokio/Reqwest download engine with HTTP Range pause/resume,
+  real-time speed telemetry, streaming SHA-256 / Git blob SHA-1 verification,
+  and atomic file replacement to prevent data corruption.
+- Built a manifest-based diff updater (.hfdock.json) that detects New, Changed
+  (including same-size), and unchanged files to eliminate redundant downloads.
+- Hardened remote file handling with strict host allowlisting and path traversal
+  prevention, validated by Rust unit/integration tests using a local mock HTTP
+  Range server and Flutter widget tests.
+- Designed a bilingual (Arabic RTL / English LTR), themeable (Light/Dark) UI and
+  automated packaging for 5 Linux formats (.deb, .rpm, .pkg.tar.zst, .AppImage,
+  .tar.gz).

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#153B47"/>
+      <stop offset="100%" stop-color="#0B2028"/>
+    </linearGradient>
+    <linearGradient id="dockGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#108B93"/>
+      <stop offset="100%" stop-color="#09585E"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7FAF9"/>
+      <stop offset="100%" stop-color="#D5E2E1"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C94E14"/>
+      <stop offset="100%" stop-color="#A63D0A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle background -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)"/>
+  <rect x="28" y="28" width="456" height="456" rx="104" fill="none" stroke="#1E5261" stroke-width="4"/>
+
+  <!-- Subtle grid / container accent -->
+  <rect x="88" y="288" width="336" height="128" rx="34" fill="url(#dockGrad)"/>
+  <rect x="92" y="292" width="328" height="120" rx="30" fill="none" stroke="#22A8B0" stroke-opacity="0.35" stroke-width="3"/>
+
+  <!-- Dock slot ribs -->
+  <rect x="132" y="340" width="248" height="32" rx="16" fill="#083B40" fill-opacity="0.55"/>
+  <rect x="148" y="350" width="136" height="12" rx="6" fill="#4FD0D6"/>
+  <circle cx="348" cy="356" r="10" fill="#A63D0A"/>
+  <circle cx="314" cy="356" r="10" fill="#EEF4F3" fill-opacity="0.85"/>
+
+  <!-- Download / Model block arrow -->
+  <path d="M222 104 C222 92 230 84 242 84 L270 84 C282 84 290 92 290 104 L290 198 L334 198 C346 198 352 212 343 221 L267 299 C261 305 251 305 245 299 L169 221 C160 212 166 198 178 198 L222 198 Z" fill="url(#arrowGrad)"/>
+
+  <!-- Rust accent badge (SHA / Sync dot) -->
+  <circle cx="384" cy="128" r="36" fill="url(#accentGrad)"/>
+  <circle cx="384" cy="128" r="36" fill="none" stroke="#0B2028" stroke-width="6"/>
+  <path d="M368 128 L379 139 L401 116" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

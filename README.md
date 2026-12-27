@@ -134,6 +134,7 @@
 
 | المشروع | الوصف | المنصة / التقنيات | الرابط |
 |---|---|---|---|
+| **HFDock Manager** | تطبيق سطح مكتب لأنظمة لينكس لتنزيل نماذج Hugging Face وتحديثها والتحقق منها عبر HTTP Range وبصمات SHA-256 وGit blob OID والاستبدال الذري الآمن، بواجهة ثنائية اللغة وحزم لينكس متعددة. | `Flutter / Dart` `Rust (Tokio)` `Reqwest` `flutter_rust_bridge` `HTTP Range` `SHA-256 / Git OID` `Atomic Rename` `Linux Packaging` | [GitHub](https://github.com/Hossam-Majrashi/HFDock_Manager) |
 | **تمييز (tamyiz)** | استوديو وسائط وملفات محلي بالكامل يجمع 6 أدوات: مقارنة جودة الفيديو تقنياً وبصرياً، التشغيل المتزامن، شبكة اللقطات، محرر الأغلفة بدون إعادة ترميز، البحث الشامل الداعم للنص العربي، وكاشف التكرارات بـ SHA-256. | `Flutter / Dart` `Riverpod` `Rust` `flutter_rust_bridge` `FFmpeg (LGPL) / C Shim` `ffmpeg.wasm / Web Workers` `SHA-256 / Laplacian` | [GitHub](https://github.com/Hossam-Majrashi/tamyiz) |
 | **WebFlex** | إضافة متصفح لمتصفحات Chrome (MV3) وFirefox (MV2) تجمع تسريع الفيديو حتى 16x، ورفع الصوت 1000%، وعزل الضوضاء العصبي محلياً عبر AudioWorklet وWASM/ONNX. | `WXT` `React 19` `TypeScript` `Web Audio / AudioWorklet` `WebAssembly (WASM)` `ONNX Runtime Web` `Chrome MV3 / Firefox MV2` | [GitHub](https://github.com/Hossam-Majrashi/WebFlex) |
 | **TabKeep** | إضافة متصفح خفيفة تركز على الخصوصية لحفظ التبويبات في مجموعات منظمة واستعادة الجلسات تلقائياً عند الأعطال عبر Snapshot بالخلفية وتخزين محلي 100%. | `WXT` `React 19` `TypeScript` `Tailwind CSS v4` `WebExtensions API` `Chrome MV3 / Firefox MV2` `Vitest` | [GitHub](https://github.com/Hossam-Majrashi/TabKeep) |
