@@ -788,7 +788,7 @@ function renderQualArchive(lang) {
 
     if (c.cert || c.link) {
       const linksRow = document.createElement('div');
-      linksRow.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;margin-top:4px';
+      linksRow.className = 'archive-course-links';
       if (c.cert) {
         const ca = document.createElement('a');
         ca.className = 'archive-course-link';
